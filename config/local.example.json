@@ -1,0 +1,11 @@
+{
+  "nt_dir": "/path/to/models/ntv3",
+  "vendor_dir": "/path/to/vendor/ntv3",
+  "rf_dir": "/path/to/models/rf",
+  "run_root": "runs",
+  "device": "cpu",
+  "batch_size": 1,
+  "max_batch_bases": 10112,
+  "threads": 4,
+  "rf_block": 512
+}

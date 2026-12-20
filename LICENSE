@@ -1,0 +1,33 @@
+# IncFinder non-commercial research software licence
+
+Copyright 2026 the IncFinder contributors.
+
+The copyright holders grant permission to use, copy, study, modify and redistribute the original IncFinder inference software and its documentation for non-commercial research. Copies and modifications must retain this notice and identify material changes. Commercial use requires separate permission from the copyright holders. The software is provided as is, without warranties, to the extent permitted by law.
+
+This grant covers only material authored by the IncFinder contributors. Both RF weight files derived from NTv3 outputs are offered under the InstaDeep Open Model Licence v1.0, including section 3(d). Its complete text is supplied in models/ntv3/MODEL-LICENSE.md. The official NTv3 checkpoint and implementation are obtained from their respective upstream repositories at the revisions in config/model_delivery.json. Third-party dependencies retain their own licences. The genome records and original training labels retain their respective source terms.
+
+
+# Distribution layout clarification for IncFinder Reconstruct
+
+This clarification describes the current distribution layout.
+It does not amend the original licence above or grant additional rights.
+
+The paths in the original licence refer to the original IncFinder
+distribution.
+
+This source distribution does not include the NTv3 checkpoint,
+its supporting implementation files, or the two RF weight files.
+
+The complete InstaDeep Open Model Licence v1.0 accompanies the
+externally obtained NTv3 assets in MODEL-LICENSE.md within the
+configured NTv3 model directory (nt_dir).
+
+The model licence is also available from InstaDeep at:
+
+https://instadeep.com/instadeep-open-model-licence/
+
+See THIRD_PARTY.md for asset sources, fixed revisions, applicable
+licences, distribution boundaries and material changes.
+
+The local asset inventory is recorded in config/assets.json.
+The computational definitions are recorded in config/contract.json.
