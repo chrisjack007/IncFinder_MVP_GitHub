@@ -1,5 +1,4 @@
 """Isolated miniature distributions. The real review pin and external assets stay untouched."""
-import hashlib
 import itertools
 import json
 import os
@@ -61,40 +60,41 @@ def tiny(tmp_path, monkeypatch):
     monkeypatch.setattr(transfer, "_open", lambda *a: pytest.fail("unexpected network request"))
     manifest = c.read_json(c.CFG / "model_delivery.json")
     assets = c.read_json(c.CFG / "assets.json")
+    # Materialize inert local bytes for all assets. Only RF attachments may reach the loopback server.
     blobs = {}
-    for src in manifest["sources"]:
-        src.update(usage_status="approved", usage_evidence=["synthetic-fixture-only"],
-                   scope="test bytes only")
-    for row in manifest["files"]:
-        name = row["source_path"]
-        body = ("test-only/" + name).encode()
-        if "parts" in row:
-            body = b""
-            for part in row["parts"]:
-                chunk = part["name"].encode() * 2
-                blobs[part["name"]] = chunk
-                part.update(sha256=c.digest(chunk), size_bytes=len(chunk))
-                body += chunk
-        else:
-            blobs[name] = body
+    multipart = manifest["sources"]["rf"]["multipart"]
+    part_size = len(b"stage2.joblib.part-001") * 2
+    monkeypatch.setattr(c, "PART_BYTES", part_size)
+    multipart.update(part_bytes=part_size, sha256=[])
+    for row in assets["files"]:
+        if row["path"] == "config/thresholds.tsv":
+            continue
         path = source / row["path"]
+        name = path.name
+        body = ("test-only/" + name).encode()
+        if name == multipart["file"]:
+            body = b""
+            for ordinal in range(1, 23):
+                part_name = f"{name}.part-{ordinal:03d}"
+                chunk = part_name.encode() * (2 if ordinal < 22 else 1)
+                blobs[part_name] = chunk
+                multipart["sha256"].append(c.digest(chunk))
+                body += chunk
+        elif name == "stage1.joblib":
+            blobs[name] = body
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(body)
-        for copy in [row, *assets["files"], *manifest["source_mapping"]["files"]]:
-            if copy["path"] == row["path"]:
-                copy.update(size_bytes=len(body), sha256=c.digest(body))
-                if "git_blob" in copy:
-                    copy["git_blob"] = hashlib.sha1(b"blob %d\0" % len(body) + body).hexdigest()
-    put(c.CFG / "assets.json", assets)
-    manifest["assets_sha256"] = c.sha(c.CFG / "assets.json")
-    monkeypatch.setattr(c, "MANIFEST", manifest["assets_sha256"])
+        row.update(size_bytes=len(body), sha256=c.digest(body))
 
     def pin():
+        put(c.CFG / "assets.json", assets)
+        manifest["assets_sha256"] = c.sha(c.CFG / "assets.json")
+        monkeypatch.setattr(c, "MANIFEST", manifest["assets_sha256"])
         put(c.CFG / "model_delivery.json", manifest)
         monkeypatch.setattr(c, "DELIVERY", c.sha(c.CFG / "model_delivery.json"))
 
     pin()
-    return SimpleNamespace(work=work, source=source, blobs=blobs, plan=manifest, pin=pin)
+    return SimpleNamespace(work=work, source=source, blobs=blobs, plan=manifest, assets=assets, pin=pin)
 
 
 def populate(folder):
@@ -109,7 +109,7 @@ def assert_active(cfg=None):
 
 @pytest.mark.parametrize("explicit,offline,check", list(itertools.product(
     (False, True), ("absent", "bare", "directory"), (False, True))))
-def test_matrix(tiny, explicit, offline, check):
+def test_matrix(tiny, explicit, offline, check, capsys):
     put(Path("settings.json"), {})
     if offline != "directory" or check:
         populate(tiny.source)
@@ -121,7 +121,9 @@ def test_matrix(tiny, explicit, offline, check):
         args += ["--check"]
         old = snapshot(c.ROOT)
         if offline == "absent":
-            assert mi.main(args) == 0
+            assert mi.main(args) == 1
+            report = capsys.readouterr().out
+            assert "registration=unregistered" in report and "readiness=not_ready" in report
         else:
             with pytest.raises(SystemExit) as error:
                 mi.main(args)
@@ -135,35 +137,34 @@ def test_matrix(tiny, explicit, offline, check):
                                         "absent": "online"}[offline]
         assert not receipt["network_bytes"]
         assert (receipt["copied_bytes"] > 0) == (offline == "directory")
-        assert len(receipt["items"]) == 14
+        assert len(receipt["items"]) == 14 and receipt["schema"] == 2
+        assert receipt["access"] == dict.fromkeys(("ntv3", "vendor", "rf"), "not_attempted")
         assert_active()
     assert source == snapshot(tiny.source)
 
 
-@pytest.mark.parametrize("usage,redistribution", list(itertools.product(
-    ("pending", "approved", "blocked"), repeat=2)))
-def test_rights(tiny, usage, redistribution):
+@pytest.mark.parametrize("key,value", [
+    ("policy_version", 1), ("redistribute", False), ("files", []),
+    ("software_compat", {}), ("source_mapping", {}), ("model_version", "test"),
+    ("usage_policy", {}), ("source_id", "vendor"), ("usage_status", "approved"),
+])
+def test_reject_redundant_fields(tiny, key, value):
     populate(tiny.source)
-    src = tiny.plan["sources"][1]
-    for key, state in (("usage", usage), ("redistribution", redistribution)):
-        src[key + "_status"] = state
-        src[key + "_evidence"] = None if state == "pending" else ["synthetic-only"]
+    target = tiny.plan["sources"]["vendor"] if key in ("usage_policy", "source_id", "usage_status") else tiny.plan
+    target[key] = value
     tiny.pin()
-    status = 0 if usage == "approved" else 1
-    rec = result("--offline", code=status)
-    assert rec["licence"]["sources"][1] == src
-    if not status:
-        assert_active()
-    else:
-        with pytest.raises(c.Error, match="Usage"):
-            c.verified_assets({}, "predict")
+    rec = result("--offline", code=1)
+    assert rec["phase"] == "setup" and not rec["activated"]
+    with pytest.raises(c.Error):
+        c.verified_assets({}, "predict")
 
 
-@pytest.mark.parametrize("bad", [None, "", ["  "], [], ["good", None]])
-def test_evidence(tiny, bad):
-    tiny.plan["sources"][0]["usage_evidence"] = bad
-    tiny.pin()
-    assert result(code=1)["phase"] == "setup"
+@pytest.mark.parametrize("key", ["usage_evidence", "usage_status", "licence", "token", "accept_terms"])
+def test_no_private_confirmation_config(tiny, key):
+    populate(tiny.source)
+    put(c.CFG / "local.json", {key: "not-for-registration"})
+    rec = result(code=1)
+    assert rec["phase"] == "setup" and "not-for-registration" not in c.compact(rec)
 
 
 @pytest.mark.parametrize("args", [["--config"], ["--offline", ""], ["--config", ""],
@@ -232,17 +233,17 @@ def test_config_byte_identity(tiny, name):
 def test_wrong_definition(tiny, mutation):
     plan = tiny.plan
     if mutation == "revision":
-        plan["sources"][1]["revision"] = "main"
+        plan["sources"]["vendor"]["revision"] = "main"
     if mutation == "order":
-        plan["files"][-1]["parts"].reverse()
+        plan["sources"]["rf"]["multipart"]["sha256"].pop(5)
     if mutation == "size":
-        plan["files"][0]["size_bytes"] += 1
+        plan["sources"]["rf"]["multipart"]["part_bytes"] += 1
     if mutation == "path":
-        plan["files"][0]["path"] = "../x"
+        tiny.assets["files"][0]["path"] = "../x"
     if mutation == "compat":
-        plan["software_compat"]["stages"]["prepare"] = "future"
+        tiny.assets["schema"] = 30
     if mutation == "mapping":
-        plan["source_mapping"]["files"][0]["transform"] = "rewrite"
+        plan["sources"]["vendor"]["acquisition"] = "official_download"
     if mutation == "schema":
         plan["schema"] = 30
     tiny.pin()
@@ -293,13 +294,16 @@ def test_quota(tiny, monkeypatch):
 
 def test_real_pins(tmp_path):
     plan, threshold = c.delivery()
-    assert all(src["usage_status"] == src["redistribution_status"] == "pending"
-               for src in plan["sources"])
+    raw = c.read_json(c.CFG / "model_delivery.json")
+    assert set(raw) == {"schema", "assets_sha256", "contract_sha256", "sources"} and raw["schema"] == 2
+    assert {k: v["acquisition"] for k, v in raw["sources"].items()} == {
+        "ntv3": "official_download", "vendor": "user_provided", "rf": "official_download",
+    }
     assert sum(r["size_bytes"] for r in plan["files"]) == 27355546503
     assert threshold["size_bytes"] == 458
     stage = next(row for row in plan["files"] if row["assembly"] == "concat")
     assert len(stage["parts"]) == 22 and stage["size_bytes"] == 22864832025
-    for name in ("tools/model_install.py", "tools/transfer.py", "scripts/common.py",
+    for name in ("requirements.txt", "tools/model_install.py", "tools/transfer.py", "scripts/common.py",
                  "config/contract.json", "config/model_delivery.json", "config/assets.json",
                  "config/local.example.json", "config/thresholds.tsv"):
         (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
@@ -308,12 +312,15 @@ def test_real_pins(tmp_path):
     for args in ([], ["--config", "config/local.example.json"]):
         bundle = subprocess.run([sys.executable, "-B", "tools/model_install.py", *args, "--check"],
                                 cwd=tmp_path, text=True, capture_output=True)
-        assert bundle.returncode == 1 and "Usage not approved" in bundle.stderr
+        assert bundle.returncode == 1
+        assert "readiness=not_ready" in bundle.stdout
         assert before == snapshot(tmp_path)
 
 
 @pytest.fixture
 def local(tiny, monkeypatch):
+    for rel in ("models/ntv3", "vendor/ntv3"):
+        shutil.copytree(tiny.source / rel, tiny.work / rel)
     state = SimpleNamespace(requests=[], fault=None)
 
     class Handler(BaseHTTPRequestHandler):
@@ -341,6 +348,8 @@ def local(tiny, monkeypatch):
         opener = build_opener(ProxyHandler({}))
         def loopback(url, headers):
             from urllib.request import Request
+            base = "https://github.com/chrisjack007/IncFinder_showcase/releases/download/v0.5.0rc2/"
+            assert url.startswith(base) and url[len(base):] in tiny.blobs
             req = Request(f"http://127.0.0.1:{server.server_port}/" + url.rsplit("/", 1)[1],
                           headers=headers)
             return opener.open(req, timeout=4)
@@ -368,6 +377,7 @@ def test_loopback_resume(tiny, local):
     assert local.requests == [("stage2.joblib.part-022", parts[-1]["received_bytes"])]
     assert restored["network_bytes"] + failure["network_bytes"] == sum(map(len, tiny.blobs.values()))
     assert len(restored["items"][-1]["parts"]) == 22
+    assert restored["access"] == {"ntv3": "not_attempted", "vendor": "not_attempted", "rf": "success"}
     assert_active()
     assert result()["network_bytes"] == 0
 
@@ -387,19 +397,14 @@ def test_part_tamper_repair(tiny, local):
 
 
 def test_wrong_final_digest(tiny, local):
-    path = tiny.plan["files"][-1]["path"]
-    assets = c.read_json(c.CFG / "assets.json")
-    for row in [*tiny.plan["files"], *assets["files"]]:
-        if row["path"] == path:
-            row["sha256"] = "1" * 64
-    put(c.CFG / "assets.json", assets)
-    with pytest.MonkeyPatch.context() as m:
-        m.setattr(c, "MANIFEST", c.sha(c.CFG / "assets.json"))
-        tiny.plan["assets_sha256"] = c.MANIFEST
-        tiny.pin()
-        rec = result(code=1)
-        assert all(p["status"] == "verified" for p in rec["items"][-1]["parts"])
-        assert not (tiny.work / path).exists()
+    path = "models/rf/stage2.joblib"
+    row = next(r for r in tiny.assets["files"] if r["path"] == path)
+    row["sha256"] = "1" * 64
+    tiny.pin()
+    rec = result(code=1)
+    parts = rec["items"][-1]["parts"]
+    assert len(parts) == 22 and all(p["status"] == "verified" for p in parts)
+    assert not (tiny.work / path).exists()
 
 
 def fail_receipt(record):
@@ -444,7 +449,8 @@ def test_c4_original_retry(tiny, local, monkeypatch):
         patch.setattr(mi, "save_receipt", fail_receipt)
         assert mi.main([]) == 1
     previous = c.read_json(next((c.ROOT / ".install/work").glob("*.json")))
-    assert len(local.requests) == 34
+    assert len(local.requests) == 23
+    assert {name for name, _ in local.requests} == set(tiny.blobs)
     local.requests.clear()
     retry = result()
     assert retry["resumed_from"] == previous["install_id"] != retry["install_id"]
@@ -477,14 +483,22 @@ def test_c6_failed_candidate(tiny, monkeypatch):
     assert not c.registered(c.model_dirs({}))
 
 
-def test_c7_read_only(tiny):
-    for status in (1, 0):
-        before = snapshot(c.ROOT)
-        assert mi.main(["--check"]) == status
-        assert before == snapshot(c.ROOT)
-        if status:
+def test_c7_read_only(tiny, capsys):
+    for populated in (False, True):
+        if populated:
             populate(tiny.source)
-    assert not records() and not c.registered(c.model_dirs({}))
+        before = snapshot(c.ROOT)
+        assert mi.main(["--check"]) == 1
+        report = capsys.readouterr().out
+        assert "registration=unregistered" in report and "readiness=not_ready" in report
+        assert before == snapshot(c.ROOT)
+        assert not records() and not c.registered(c.model_dirs({}))
+    result("--offline")
+    before = snapshot(c.ROOT)
+    capsys.readouterr()
+    assert mi.main(["--check"]) == 0
+    assert "registration=registered" in capsys.readouterr().out
+    assert before == snapshot(c.ROOT)
 
 
 def test_crash_recovery(tiny, monkeypatch):
@@ -519,7 +533,7 @@ def test_bad_receipt(tiny):
     populate(tiny.source)
     rec = result("--offline")
     path = c.ROOT / ".install/receipts" / (rec["install_id"] + ".json")
-    for key in ("items", "licence", "model_version", "location", "delivery_sha256", "activated"):
+    for key in ("items", "licence", "model_version", "location", "delivery_sha256", "activated", "access"):
         put(path, {k: v for k, v in rec.items() if k != key})
         with pytest.raises(c.Error):
             c.verified_assets({}, "encode")
@@ -616,7 +630,7 @@ def test_incomplete_source_no_network(tiny):
     assert_active()
 
 
-def test_approved_shared_scope(tiny):
+def test_same_user_external_scope(tiny):
     settings = {k: str(tiny.work.parent / "shared" / v) for k, v in c.MODEL_DIRS.items()}
     put(Path("shared.json"), settings)
     for extra in (["--offline", "offline tree"], ["--offline"], []):
@@ -655,17 +669,16 @@ def test_rerun_after_permission_correction(tiny, monkeypatch):
 
 
 @pytest.mark.parametrize("name", ["ntv3", "vendor", "rf"])
-def test_pending_never_fetches(tiny, name):
-    src = next(s for s in tiny.plan["sources"] if s["source_id"] == name)
-    src.update(usage_status="pending", usage_evidence=None)
+def test_invalid_source_never_fetches(tiny, name):
+    tiny.plan["sources"][name]["kind"] = "unknown"
     tiny.pin()
     for args in [[], ["--offline"], ["--offline", tiny.source]]:
         rec = result(*args, code=1)
-        assert rec["phase"] == "eligibility" and not rec["network_bytes"] and not rec["copied_bytes"]
+        assert rec["phase"] == "setup" and not rec["network_bytes"] and not rec["copied_bytes"]
         assert not (c.ROOT / "models").exists()
 
 
-@pytest.mark.parametrize("phase", ["config", "threshold", "rights", "missing"])
+@pytest.mark.parametrize("phase", ["config", "threshold", "acquisition", "missing"])
 def test_fix1_directory_before_failure(tiny, monkeypatch, phase):
     options = ["--offline", "missing" if phase == "missing" else "offline tree"]
     expected = str(Path(options[-1]).absolute())
@@ -673,8 +686,8 @@ def test_fix1_directory_before_failure(tiny, monkeypatch, phase):
         options += ["--config", "absent.json"]
     elif phase == "threshold":
         (c.CFG / "thresholds.tsv").write_bytes(b"broken")
-    elif phase == "rights":
-        tiny.plan["sources"][0].update(usage_status="pending", usage_evidence=None)
+    elif phase == "acquisition":
+        tiny.plan["sources"]["vendor"]["acquisition"] = "official_download"
         tiny.pin()
     old = snapshot(tiny.source)
     if phase != "missing":
@@ -695,7 +708,7 @@ def test_fix1_other_states(tiny, args):
 def test_fix2_objects(tiny):
     rec = result("--offline", tiny.source)
     assert rec["licence"] == {"sources": tiny.plan["sources"]}
-    assert rec["compatibility"] == tiny.plan["software_compat"]
+    assert rec["compatibility"] == c.delivery()[0]["software_compat"]
     assert_active()
 
 
@@ -814,7 +827,7 @@ def test_fix3_full_source_selective_copy(tiny, complete, monkeypatch):
 
     monkeypatch.setattr(mi, "observed", trace)
     rec = result("--offline", tiny.source)
-    assert inspected == {r["path"] for r in tiny.plan["files"]}
+    assert inspected == {r["path"] for r in tiny.assets["files"] if r["path"] != "config/thresholds.tsv"}
     assert rec["copied_bytes"] == (0 if complete else (tiny.source / gap).stat().st_size)
     assert rec["network_bytes"] == 0
     assert old == snapshot(tiny.source)

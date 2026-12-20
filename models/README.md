@@ -1,12 +1,37 @@
 # 模型目录
 
-本目录只随工程提供说明。运行前请阅读 [LICENSE](../LICENSE) 与 [第三方材料第 2、3、7 节](../THIRD_PARTY.md)。原许可中提到的分发清单属于原发行目录。本版根据 [资产清单](../config/assets.json) 核对文件，根据 [计算定义](../config/contract.json) 解释模型版本。
+本目录只随工程提供说明。请先阅读 [LICENSE](../LICENSE) 与 [第三方材料第 2、3、7 节](../THIRD_PARTY.md)。按[分发清单](../config/model_delivery.json)确定官方来源和固定修订，按[资产清单](../config/assets.json)逐件核对文件名、大小和 SHA-256。[计算定义](../config/contract.json)记录模型版本及原计算依据。
 
-| 配置键 | 指向的目录 | 目录内应有的文件 |
-|---|---|---|
-| `nt_dir` | 如 `models/ntv3/` | 官方固定修订的权重、配置、分词文件、README 和 MODEL-LICENSE.md，共 7 件 |
-| `rf_dir` | 如 `models/rf/` | 原发行的 stage1.joblib、stage2.joblib 两个完整文件 |
+## NTv3 权重与随附文件
 
-先确认来源、用途和取得资格。NTv3 由获准用户从官方取得，保留原许可及说明。RF 第二阶段的分卷须按原发行顺序完整合并并对照清单。不要加载来源不明的 joblib，不要将分卷、缓存、许可凭证或权重加入仓库。
+获得官方访问资格后，从 `InstaDeepAI/NTv3_650M_pre` 的 `sources.ntv3.revision` 指定修订自行取得以下 7 件原件，放到 `nt_dir` 直接指向的目录。默认布局如下。
 
-还需设置 [vendor_dir](../vendor/README.md)。请参照 [配置示例](../config/local.example.json) 在仓库外准备配置，或使用本工程的 `config/local.json`。建议用绝对路径直接指向各文件所在目录。配置三键全缺时采用上述工程内路径及 `vendor/ntv3`。独立安装器按[现行分发清单](../config/model_delivery.json)核对，使用资格待核时拒绝安装与启用。操作见[标准版说明](../README.md)。离线使用已有合规材料时也应核对大小、SHA-256 和版本。向他人转交须另核相应权利。
+```text
+models/ntv3/
+├── model.safetensors
+├── config.json
+├── tokenizer_config.json
+├── special_tokens_map.json
+├── vocab.json
+├── MODEL-LICENSE.md
+└── README.md
+```
+
+这里的 `README.md` 是上游模型说明，与当前目录的说明分开存放。保留上游许可和文件原名。`official_download` 标明官方来源获取方式，本版未开放 NTv3 自动取件。缺件时请自行补齐。还需单独准备 [vendor_dir 下的四份配套源码](../vendor/README.md)。
+
+## 两阶段 RF 权重
+
+`rf_dir` 默认是 `models/rf/`，最终应有两个完整文件。
+
+| 文件 | 来源与校验 |
+|---|---|
+| `stage1.joblib` | 原发行的单个文件，核对整件 |
+| `stage2.joblib` | 原发行的 `stage2.joblib.part-001` 至 `part-022`，按序逐卷核对，拼接后再核对整件 |
+
+安装器可从指定发行页按需取得缺失的 RF 权重。第二阶段末卷较短，按分发清单中的卷序和摘要校验，再按资产清单核对整件字节数和摘要。请为分卷缓存和合并后的文件同时留足空间。若所有材料在同一磁盘，13 件外部文件加完整分卷约占 50.22 GB，另需临时空间。离线导入时还要计算来源所占空间。
+
+已有完整权重时可直接原地核验登记。自备离线来源目录应提供两份完整权重，不能只放分卷。不要加载来历不明的 joblib 文件，不要提交权重、分卷、缓存或凭据。向他人转交前须另行核实权利。
+
+## 目录配置和登记
+
+使用工程内默认目录时无需额外配置。外置文件请参照[配置示例](../config/local.example.json)，同时设置 `nt_dir`、`vendor_dir` 和 `rf_dir`。安装和业务运行使用同一份配置。原地登记、离线导入、联网补齐 RF 及只读检查见[标准版说明](../README.md)。文件齐全但未登记时，`--check` 返回 1，检查本身不会启用模型。

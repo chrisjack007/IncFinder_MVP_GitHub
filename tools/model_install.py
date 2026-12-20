@@ -15,10 +15,18 @@ import common as c
 import transfer
 
 
+class InstallerParser(argparse.ArgumentParser):
+    def error(self, message):
+        # argparse can echo unknown values, including accidentally supplied credentials.
+        if message.startswith("unrecognized arguments") or "ignored explicit argument" in message:
+            message = "invalid arguments; use --help for supported options"
+        super().error(message)
+
+
 def parse(argv):
-    parser = argparse.ArgumentParser(
+    parser = InstallerParser(
         allow_abbrev=False,
-        description="Validate and install approved models. Default: reuse, then fetch missing files.",
+        description="Verify local NTv3 assets and user-provided code. Only missing RF files can be downloaded.",
         epilog="For an interrupted install, rerun the exact command. Never change local.json.",
     )
     parser.add_argument("--config", metavar="FILE", help="whole configuration (default: local.json or project)")
@@ -26,10 +34,10 @@ def parse(argv):
     modes.add_argument("--offline", nargs="?", const=True, metavar="DIR",
                        help="never connect; register existing files or import from read-only DIR")
     modes.add_argument("--check", action="store_true",
-                       help="only inspect installed files and eligibility; no receipt or activation")
+                       help="read-only readiness: 0 ready, 1 not ready, 2 invalid arguments")
     args = parser.parse_args(argv)
     for flag, value in (("--config", args.config), ("--offline", args.offline)):
-        if (isinstance(value, str) and not value.strip()) or sum(
+        if (isinstance(value, str) and (not value.strip() or "://" in value or "?" in value or "#" in value)) or sum(
                 a.split("=", 1)[0] == flag for a in argv) > 1:
             parser.error("provide " + flag + " once with a valid path")
     return args
@@ -59,10 +67,11 @@ def matches(path, spec, report=None):
 
 
 def url_for(source, name):
-    repo = source["repository"]
-    if source["kind"] == "github":
-        return f"https://github.com/{repo}/releases/download/{source['tag']}/{name}"
-    return f"https://huggingface.co/{repo}/resolve/{source['revision']}/{name}"
+    # Only RF downloads are enabled. Never make a metadata or file request for vendor code.
+    c.setup(source["kind"] == "github" and source["acquisition"] == "official_download"
+            and source["repository"] == "chrisjack007/IncFinder_showcase"
+            and source["tag"] == "v0.5.0rc2", "Unsupported automatic download")
+    return f"https://github.com/{source['repository']}/releases/download/{source['tag']}/{name}"
 
 
 def target(dirs, row):
@@ -76,7 +85,7 @@ def info(row):
                 actual_bytes=None, actual_sha256=None, status="unchecked")
 
 
-def describe(args, record):
+def describe(args, record, *, inspection=False):
     cfg = c.config(args)
     dirs = c.model_dirs(cfg)
     record.update(config_sha256=cfg["config_source"]["sha256"],
@@ -84,7 +93,7 @@ def describe(args, record):
                   location={k: str(v) for k, v in dirs.items()},
                   deployment=c.deployment(dirs),
                   layout_id=c.layout_id(dirs))
-    plan, threshold = c.delivery()
+    plan, threshold = c.delivery(inspection=inspection)
     record.update(software_version=plan["software_compat"]["release"],
                   model_version=plan["model_version"], delivery_sha256=c.DELIVERY,
                   assets_sha256=plan["assets_sha256"], contract_sha256=plan["contract_sha256"],
@@ -112,18 +121,34 @@ def scan(plan, dirs, items, *, pending=False):
 
 def inspect(args):
     report = {}
-    dirs, plan = describe(args, report)
-    c.check_markers(dirs)
-    gaps = scan(plan, dirs, report["items"], pending=True)
-    for item in report["items"]:
-        print(item["status"], item["path"], item["actual_bytes"], item["actual_sha256"])
-    for source in plan["sources"]:
-        print(source["source_id"], "usage=" + source["usage_status"],
-              "redistribution=" + source["redistribution_status"])
-    print(f"Verified {len(plan['files']) - len(gaps)}/13 external assets and project threshold.")
-    c.require_usage(plan)
-    c.setup(not gaps, "Missing or invalid assets")
-    print("Inspection only. Registration unchanged.")
+    integrity = compatibility = registration = "unknown"
+    ready = False
+    try:
+        dirs, plan = describe(args, report, inspection=True)
+        mismatched = report["compatibility"]["mismatched"]
+        compatibility = "incompatible" if mismatched else "compatible"
+        if mismatched:
+            print("Missing or incompatible dependencies:", ", ".join(mismatched))
+        for key, source in plan["sources"].items():
+            print(key, "acquisition=" + source["acquisition"], "access=not_attempted")
+        gaps = scan(plan, dirs, report["items"], pending=True)
+        integrity = "incomplete" if gaps else "complete"
+        for item in report["items"]:
+            print(item["status"], item["path"], item["actual_bytes"], item["actual_sha256"])
+        if mismatched:
+            return 1
+        registration = "unregistered"
+        c.check_markers(dirs)
+        if c.registered(dirs):
+            registration = "registered"
+            ready = not gaps
+    finally:
+        if "compatibility" in report and compatibility == "unknown":
+            compatibility = "incompatible" if report["compatibility"]["mismatched"] else "compatible"
+            integrity = "incomplete"
+        print("integrity=" + integrity, "compatibility=" + compatibility,
+              "registration=" + registration, "readiness=" + ("ready" if ready else "not_ready"))
+    return 0 if ready else 1
 
 
 @contextmanager
@@ -190,9 +215,14 @@ def combine(files, dest, spec, metrics=None):
 
 
 def download(source, row, dest, item, stats):
+    c.setup(row["source_id"] == "rf", "Only RF may be downloaded by this installer")
+    before = stats["network_bytes"]
     if row["assembly"] == "single":
         transfer.fetch(url_for(source, row["source_path"]), dest, row, stats)
-        item["action"] = "downloaded"
+        if stats["network_bytes"] == before:
+            item.update(action="reused", from_cache=True)
+        else:
+            item["action"] = "downloaded"
         return
     item["action"] = "merged"
     item["parts"] = []
@@ -216,7 +246,7 @@ def download(source, row, dest, item, stats):
 
 
 def stage(missing, plan, dirs, origin, key, record):
-    sources = {s["source_id"]: s for s in plan["sources"]}
+    sources = plan["sources"]
     for row, item in missing:
         record["current_item"] = row["path"]
         folder = target(dirs, row).parent
@@ -251,12 +281,14 @@ def source_tree(source_dir, dirs, plan, missing):
     for key in dirs:
         source = c.safe_path(origin / key)
         c.setup(source.is_dir() and os.access(source, os.R_OK | os.X_OK),
-                "Missing or unreadable offline directory: " + key)
+                "Missing or unreadable offline directory: " + key
+                + (" at " + c.VENDOR_REVISION if key == "vendor/ntv3" else ""))
         c.validate_directory(source, {r["source_path"] for r in plan["files"]
                                       if str(Path(r["path"]).parent) == key})
     for row in plan["files"]:
+        revision = " at " + c.VENDOR_REVISION if row["source_id"] == "vendor" else ""
         c.setup(matches(c.safe_path(origin / row["path"]), row),
-                "Offline source missing or invalid: " + row["path"])
+                "Offline source missing or invalid: " + row["path"] + revision)
     return origin
 
 
@@ -275,12 +307,21 @@ def begin_work(record):
     path = c.safe_path(c.ROOT / ".install" / "work" / (key + ".json"), private=True)
     if path.exists():
         observed(path)
-        previous = c.read_json(path)
+        previous = c.read_json(path, unique_keys=True)
         previous_id = previous["install_id"]
         c.setup(previous["key"] == key and str(uuid.UUID(previous_id)) == previous_id,
                 "Untrusted installation journal")
         prior = c.safe_path(c.ROOT / ".install" / "receipts" / (previous_id + ".json"), private=True)
-        if not prior.exists() or c.read_json(prior).get("status") in ("failed", "partial"):
+        if prior.exists():
+            observed(prior)
+            old = c.read_json(prior, unique_keys=True)
+            c.setup(old.get("schema") == c.RECEIPT_SCHEMA and old.get("install_id") == previous_id
+                    and old.get("request_sha256") == key == c.request_key(old),
+                    "Conflicting previous installation receipt")
+            if old.get("status") in ("failed", "partial"):
+                record["resumed_from"] = previous_id
+        else:
+            # A crash before the receipt is covered by the original request journal.
             record["resumed_from"] = previous_id
     temp = path.with_name(record["install_id"] + ".tmp")
     c.write_json(temp, {"key": key, "install_id": record["install_id"]})
@@ -349,19 +390,23 @@ def commit(dirs, plan, record, key, missing):
 
 def install(args, record):
     dirs, plan = describe(args, record)
-    record["phase"] = "eligibility"
-    c.require_usage(plan)
     record["phase"] = "preflight"
     key = record["request_sha256"] = c.request_key(record)
     with ExitStack() as locks:
         for folder in sorted(dirs.values()):
             if folder.exists():
                 locks.enter_context(exclusive(folder))
-                marker = c.safe_path(folder / c.PENDING, private=True)
-                if marker.exists():
-                    c.setup(marker.is_file() and c.read_json(marker).get("key") == key,
-                            "Unfinished activation; rerun the original command")
+        c.check_markers(dirs, retry_key=key)
         missing = scan(plan, dirs, record["items"], pending=True)
+        in_place = record["source_dir"] is None or all(
+            Path(record["source_dir"]) / rel == dest for rel, dest in dirs.items())
+        vendor = [r["path"] for r, item in missing if r["source_id"] == "vendor"
+                  and (in_place or item["status"] == "invalid")]
+        c.setup(not vendor, "Supply original files from InstaDeepAI/ntv3_base_model at "
+                + c.VENDOR_REVISION + ": " + ", ".join(vendor))
+        if args.offline is None:
+            nt = [r["path"] for r, _ in missing if r["source_id"] == "ntv3"]
+            c.setup(not nt, "NTv3 automatic download unavailable. Provide official files: " + ", ".join(nt))
         c.setup(not any(entry["status"] == "invalid" for _, entry in missing),
                 "Existing file differs; preserve it and select a clean versioned location")
         c.setup(not (args.offline is True and missing), "Incomplete in-place offline assets")
@@ -396,7 +441,8 @@ def diagnostic(exc):
 
 def run(args):
     transport = "online" if args.offline is None else "existing" if args.offline is True else "offline"
-    record = dict(schema=1, install_id=str(uuid.uuid4()), started_at=c.utc(), phase="setup",
+    record = dict(schema=c.RECEIPT_SCHEMA, access=dict.fromkeys(c.GROUPS, "not_attempted"),
+                  install_id=str(uuid.uuid4()), started_at=c.utc(), phase="setup",
                   config_source="explicit" if args.config else
                   "local" if os.path.lexists(c.CFG / "local.json") else "defaults",
                   offline_state={"online": "absent", "existing": "bare", "offline": "directory"}[transport],
@@ -437,8 +483,7 @@ def main(argv=None):
     args = parse(sys.argv[1:] if argv is None else argv)
     try:
         if args.check:
-            inspect(args)
-            return 0
+            return inspect(args)
         return run(args)
     except (Exception, KeyboardInterrupt) as exc:
         print(diagnostic(exc), file=sys.stderr)

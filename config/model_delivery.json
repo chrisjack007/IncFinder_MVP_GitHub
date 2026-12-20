@@ -1,337 +1,59 @@
 {
-  "schema": 1,
-  "delivery_version": "1",
-  "model_version": "0.5.0rc2",
-  "software_compat": {
-    "release": "v0.5.0rc2-linux.21",
-    "schema_version": "1",
-    "stages": {
-      "prepare": "1",
-      "encode": "1",
-      "predict": "1",
-      "aggregate": "1",
-      "write": "1"
-    }
-  },
+  "schema": 2,
   "assets_sha256": "03a719bb355cb7a221d6ae60bb12dd7716eb9b28d8b68252eb2788dce19e66cc",
   "contract_sha256": "a0992927feb6d7ceb4cbf702d9c180447fd32be321bb4809c0b03cfcd5fd13d7",
-  "sources": [
-    {
-      "source_id": "ntv3",
+  "sources": {
+    "ntv3": {
       "kind": "huggingface",
       "repository": "InstaDeepAI/NTv3_650M_pre",
       "revision": "5e6050bed864a5a8fb32481096bf555495316b31",
       "access": "gated",
-      "license_ref": "https://huggingface.co/InstaDeepAI/NTv3_650M_pre/blob/5e6050bed864a5a8fb32481096bf555495316b31/MODEL-LICENSE.md",
-      "scope": "NTv3 checkpoint and accompanying files for local non-commercial research by the authorized user. Redistribution requires separate review.",
-      "usage_status": "pending",
-      "usage_evidence": null,
-      "redistribution_status": "pending",
-      "redistribution_evidence": null
+      "acquisition": "official_download",
+      "license_ref": "https://huggingface.co/InstaDeepAI/NTv3_650M_pre/blob/5e6050bed864a5a8fb32481096bf555495316b31/MODEL-LICENSE.md"
     },
-    {
-      "source_id": "vendor",
+    "vendor": {
       "kind": "huggingface",
       "repository": "InstaDeepAI/ntv3_base_model",
       "revision": "27682ed2f537a4c4fcc356b6b8201e7dfceca602",
       "access": "gated",
-      "license_ref": "https://huggingface.co/InstaDeepAI/ntv3_base_model/blob/27682ed2f537a4c4fcc356b6b8201e7dfceca602/MODEL-LICENSE.md",
-      "scope": "Four unmodified source files for local non-commercial research by the authorized user. Check applicable repository terms separately for code use and redistribution.",
-      "usage_status": "pending",
-      "usage_evidence": null,
-      "redistribution_status": "pending",
-      "redistribution_evidence": null
+      "acquisition": "user_provided",
+      "license_ref": "https://huggingface.co/InstaDeepAI/ntv3_base_model/blob/27682ed2f537a4c4fcc356b6b8201e7dfceca602/MODEL-LICENSE.md"
     },
-    {
-      "source_id": "rf",
+    "rf": {
       "kind": "github",
       "repository": "chrisjack007/IncFinder_showcase",
       "tag": "v0.5.0rc2",
       "access": "public",
+      "acquisition": "official_download",
       "license_ref": "https://github.com/chrisjack007/IncFinder_showcase/blob/046307df31d02dd5e66986f73f22bcad0b58eab7/NT_V3_650M_TSRF_SW/LICENSE",
-      "scope": "Two RF weights for local non-commercial research by the authorized user. Redistribution requires separate review under the InstaDeep Open Model Licence v1.0, including section 3(d).",
-      "usage_status": "pending",
-      "usage_evidence": null,
-      "redistribution_status": "pending",
-      "redistribution_evidence": null
-    }
-  ],
-  "files": [
-    {
-      "path": "models/ntv3/config.json",
-      "source_id": "ntv3",
-      "source_path": "config.json",
-      "size_bytes": 1755,
-      "sha256": "2cc294adf8868f3f116e4a136ae06ac90d0d367edaecd56288ac11bd60bbe68a",
-      "assembly": "single"
-    },
-    {
-      "path": "models/ntv3/model.safetensors",
-      "source_id": "ntv3",
-      "source_path": "model.safetensors",
-      "size_bytes": 2607356620,
-      "sha256": "4052aeda062de895e3734e3fac2aea10d1b40149995543cf4f6a9fba0a996b8c",
-      "assembly": "single"
-    },
-    {
-      "path": "models/ntv3/tokenizer_config.json",
-      "source_id": "ntv3",
-      "source_path": "tokenizer_config.json",
-      "size_bytes": 1479,
-      "sha256": "07019b4b8964bc28c08c23bf1e1704a2dcdf686d1b99ad211008429b34d1d0fb",
-      "assembly": "single"
-    },
-    {
-      "path": "models/ntv3/special_tokens_map.json",
-      "source_id": "ntv3",
-      "source_path": "special_tokens_map.json",
-      "size_bytes": 149,
-      "sha256": "4f98fb3de0902c87821f2e518a9f808ea1ffe3810882e4d429758a55dfbff009",
-      "assembly": "single"
-    },
-    {
-      "path": "models/ntv3/vocab.json",
-      "source_id": "ntv3",
-      "source_path": "vocab.json",
-      "size_bytes": 138,
-      "sha256": "dafebcb0654e403cc30269f52bed31f07fd8c55a1370be63a54d82b917c61153",
-      "assembly": "single"
-    },
-    {
-      "path": "models/ntv3/MODEL-LICENSE.md",
-      "source_id": "ntv3",
-      "source_path": "MODEL-LICENSE.md",
-      "size_bytes": 9003,
-      "sha256": "2c0ac3efbf59efbdfdf15bd0ac99d3093dfa87d50748d4635aef563cd46f76cb",
-      "assembly": "single"
-    },
-    {
-      "path": "models/ntv3/README.md",
-      "source_id": "ntv3",
-      "source_path": "README.md",
-      "size_bytes": 6749,
-      "sha256": "720bf43edca9472a457d6e3e4cd3b4b9a2f49c15b92c2d55c85b81e1a23bd845",
-      "assembly": "single"
-    },
-    {
-      "path": "vendor/ntv3/__init__.py",
-      "source_id": "vendor",
-      "source_path": "__init__.py",
-      "size_bytes": 66,
-      "sha256": "fc4dddbc65256840ee2b84a6be3f4662c4318b22b3bc1bf7878acbd6a7bfe380",
-      "assembly": "single"
-    },
-    {
-      "path": "vendor/ntv3/configuration_ntv3_pretrained.py",
-      "source_id": "vendor",
-      "source_path": "configuration_ntv3_pretrained.py",
-      "size_bytes": 8090,
-      "sha256": "e210b5ec18ebe626d8dd91b408a83fc20afc59bf6c5382084ee91b9b8be69df3",
-      "assembly": "single"
-    },
-    {
-      "path": "vendor/ntv3/modeling_ntv3_pretrained.py",
-      "source_id": "vendor",
-      "source_path": "modeling_ntv3_pretrained.py",
-      "size_bytes": 35193,
-      "sha256": "bc2157369fd9c73cc24323be8c38943871a2a7f1aaa1ca92a8945c1a65c4757a",
-      "assembly": "single"
-    },
-    {
-      "path": "vendor/ntv3/tokenization_ntv3.py",
-      "source_id": "vendor",
-      "source_path": "tokenization_ntv3.py",
-      "size_bytes": 7851,
-      "sha256": "59e507620a65cebaab59e977c8f2840ff2f208f0f1a6ec38ece6b53cb3eebda3",
-      "assembly": "single"
-    },
-    {
-      "path": "models/rf/stage1.joblib",
-      "source_id": "rf",
-      "source_path": "stage1.joblib",
-      "size_bytes": 1883287385,
-      "sha256": "c72909c77c219fce16a17b58439c00d140153065deb5017143d0060050b1396e",
-      "assembly": "single"
-    },
-    {
-      "path": "models/rf/stage2.joblib",
-      "source_id": "rf",
-      "source_path": "stage2.joblib",
-      "size_bytes": 22864832025,
-      "sha256": "e54dac5245b3f74281ae2c0243e956cfbc32202c0e51b4c35527886d1c8cb567",
-      "assembly": "concat",
-      "parts": [
-        {
-          "ordinal": 1,
-          "name": "stage2.joblib.part-001",
-          "size_bytes": 1073741824,
-          "sha256": "ebb699948a629c26aba5f83c4cd94e0560bc6965ef5ac9c0150b3b62d1d66974"
-        },
-        {
-          "ordinal": 2,
-          "name": "stage2.joblib.part-002",
-          "size_bytes": 1073741824,
-          "sha256": "47b688a3873e2b8deed9f0946e70358ea5130390b8eb94325a738036d2f6b948"
-        },
-        {
-          "ordinal": 3,
-          "name": "stage2.joblib.part-003",
-          "size_bytes": 1073741824,
-          "sha256": "ec02a2342221fdb19a291d920dfd791606f58afde7d02fc7cf4576c6f8ebc935"
-        },
-        {
-          "ordinal": 4,
-          "name": "stage2.joblib.part-004",
-          "size_bytes": 1073741824,
-          "sha256": "654863d78c68518d1cd14883e9623ada8ac6c50ae012061a158fc2ba4cdc2719"
-        },
-        {
-          "ordinal": 5,
-          "name": "stage2.joblib.part-005",
-          "size_bytes": 1073741824,
-          "sha256": "51e9b9b69120bc84adeff28756a6142cd26048cf9a0fb266f24729b7aed9d4c7"
-        },
-        {
-          "ordinal": 6,
-          "name": "stage2.joblib.part-006",
-          "size_bytes": 1073741824,
-          "sha256": "f270e418ff165c1070e596bd90b44cffb74a348e43811321061cedd2e6d4275d"
-        },
-        {
-          "ordinal": 7,
-          "name": "stage2.joblib.part-007",
-          "size_bytes": 1073741824,
-          "sha256": "87066f476d3ac2fbd1977957c7a287bcc25ffd49fc4a202fba96842930ed9528"
-        },
-        {
-          "ordinal": 8,
-          "name": "stage2.joblib.part-008",
-          "size_bytes": 1073741824,
-          "sha256": "62f28c3fa0217a3bf4a24ee6529a43e2156cbc4f4faf2957ca1f1a0462ba813f"
-        },
-        {
-          "ordinal": 9,
-          "name": "stage2.joblib.part-009",
-          "size_bytes": 1073741824,
-          "sha256": "085f7463c52d5bd49f9572f7372c5caaf5e3b30ee0d7a26d975d52f5080e1c9d"
-        },
-        {
-          "ordinal": 10,
-          "name": "stage2.joblib.part-010",
-          "size_bytes": 1073741824,
-          "sha256": "3fc1ed365724276951f592deb17ccae78455f6bdc6bd2a068183571eae3d8593"
-        },
-        {
-          "ordinal": 11,
-          "name": "stage2.joblib.part-011",
-          "size_bytes": 1073741824,
-          "sha256": "df1a098d7c55304ebe1b55e95ead2ace1f5c15c5868e4e6205740523d220db1f"
-        },
-        {
-          "ordinal": 12,
-          "name": "stage2.joblib.part-012",
-          "size_bytes": 1073741824,
-          "sha256": "90ad2d26d03126cb0f840b9ca7e5ba1c854ec35378c27ecf6c63cab9b0d6c1a3"
-        },
-        {
-          "ordinal": 13,
-          "name": "stage2.joblib.part-013",
-          "size_bytes": 1073741824,
-          "sha256": "62e12157906508a0ece49846c482eabc01eac302e997711743cff678d08a8c7a"
-        },
-        {
-          "ordinal": 14,
-          "name": "stage2.joblib.part-014",
-          "size_bytes": 1073741824,
-          "sha256": "1068ff17cf448a3392cec1ebed006aca5138aff0c3334e19564e2364a9879aaa"
-        },
-        {
-          "ordinal": 15,
-          "name": "stage2.joblib.part-015",
-          "size_bytes": 1073741824,
-          "sha256": "452785c7044e77bfb3cf77de2e8aac94c34b6fe12479d08432a0fcaf638c2e7f"
-        },
-        {
-          "ordinal": 16,
-          "name": "stage2.joblib.part-016",
-          "size_bytes": 1073741824,
-          "sha256": "267cd383d2e94069fca7dba60da09f1bbfb006561a296f641a5b33378cf33aae"
-        },
-        {
-          "ordinal": 17,
-          "name": "stage2.joblib.part-017",
-          "size_bytes": 1073741824,
-          "sha256": "5ee5b76b3d432b0077e8b5893d961ecfda97c928b049e24c1b65fde89f7e5f1e"
-        },
-        {
-          "ordinal": 18,
-          "name": "stage2.joblib.part-018",
-          "size_bytes": 1073741824,
-          "sha256": "65c99e909f4d366009d6a4a3d7499010ab726928f84560755657718289ce9820"
-        },
-        {
-          "ordinal": 19,
-          "name": "stage2.joblib.part-019",
-          "size_bytes": 1073741824,
-          "sha256": "f1672178a062f46ddd0c49240e641cbfb9707b8c8f9ac612f0937f71f572f399"
-        },
-        {
-          "ordinal": 20,
-          "name": "stage2.joblib.part-020",
-          "size_bytes": 1073741824,
-          "sha256": "4147754326ffdb620d7255830ad2b2cb9fb46fd9f3c843b536b858ba07671d6d"
-        },
-        {
-          "ordinal": 21,
-          "name": "stage2.joblib.part-021",
-          "size_bytes": 1073741824,
-          "sha256": "15fbdef2e607723528a6fa6a1b287675755e3ddda8c4323c1f24914f89de3eee"
-        },
-        {
-          "ordinal": 22,
-          "name": "stage2.joblib.part-022",
-          "size_bytes": 316253721,
-          "sha256": "28f8acfa49118ce49fa0f5a6c1b050922fcc8fc7eda0b47e29f871f4b4b9692b"
-        }
-      ]
-    }
-  ],
-  "source_mapping": {
-    "compute_revision": "0ecff3637f0d3ba5b686d1095083218157c2ca34",
-    "delivery_revision": "27682ed2f537a4c4fcc356b6b8201e7dfceca602",
-    "files": [
-      {
-        "path": "vendor/ntv3/__init__.py",
-        "source_path": "__init__.py",
-        "size_bytes": 66,
-        "sha256": "fc4dddbc65256840ee2b84a6be3f4662c4318b22b3bc1bf7878acbd6a7bfe380",
-        "transform": "identity",
-        "git_blob": "21dca63128345565c1bb4b61f896672ee844fedf"
-      },
-      {
-        "path": "vendor/ntv3/configuration_ntv3_pretrained.py",
-        "source_path": "configuration_ntv3_pretrained.py",
-        "size_bytes": 8090,
-        "sha256": "e210b5ec18ebe626d8dd91b408a83fc20afc59bf6c5382084ee91b9b8be69df3",
-        "transform": "identity",
-        "git_blob": "adefe5a8de99e985866c55cbe976a4c5fb31974b"
-      },
-      {
-        "path": "vendor/ntv3/modeling_ntv3_pretrained.py",
-        "source_path": "modeling_ntv3_pretrained.py",
-        "size_bytes": 35193,
-        "sha256": "bc2157369fd9c73cc24323be8c38943871a2a7f1aaa1ca92a8945c1a65c4757a",
-        "transform": "identity",
-        "git_blob": "94bed3c8b70ef969ca5f1601c60ea14596c22f24"
-      },
-      {
-        "path": "vendor/ntv3/tokenization_ntv3.py",
-        "source_path": "tokenization_ntv3.py",
-        "size_bytes": 7851,
-        "sha256": "59e507620a65cebaab59e977c8f2840ff2f208f0f1a6ec38ece6b53cb3eebda3",
-        "transform": "identity",
-        "git_blob": "562382464d30e8c87ded587abcfdc2b77a1cc206"
+      "multipart": {
+        "file": "stage2.joblib",
+        "part_bytes": 1073741824,
+        "sha256": [
+          "ebb699948a629c26aba5f83c4cd94e0560bc6965ef5ac9c0150b3b62d1d66974",
+          "47b688a3873e2b8deed9f0946e70358ea5130390b8eb94325a738036d2f6b948",
+          "ec02a2342221fdb19a291d920dfd791606f58afde7d02fc7cf4576c6f8ebc935",
+          "654863d78c68518d1cd14883e9623ada8ac6c50ae012061a158fc2ba4cdc2719",
+          "51e9b9b69120bc84adeff28756a6142cd26048cf9a0fb266f24729b7aed9d4c7",
+          "f270e418ff165c1070e596bd90b44cffb74a348e43811321061cedd2e6d4275d",
+          "87066f476d3ac2fbd1977957c7a287bcc25ffd49fc4a202fba96842930ed9528",
+          "62f28c3fa0217a3bf4a24ee6529a43e2156cbc4f4faf2957ca1f1a0462ba813f",
+          "085f7463c52d5bd49f9572f7372c5caaf5e3b30ee0d7a26d975d52f5080e1c9d",
+          "3fc1ed365724276951f592deb17ccae78455f6bdc6bd2a068183571eae3d8593",
+          "df1a098d7c55304ebe1b55e95ead2ace1f5c15c5868e4e6205740523d220db1f",
+          "90ad2d26d03126cb0f840b9ca7e5ba1c854ec35378c27ecf6c63cab9b0d6c1a3",
+          "62e12157906508a0ece49846c482eabc01eac302e997711743cff678d08a8c7a",
+          "1068ff17cf448a3392cec1ebed006aca5138aff0c3334e19564e2364a9879aaa",
+          "452785c7044e77bfb3cf77de2e8aac94c34b6fe12479d08432a0fcaf638c2e7f",
+          "267cd383d2e94069fca7dba60da09f1bbfb006561a296f641a5b33378cf33aae",
+          "5ee5b76b3d432b0077e8b5893d961ecfda97c928b049e24c1b65fde89f7e5f1e",
+          "65c99e909f4d366009d6a4a3d7499010ab726928f84560755657718289ce9820",
+          "f1672178a062f46ddd0c49240e641cbfb9707b8c8f9ac612f0937f71f572f399",
+          "4147754326ffdb620d7255830ad2b2cb9fb46fd9f3c843b536b858ba07671d6d",
+          "15fbdef2e607723528a6fa6a1b287675755e3ddda8c4323c1f24914f89de3eee",
+          "28f8acfa49118ce49fa0f5a6c1b050922fcc8fc7eda0b47e29f871f4b4b9692b"
+        ]
       }
-    ]
+    }
   }
 }

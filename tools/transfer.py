@@ -147,6 +147,9 @@ def _download(url, part, state, identity, size, metrics):
         headers = {"Accept-Encoding": "identity"}
         if offset:
             headers.update({"Range": f"bytes={offset}-", "If-Range": tag})
+        # A cache hit never reaches this point. Keep HTTP outcomes distinct from file integrity.
+        if "access" in metrics:
+            metrics["access"]["rf"] = "failed"
         with _open(url, headers) as response:
             status = response.status
             if offset and status in (206, 412, 416):
@@ -161,6 +164,8 @@ def _download(url, part, state, identity, size, metrics):
             else:
                 raise _StatusError(f"HTTP {int(status)}; check source and access")
             _receive(response, part, state, identity, size, offset, digest, metrics)
+            if "access" in metrics:
+                metrics["access"]["rf"] = "success"
             return
 
 

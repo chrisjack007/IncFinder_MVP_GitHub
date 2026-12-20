@@ -201,7 +201,7 @@ def config(options):
 
 
 # The trust anchor belongs to the reviewed software, never to local.json or the network.
-DELIVERY = "6105764a8bcff5b47f5879eb0b5a40e70ad1689daf535f8dcf4c94620289fd63"
+DELIVERY = "903a41eacdd455106122c3f7060b36423a99e1df3f00d5fa8e473873dad0d18c"
 MODEL_DIRS = {"nt_dir": "models/ntv3", "vendor_dir": "vendor/ntv3", "rf_dir": "models/rf"}
 CACHE = ".incfinder-cache"
 PENDING = ".incfinder-pending"
@@ -228,7 +228,10 @@ def model_dirs(cfg):
     setup(not keys or len(keys) == 3, "Set all three model directories or none")
     dirs = {}
     for key, default in MODEL_DIRS.items():
-        value = Path(cfg.get(key, default))
+        raw = str(cfg.get(key, default))
+        setup("://" not in raw and "?" not in raw and "#" not in raw,
+              "Use local filesystem paths for model directories")
+        value = Path(raw)
         if not value.is_absolute():
             setup(".." not in value.parts, "Model paths cannot escape project root")
         path = safe_path(path_for(value))
@@ -243,82 +246,136 @@ def model_dirs(cfg):
     return dirs
 
 
-def rights(source, purpose):
-    status, evidence = source.get(purpose + "_status"), source.get(purpose + "_evidence")
-    setup(purpose + "_evidence" in source and status in ("pending", "approved", "blocked"),
-          "Missing or invalid rights decision")
-    setup((status == "pending" and evidence is None) or
-          (isinstance(evidence, list) and evidence and
-           all(isinstance(ref, str) and ref.strip() for ref in evidence)),
-          "Invalid rights evidence")
-    return status
+# Installer receipts evolve separately from the scientific and delivery schemas.
+RECEIPT_SCHEMA = 2
+PART_BYTES = 1 << 30
+REQUIREMENTS = "a4009a21f51dfd80ec8972e8a9aacc5f9fa08882736e3699cdaefa0f7df8c7d9"
+VENDOR_REVISION = "27682ed2f537a4c4fcc356b6b8201e7dfceca602"
+COMPUTE_REVISION = "0ecff3637f0d3ba5b686d1095083218157c2ca34"
+# Order for reporting only. All file identities come from the path-keyed inventory.
+GROUPS = {
+    "ntv3": ("models/ntv3", ("config.json", "model.safetensors", "tokenizer_config.json",
+                             "special_tokens_map.json", "vocab.json", "MODEL-LICENSE.md", "README.md")),
+    "vendor": ("vendor/ntv3", ("__init__.py", "configuration_ntv3_pretrained.py",
+                               "modeling_ntv3_pretrained.py", "tokenization_ntv3.py")),
+    "rf": ("models/rf", ("stage1.joblib", "stage2.joblib")),
+}
 
 
-def delivery():
-    """Read one byte-pinned distribution. Only the reviewed build can change its scope."""
+def runtime_compatibility():
+    """Inspect installed metadata without importing model libraries or opening a device."""
+    path = safe_path(Path(__file__).resolve().parents[1] / "requirements.txt")
+    pins = path.read_bytes()
+    setup(digest(pins) == REQUIREMENTS, "Unexpected dependency definitions")
+    mismatched = [] if sys.version_info[:2] == (3, 12) else ["python"]
+    actual = {"python": platform.python_version()}
+    for line in pins.decode().splitlines():
+        name, required = line.split("==")
+        if name == "pytest":
+            continue
+        try:
+            version = metadata.version(name)
+        except metadata.PackageNotFoundError:
+            version = None
+        if version is None or version.partition("+")[0] != required:
+            mismatched.append(name)
+        actual[name] = version
+    return actual, mismatched
+
+
+def _parts(spec, size):
+    setup(isinstance(spec, dict) and set(spec) == {"file", "part_bytes", "sha256"}
+          and spec["file"] == "stage2.joblib" and type(spec["part_bytes"]) is int
+          and spec["part_bytes"] == PART_BYTES and isinstance(spec["sha256"], list)
+          and len(spec["sha256"]) == 22 and 21 * PART_BYTES < size <= 22 * PART_BYTES,
+          "Invalid RF assembly plan")
+    parts = []
+    for ordinal, checksum in enumerate(spec["sha256"], 1):
+        setup(isinstance(checksum, str) and re.fullmatch("[0-9a-f]{64}", checksum),
+              "Invalid RF part checksum")
+        parts.append(dict(ordinal=ordinal, name=f"stage2.joblib.part-{ordinal:03d}",
+                          size_bytes=min(PART_BYTES, size - (ordinal - 1) * PART_BYTES),
+                          sha256=checksum))
+    return parts
+
+
+def _sources(sources, spec, version):
+    setup(isinstance(sources, dict) and set(sources) == set(GROUPS), "Invalid source keys")
+    setup(spec["encode"]["source"] == COMPUTE_REVISION, "Invalid computing revision")
+    expected = {
+        "ntv3": ("huggingface", "InstaDeepAI/NTv3_650M_pre", spec["encode"]["checkpoint"],
+                 "gated", "official_download"),
+        "vendor": ("huggingface", "InstaDeepAI/ntv3_base_model", VENDOR_REVISION,
+                   "gated", "user_provided"),
+        "rf": ("github", "chrisjack007/IncFinder_showcase", "v" + version,
+               "public", "official_download"),
+    }
+    for name, values in expected.items():
+        source = sources[name]
+        fields = ("kind", "repository", "tag" if name == "rf" else "revision", "access", "acquisition")
+        keys = {*fields, "license_ref"}
+        if name == "rf":
+            keys.add("multipart")
+        setup(isinstance(source, dict) and set(source) == keys
+              and tuple(source[k] for k in fields) == values
+              and isinstance(source["license_ref"], str) and source["license_ref"].startswith("https://"),
+              "Unexpected distribution source: " + name)
+
+
+def delivery(*, inspection=False):
+    """Check raw pins before deriving a local, ordered acquisition plan by exact paths."""
     raw = safe_path(CFG / "model_delivery.json").read_bytes()
     setup(digest(raw) == DELIVERY, "Untrusted model_delivery.json")
-    plan = strict_json(raw)
+    plan = strict_json(raw, unique_keys=True)
+    setup(isinstance(plan, dict) and set(plan) == {"schema", "assets_sha256", "contract_sha256", "sources"}
+          and type(plan["schema"]) is int and plan["schema"] == 2, "Unsupported delivery schema")
     base = safe_path(CFG / "assets.json").read_bytes()
     definition = safe_path(CFG / "contract.json").read_bytes()
     setup(digest(base) == MANIFEST == plan["assets_sha256"]
           and digest(definition) == plan["contract_sha256"], "Asset or contract identity changed")
-    assets, spec = strict_json(base), strict_json(definition)
-    setup(plan["schema"] == assets["schema"] == 1 and plan["delivery_version"] == "1"
-          and plan["model_version"] == assets["version"]
-          and plan["software_compat"] == {
-              "release": spec["release"], "schema_version": spec["schema_version"],
-              "stages": {key: spec[key]["version"] for key in STAGES}
-          }, "Incompatible installation definitions")
-    sources = {s["source_id"]: s for s in plan["sources"]}
-    setup(len(plan["sources"]) == 3 and set(sources) == {"ntv3", "vendor", "rf"},
-          "Invalid distribution sources")
-    mapping = plan["source_mapping"]
-    setup(sources["ntv3"]["revision"] == spec["encode"]["checkpoint"]
-          and mapping["compute_revision"] == spec["encode"]["source"]
-          and mapping["delivery_revision"] == sources["vendor"]["revision"]
-          and sources["rf"]["tag"] == "v" + assets["version"], "Revision mismatch")
-    for src in sources.values():
-        rights(src, "usage")
-        rights(src, "redistribution")
-    expected = {r["path"]: r for r in assets["files"]}
-    setup(len(expected) == 14 and len(plan["files"]) == 13, "Invalid inventory count")
-    threshold = expected.pop("config/thresholds.tsv")
-    for row in plan["files"]:
-        rel = Path(row["path"])
-        parent = str(rel.parent)
-        setup(parent in MODEL_DIRS.values() and str(rel) == row["path"]
-              and rel.name == row["source_path"] and rel.name != ".."
-              and {"models/ntv3": "ntv3", "vendor/ntv3": "vendor", "models/rf": "rf"}[parent]
-              == row["source_id"], "Invalid delivery path")
-        original = expected.pop(row["path"], None)
-        setup(original and all(row[k] == v for k, v in original.items()), "Inventory mismatch")
-        if rel.name == "stage2.joblib":
-            parts = row["parts"]
-            setup(row["assembly"] == "concat" and len(parts) == 22
-                  and sum(p["size_bytes"] for p in parts) == row["size_bytes"]
-                  and all(p["ordinal"] == i and p["name"] == f"{rel.name}.part-{i:03d}"
-                          and p["size_bytes"] > 0 for i, p in enumerate(parts, 1)),
-                  "Invalid RF assembly order or size")
-        else:
-            setup(row["assembly"] == "single" and "parts" not in row, "Unexpected assembly")
-    mapped = {r["path"]: r for r in mapping["files"]}
-    vendor = [r for r in plan["files"] if r["source_id"] == "vendor"]
-    setup(len(vendor) == len(mapped) == 4 and all(
-        mapped[r["path"]]["transform"] == "identity" and all(
-            mapped[r["path"]][k] == r[k] for k in ("sha256", "source_path", "size_bytes"))
-        for r in vendor), "Source mapping mismatch")
-    return plan, threshold
-
-
-def require_usage(plan):
-    denied = [s["source_id"] + "=" + s["usage_status"] for s in plan["sources"]
-              if rights(s, "usage") != "approved"]
-    setup(not denied, "Usage not approved: " + ", ".join(denied))
+    assets = strict_json(base, unique_keys=True)
+    spec = strict_json(definition, unique_keys=True)
+    setup(type(assets["schema"]) is int and assets["schema"] == 1
+          and spec["schema_version"] == "1" and assets["version"] == "0.5.0rc2"
+          and spec["release"] == "v0.5.0rc2-linux.21"
+          and spec["encode"]["checkpoint"] == "5e6050bed864a5a8fb32481096bf555495316b31"
+          and all(spec[k]["version"] == "1" for k in STAGES), "Incompatible installation definitions")
+    _sources(plan["sources"], spec, assets["version"])
+    inventory = {}
+    for row in assets["files"]:
+        setup(isinstance(row, dict) and set(row) == {"path", "size_bytes", "sha256"}
+              and isinstance(row["path"], str) and row["path"] not in inventory
+              and type(row["size_bytes"]) is int and row["size_bytes"] > 0
+              and isinstance(row["sha256"], str) and re.fullmatch("[0-9a-f]{64}", row["sha256"]),
+              "Invalid or duplicate asset")
+        inventory[row["path"]] = row
+    setup(len(inventory) == 14 and "config/thresholds.tsv" in inventory, "Invalid inventory count")
+    files = []
+    for source_id, (folder, names) in GROUPS.items():
+        for name in names:
+            path = folder + "/" + name
+            setup(path in inventory, "Missing asset definition: " + path)
+            entry = dict(inventory[path], source_id=source_id, source_path=name, assembly="single")
+            if name == "stage2.joblib":
+                parts = _parts(plan["sources"]["rf"]["multipart"], entry["size_bytes"])
+                entry.update(assembly="concat", parts=parts)
+            files.append(entry)
+    # These are derived runtime facts, not extra fields in the public distribution.
+    runtime, mismatched = runtime_compatibility()
+    setup(inspection or not mismatched, "Missing or incompatible dependencies: " + ", ".join(mismatched))
+    compat = dict(release=spec["release"], schema_version=spec["schema_version"],
+                  stages={key: spec[key]["version"] for key in STAGES},
+                  runtime=runtime, mismatched=mismatched)
+    return dict(plan, files=files, model_version=assets["version"],
+                software_compat=compat), inventory["config/thresholds.tsv"]
 
 
 def layout_id(dirs):
-    return signature([str(ROOT), DELIVERY, {key: str(path) for key, path in dirs.items()}])
+    """Scope receipts to this local user, host and project. Never store raw host identifiers."""
+    machine = Path("/etc/machine-id").read_text(encoding="ascii").strip()
+    setup(re.fullmatch("[0-9a-f]{32}", machine) and int(machine, 16), "Missing machine identity")
+    return signature(["incfinder-install-v2", machine, os.geteuid(), str(ROOT), ROOT.stat().st_ino,
+                      DELIVERY, {key: str(path) for key, path in dirs.items()}])
 
 
 def validate_directory(directory, names, *, pending=False):
@@ -326,12 +383,18 @@ def validate_directory(directory, names, *, pending=False):
     if not directory.exists():
         return
     for path in directory.iterdir():
+        if path.name in names and (path.is_symlink() or not path.is_file() or path.stat().st_nlink != 1):
+            # Report only expected asset names, never arbitrary names found in a user's directory.
+            vendor = path.name in GROUPS["vendor"][1]
+            label = "vendor/ntv3/" + path.name + " at " + VENDOR_REVISION if vendor else path.name
+            raise Error(11, "Unsafe file: " + label)
+        if path.name in names:
+            continue
         setup(not path.is_symlink(), "Linked object in model directory")
         if path.name == CACHE and path.is_dir():
             continue
-        setup(path.name in names or (pending and path.name == PENDING),
+        setup(pending and path.name == PENDING and path.is_file() and path.stat().st_nlink == 1,
               "Unknown object or incomplete model activation")
-        setup(path.is_file() and path.stat().st_nlink == 1, "Unsafe model file")
 
 
 def deployment(dirs):
@@ -434,7 +497,8 @@ def _valid_item(item, expected, strategy):
         return True
     return "source_id" in expected and (
         (action == "imported" and strategy == "offline") or
-        (action == "downloaded" and strategy == "online" and expected["assembly"] == "single")
+        (action == "downloaded" and strategy == "online" and expected["assembly"] == "single"
+         and expected["source_id"] == "rf")
     )
 
 
@@ -442,7 +506,7 @@ def valid_registration(record, identifier, dirs, plan, threshold):
     if not isinstance(record, dict) or not (
         record.get("status") == "success" and record.get("activated") is True
         and record.get("phase") == "receipt" and "error" not in record and "recovery" not in record
-        and type(record.get("schema")) is int and record["schema"] == 1
+        and type(record.get("schema")) is int and record["schema"] == RECEIPT_SCHEMA
         and record.get("install_id") == identifier and _valid_times(record)
         and record.get("layout_id") == layout_id(dirs)
         and record.get("location") == {k: str(v) for k, v in dirs.items()}
@@ -450,6 +514,11 @@ def valid_registration(record, identifier, dirs, plan, threshold):
         and record.get("software_version") == plan["software_compat"]["release"]
         and record.get("compatibility") == plan["software_compat"]
         and record.get("licence") == {"sources": plan["sources"]}
+        and not plan["software_compat"]["mismatched"]
+        and record.get("access") == {
+            "ntv3": "not_attempted", "vendor": "not_attempted",
+            "rf": "success" if record.get("network_bytes") else "not_attempted"
+        }
         and record.get("assets_sha256") == MANIFEST and record.get("delivery_sha256") == DELIVERY
         and record.get("contract_sha256") == plan["contract_sha256"]
         and isinstance(record.get("items"), list) and len(record["items"]) == 14
@@ -464,6 +533,11 @@ def valid_registration(record, identifier, dirs, plan, threshold):
             return False
     copied = sum(spec["size_bytes"] for item, spec in zip(record["items"][1:], plan["files"])
                  if isinstance(item, dict) and item.get("action") == "imported")
+    actions = {item["action"] for item in record["items"]
+               if isinstance(item, dict) and isinstance(item.get("action"), str)}
+    if ("downloaded" in actions and not record["network_bytes"]
+            or record["network_bytes"] and not actions.intersection({"downloaded", "merged"})):
+        return False
     return copied == record["copied_bytes"] and all(
         _valid_item(item, expected, record["transport"])
         for item, expected in zip(record["items"], [threshold, *plan["files"]], strict=True)
@@ -486,12 +560,12 @@ def registered(dirs, identifier=None, key=None):
             if valid_registration(record, file.stem, dirs, plan, threshold) and (
                     key is None or record["request_sha256"] == key):
                 return True
-        except (Error, OSError, ValueError):
+        except (Error, OSError, ValueError, KeyError, TypeError):
             continue
     return False
 
 
-def check_markers(dirs):
+def check_markers(dirs, *, retry_key=None):
     """Read only. An uncommitted marker must never fall back to a different receipt."""
     pending = None
     for folder in dirs.values():
@@ -502,10 +576,15 @@ def check_markers(dirs):
               "Unsafe activation marker")
         marker = read_json(path, 11, 11, unique_keys=True)
         setup(isinstance(marker, dict) and set(marker) == {"install_id", "key"}
-              and isinstance(marker["install_id"], str) and isinstance(marker["key"], str)
-              and (pending is None or marker == pending), "Inconsistent activation marker")
+              and isinstance(marker["install_id"], str)
+              and re.fullmatch(r"[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}", marker["install_id"])
+              and isinstance(marker["key"], str) and re.fullmatch("[a-f0-9]{64}", marker["key"])
+              and (pending is None or marker == pending or marker["key"] == pending["key"] == retry_key),
+              "Inconsistent activation marker")
         pending = marker
-    if pending is not None:
+    if pending is not None and retry_key is not None:
+        setup(pending["key"] == retry_key, "Unfinished activation; rerun the original command")
+    elif pending is not None:
         setup(registered(dirs, pending["install_id"], pending["key"]), "Incomplete activation")
 
 
@@ -517,9 +596,12 @@ def asset_rows():
 
 def verified_assets(cfg, stage):
     try:
-        plan, _ = delivery()
+        plan, threshold = delivery()
         dirs = model_dirs(cfg)
-        require_usage(plan)
+        path = safe_path(ROOT / threshold["path"])
+        setup(path.is_file() and path.stat().st_nlink == 1
+              and path.stat().st_size == threshold["size_bytes"] and sha(path) == threshold["sha256"],
+              "Project thresholds failed verification")
         for name, folder in dirs.items():
             names = {r["source_path"] for r in plan["files"] if str(Path(r["path"]).parent) == name}
             validate_directory(folder, names, pending=True)
