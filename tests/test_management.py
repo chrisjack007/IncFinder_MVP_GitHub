@@ -387,3 +387,18 @@ def test_zero_repeat_and_read_only_verify(tmp_path):
             assert [len(row) for row in csv.reader(stream)] == [38, 38, 38]
         seen[run["run_id"]] = (path / c.CSV).read_bytes()
     assert len(seen) == 2 and len(set(seen.values())) == 1
+
+
+def test_read_only_summary(tmp_path):
+    source = ROOT / "examples/Z.fasta"
+    path = Path(act("run", "--input", source, "--mode", "direct",
+                    "--out-dir", tmp_path)["directory"])
+    before = snap(path)
+    cmd = [sys.executable, ROOT / "tools/check_run.py", "--source", path, "--input", source]
+    summary = c.strict_json(subprocess.check_output(cmd, text=True))
+    assert summary["verified"] and not summary["has_valid_stage2"]
+    assert [summary[k] for k in "RMNGV"] == [2, 2, 0, 0, 0]
+    assert snap(path) == before
+    with (path / c.CSV).open("ab") as stream:
+        stream.write(b"!")
+    assert subprocess.run(cmd).returncode == 20
