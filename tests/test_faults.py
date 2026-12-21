@@ -7,6 +7,7 @@ from pathlib import Path
 
 import cli
 import common as c
+import model_registry as registry
 import mode_control as mc
 import numpy as np
 import predict_rf as rf
@@ -170,5 +171,5 @@ def test_invalid_asset_same_size(tmp_path, monkeypatch):
     monkeypatch.setattr(c, "asset_rows", lambda: spec)
     (tmp_path / "stage1.joblib").write_bytes(b"changed")
     with pytest.raises(c.Error) as err:
-        c.verified_assets({"rf_dir": str(tmp_path)}, "predict")
+        registry.verified_assets({"rf_dir": str(tmp_path)}, "predict")
     assert err.value.code == 11

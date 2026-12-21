@@ -7,6 +7,7 @@ import zipfile
 from tempfile import TemporaryDirectory
 
 import numpy as np
+from model_registry import verified_assets
 from common import (
     F_META,
     FEATURES,
@@ -23,7 +24,6 @@ from common import (
     space,
     table,
     thresholds,
-    verified_assets,
     write_json,
 )
 

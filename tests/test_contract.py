@@ -7,6 +7,7 @@ import shutil
 from pathlib import Path
 
 import common as c
+import model_registry as registry
 import encode_ntv3 as nt
 import mode_control as mc
 import numpy as np
@@ -142,7 +143,7 @@ def test_asset_guard(tmp_path, monkeypatch):
         nt.verify_encoder({"nt_dir": str(tmp_path), "vendor_dir": str(tmp_path)})
     assert setup.value.code == 11
     with pytest.raises(c.Error):
-        c.verified_assets({"rf_dir": str(tmp_path)}, "predict")
+        registry.verified_assets({"rf_dir": str(tmp_path)}, "predict")
     shutil.copytree(c.CFG, tmp_path / "config")
     monkeypatch.setattr(c, "CFG", tmp_path / "config")
     p = c.CFG / "thresholds.tsv"

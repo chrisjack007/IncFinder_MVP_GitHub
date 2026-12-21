@@ -14,6 +14,7 @@ from urllib.request import ProxyHandler, build_opener
 import pytest
 
 import common as c
+import model_registry as registry
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -64,7 +65,7 @@ def tiny(tmp_path, monkeypatch):
     blobs = {}
     multipart = manifest["sources"]["rf"]["multipart"]
     part_size = len(b"stage2.joblib.part-001") * 2
-    monkeypatch.setattr(c, "PART_BYTES", part_size)
+    monkeypatch.setattr(registry, "PART_BYTES", part_size)
     multipart.update(part_bytes=part_size, sha256=[])
     for row in assets["files"]:
         if row["path"] == "config/thresholds.tsv":
@@ -91,7 +92,7 @@ def tiny(tmp_path, monkeypatch):
         manifest["assets_sha256"] = c.sha(c.CFG / "assets.json")
         monkeypatch.setattr(c, "MANIFEST", manifest["assets_sha256"])
         put(c.CFG / "model_delivery.json", manifest)
-        monkeypatch.setattr(c, "DELIVERY", c.sha(c.CFG / "model_delivery.json"))
+        monkeypatch.setattr(registry, "DELIVERY", c.sha(c.CFG / "model_delivery.json"))
 
     pin()
     return SimpleNamespace(work=work, source=source, blobs=blobs, plan=manifest, assets=assets, pin=pin)
@@ -103,8 +104,8 @@ def populate(folder):
 
 
 def assert_active(cfg=None):
-    assert len(c.verified_assets(cfg or {}, "encode")) == 11
-    assert len(c.verified_assets(cfg or {}, "predict")) == 3
+    assert len(registry.verified_assets(cfg or {}, "encode")) == 11
+    assert len(registry.verified_assets(cfg or {}, "predict")) == 3
 
 
 @pytest.mark.parametrize("explicit,offline,check", list(itertools.product(
@@ -156,7 +157,7 @@ def test_reject_redundant_fields(tiny, key, value):
     rec = result("--offline", code=1)
     assert rec["phase"] == "setup" and not rec["activated"]
     with pytest.raises(c.Error):
-        c.verified_assets({}, "predict")
+        registry.verified_assets({}, "predict")
 
 
 @pytest.mark.parametrize("key", ["usage_evidence", "usage_status", "licence", "token", "accept_terms"])
@@ -293,7 +294,7 @@ def test_quota(tiny, monkeypatch):
 
 
 def test_real_pins(tmp_path):
-    plan, threshold = c.delivery()
+    plan, threshold = registry.delivery()
     raw = c.read_json(c.CFG / "model_delivery.json")
     assert set(raw) == {"schema", "assets_sha256", "contract_sha256", "sources"} and raw["schema"] == 2
     assert {k: v["acquisition"] for k, v in raw["sources"].items()} == {
@@ -303,7 +304,7 @@ def test_real_pins(tmp_path):
     assert threshold["size_bytes"] == 458
     stage = next(row for row in plan["files"] if row["assembly"] == "concat")
     assert len(stage["parts"]) == 22 and stage["size_bytes"] == 22864832025
-    for name in ("requirements.txt", "tools/model_install.py", "tools/transfer.py", "scripts/common.py",
+    for name in ("requirements.txt", "tools/model_install.py", "tools/transfer.py", "scripts/common.py", "scripts/model_registry.py",
                  "config/contract.json", "config/model_delivery.json", "config/assets.json",
                  "config/local.example.json", "config/thresholds.tsv"):
         (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
@@ -369,7 +370,7 @@ def test_loopback_resume(tiny, local):
     assert len(parts) == 22
     assert all(x["status"] == "verified" for x in parts[:21])
     assert parts[-1]["received_bytes"] == len(tiny.blobs[local.fault]) // 2
-    assert not c.registered(c.model_dirs({}))
+    assert not registry.registered(c.model_dirs({}))
     local.requests.clear()
     local.fault = None
     restored = result()
@@ -427,7 +428,7 @@ def test_c2_first_failure(tiny, monkeypatch):
     assert records() == []
     assert len(list(c.ROOT.rglob("model.safetensors"))) == 1
     with pytest.raises(c.Error):
-        c.verified_assets({}, "encode")
+        registry.verified_assets({}, "encode")
 
 
 def test_c3_new_failure_previous_layout(tiny, monkeypatch):
@@ -441,7 +442,7 @@ def test_c3_new_failure_previous_layout(tiny, monkeypatch):
     assert old == snapshot(c.ROOT / "models")
     assert_active()
     with pytest.raises(c.Error):
-        c.verified_assets(c.read_json(Path("next.json")), "encode")
+        registry.verified_assets(c.read_json(Path("next.json")), "encode")
 
 
 def test_c4_original_retry(tiny, local, monkeypatch):
@@ -466,7 +467,7 @@ def test_c5_historical(tiny):
     path = c.ROOT / "vendor/ntv3/__init__.py"
     path.write_bytes(b"x" * path.stat().st_size)
     with pytest.raises(c.Error):
-        c.verified_assets({}, "encode")
+        registry.verified_assets({}, "encode")
 
 
 def test_c6_failed_candidate(tiny, monkeypatch):
@@ -479,8 +480,8 @@ def test_c6_failed_candidate(tiny, monkeypatch):
     put(Path("staging.json"), dirs)
     result("--config", "staging.json", "--offline", code=1)
     with pytest.raises(c.Error):
-        c.verified_assets(dirs, "predict")
-    assert not c.registered(c.model_dirs({}))
+        registry.verified_assets(dirs, "predict")
+    assert not registry.registered(c.model_dirs({}))
 
 
 def test_c7_read_only(tiny, capsys):
@@ -492,7 +493,7 @@ def test_c7_read_only(tiny, capsys):
         report = capsys.readouterr().out
         assert "registration=unregistered" in report and "readiness=not_ready" in report
         assert before == snapshot(c.ROOT)
-        assert not records() and not c.registered(c.model_dirs({}))
+        assert not records() and not registry.registered(c.model_dirs({}))
     result("--offline")
     before = snapshot(c.ROOT)
     capsys.readouterr()
@@ -516,7 +517,7 @@ def test_crash_recovery(tiny, monkeypatch):
     result("--offline", code=1)
     result("--offline", c.ROOT, code=1)
     with pytest.raises(c.Error):
-        c.verified_assets({}, "encode")
+        registry.verified_assets({}, "encode")
     restored = result("--offline", tiny.source)
     assert restored["resumed_from"] != restored["install_id"]
     assert_active()
@@ -536,11 +537,11 @@ def test_bad_receipt(tiny):
     for key in ("items", "licence", "model_version", "location", "delivery_sha256", "activated", "access"):
         put(path, {k: v for k, v in rec.items() if k != key})
         with pytest.raises(c.Error):
-            c.verified_assets({}, "encode")
+            registry.verified_assets({}, "encode")
     rec["items"][-1]["actual_sha256"] = "0" * 64
     put(path, rec)
     with pytest.raises(c.Error):
-        c.verified_assets({}, "predict")
+        registry.verified_assets({}, "predict")
 
 
 def test_orphan_complete_file(tiny, tmp_path):
@@ -563,7 +564,7 @@ def test_marker_failure(tiny, monkeypatch):
     with monkeypatch.context() as patch:
         patch.setattr(mi, "atomic_record", stop)
         result("--offline", tiny.source, code=1)
-    assert not c.registered(c.model_dirs({}))
+    assert not registry.registered(c.model_dirs({}))
     result("--offline", tiny.source)
     assert_active()
 
@@ -610,7 +611,7 @@ def test_project_threshold_change_after_registration(tiny):
     path = c.CFG / "thresholds.tsv"
     path.write_bytes(b"!" * path.stat().st_size)
     with pytest.raises(c.Error):
-        c.verified_assets({}, "predict")
+        registry.verified_assets({}, "predict")
 
 
 def test_no_permissions(tiny, monkeypatch):
@@ -708,7 +709,7 @@ def test_fix1_other_states(tiny, args):
 def test_fix2_objects(tiny):
     rec = result("--offline", tiny.source)
     assert rec["licence"] == {"sources": tiny.plan["sources"]}
-    assert rec["compatibility"] == c.delivery()[0]["software_compat"]
+    assert rec["compatibility"] == registry.delivery()[0]["software_compat"]
     assert_active()
 
 
@@ -723,9 +724,9 @@ def test_fix2_missing_field(tiny, field):
     del rec[field]
     put(c.ROOT / ".install/receipts" / (rec["install_id"] + ".json"), rec)
     with pytest.raises(c.Error):
-        c.verified_assets({}, "encode")
+        registry.verified_assets({}, "encode")
     with pytest.raises(c.Error):
-        c.verified_assets({}, "predict")
+        registry.verified_assets({}, "predict")
 
 
 @pytest.mark.parametrize("key,value", [
@@ -744,7 +745,7 @@ def test_fix2_inconsistent_field(tiny, key, value):
     rec[key] = value
     put(c.ROOT / ".install/receipts" / (rec["install_id"] + ".json"), rec)
     with pytest.raises(c.Error):
-        c.verified_assets({}, "predict")
+        registry.verified_assets({}, "predict")
 
 
 @pytest.mark.parametrize("corrupt", ["licence", "parts", "action", "measured", "threshold"])
@@ -763,7 +764,7 @@ def test_fix2_nested(tiny, local, corrupt):
         rec["items"][0]["action"] = "downloaded"
     put(c.ROOT / ".install/receipts" / (rec["install_id"] + ".json"), rec)
     with pytest.raises(c.Error):
-        c.verified_assets({}, "encode")
+        registry.verified_assets({}, "encode")
 
 
 def test_fix2_prior_record_is_history(tiny):
@@ -887,7 +888,7 @@ def test_fix4_failed_marker(tiny, monkeypatch, corrupt):
     old = snapshot(c.ROOT)
     assert mi.main(["--check"]) == 1
     with pytest.raises(c.Error):
-        c.verified_assets({}, "predict")
+        registry.verified_assets({}, "predict")
     assert snapshot(c.ROOT) == old
 
 
@@ -912,7 +913,7 @@ def test_fix2_rebound_request(tiny, key, new_value):
     rec[key] = new_value
     put(c.ROOT / ".install/receipts" / (rec["install_id"] + ".json"), rec)
     with pytest.raises(c.Error):
-        c.verified_assets({}, "encode")
+        registry.verified_assets({}, "encode")
 
 
 def test_fix4_different_receipt_cannot_clear_marker(tiny, monkeypatch):
@@ -925,10 +926,10 @@ def test_fix4_different_receipt_cannot_clear_marker(tiny, monkeypatch):
     receipt = c.ROOT / ".install/receipts" / (new["install_id"] + ".json")
     receipt.unlink()
     # An earlier success still exists for these very same directories.
-    assert c.registered(c.model_dirs({}))
+    assert registry.registered(c.model_dirs({}))
     before = snapshot(c.ROOT)
     assert mi.main(["--check"]) == 1
     with pytest.raises(c.Error):
-        c.verified_assets({}, "encode")
+        registry.verified_assets({}, "encode")
     assert snapshot(c.ROOT) == before
 

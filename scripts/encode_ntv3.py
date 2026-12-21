@@ -12,6 +12,7 @@ from itertools import islice
 from pathlib import Path
 
 import numpy as np
+from model_registry import verified_assets
 from common import (
     F_META,
     FEATURES,
@@ -24,7 +25,6 @@ from common import (
     require,
     sha,
     space,
-    verified_assets,
     write_json,
 )
 

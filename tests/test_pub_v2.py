@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 
+import model_registry as registry
 from test_installer import (
     assert_active, c, local, mi, populate, put, result, snapshot, tiny, transfer,
 )
@@ -30,7 +31,7 @@ def test_f01_complete_requires_local_registration(tiny, capsys):
     check(capsys, 1, "integrity=complete", "compatibility=compatible",
           "registration=unregistered", "readiness=not_ready")
     with pytest.raises(c.Error):
-        c.verified_assets({}, "encode")
+        registry.verified_assets({}, "encode")
     result("--offline")
     check(capsys, 0, "integrity=complete", "compatibility=compatible",
           "registration=registered", "readiness=ready")
@@ -38,7 +39,7 @@ def test_f01_complete_requires_local_registration(tiny, capsys):
 
 
 def test_mapping_by_path_not_input_order(tiny):
-    expected = [item["path"] for item in c.delivery()[0]["files"]]
+    expected = [item["path"] for item in registry.delivery()[0]["files"]]
     tiny.assets["files"].reverse()
     tiny.plan["sources"] = dict(reversed(tiny.plan["sources"].items()))
     tiny.pin()
@@ -77,12 +78,12 @@ def test_invalid_definitions(tiny, case):
         f.write_bytes(f.read_bytes() + b"\n")
     if case == "duplicate_key":
         f.write_text('{"schema":2,' + f.read_text()[1:])
-        original_digest = c.DELIVERY
+        original_digest = registry.DELIVERY
         # Even a pinned miniature distribution must reject a repeated JSON key.
         with pytest.MonkeyPatch.context() as patch:
-            patch.setattr(c, "DELIVERY", c.sha(f))
+            patch.setattr(registry, "DELIVERY", c.sha(f))
             assert result(code=1)["phase"] == "setup"
-        assert c.DELIVERY == original_digest
+        assert registry.DELIVERY == original_digest
     else:
         assert result(code=1)["phase"] == "setup"
 
@@ -107,7 +108,7 @@ def test_code_never_fetched(tiny, kind, mode):
     assert rec["network_bytes"] == rec["copied_bytes"] == 0
     assert set(rec["access"].values()) == {"not_attempted"}
     assert snapshot(tiny.source) == old
-    assert c.VENDOR_REVISION in rec["error"]["reason"] and f.name in rec["error"]["reason"]
+    assert registry.VENDOR_REVISION in rec["error"]["reason"] and f.name in rec["error"]["reason"]
 
 
 def test_ntv3_missing_no_network(tiny):
@@ -143,7 +144,7 @@ def test_cannot_inherit_or_forge_receipt(tiny, capsys, field):
     put(receipt_path(row), row)
     check(capsys, 1, "integrity=complete", "registration=unregistered")
     with pytest.raises(c.Error):
-        c.verified_assets({}, "predict")
+        registry.verified_assets({}, "predict")
 
 
 @pytest.mark.parametrize("boundary", ["host", "user", "project"])
@@ -168,7 +169,7 @@ def test_private_layout_boundary(tiny, monkeypatch, capsys, boundary):
         monkeypatch.setattr(c, "CFG", new / "config")
     check(capsys, 1, "registration=unregistered", "readiness=not_ready")
     with pytest.raises(c.Error):
-        c.verified_assets(cfg, "encode")
+        registry.verified_assets(cfg, "encode")
     second = result("--offline")
     assert first["install_id"] != second["install_id"]
     assert first["layout_id"] != second["layout_id"]
@@ -183,7 +184,7 @@ def test_check_compatibility_and_integrity_are_distinct(tiny, monkeypatch, capsy
     monkeypatch.setattr(c.metadata, "version", lambda k: "0.0" if k == "joblib" else version(k))
     check(capsys, 1, "integrity=complete", "compatibility=incompatible", "readiness=not_ready")
     with pytest.raises(c.Error):
-        c.verified_assets({}, "predict")
+        registry.verified_assets({}, "predict")
 
 
 @pytest.mark.parametrize("target,stage", [
@@ -197,7 +198,7 @@ def test_recheck_after_registration(tiny, capsys, target, stage):
     f.write_bytes(b"!" * f.stat().st_size)
     check(capsys, 1, "readiness=not_ready")
     with pytest.raises(c.Error):
-        c.verified_assets({}, stage)
+        registry.verified_assets({}, stage)
 
 
 @pytest.mark.parametrize("args", [["--token", "private-example"], ["--check=private-example"],
@@ -255,11 +256,11 @@ def test_rf_part_integrity(tiny, local, failure):
     failed = result(code=1)
     assert not failed["activated"]
     with pytest.raises(c.Error):
-        c.verified_assets({}, "predict")
+        registry.verified_assets({}, "predict")
     if failure == "dropped":
         assert not local.requests and failed["phase"] == "setup"
     else:
-        assert failed["phase"] == "acquire" and not c.registered(c.model_dirs({}))
+        assert failed["phase"] == "acquire" and not registry.registered(c.model_dirs({}))
 
 @pytest.mark.parametrize("key", ["nt_dir", "rf_dir", "vendor_dir"])
 def test_config_rejects_signed_url_before_recording_layout(tiny, capsys, key):

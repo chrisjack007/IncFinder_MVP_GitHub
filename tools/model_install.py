@@ -12,6 +12,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import common as c
+import model_registry as registry
 import transfer
 
 
@@ -91,11 +92,11 @@ def describe(args, record, *, inspection=False):
     record.update(config_sha256=cfg["config_source"]["sha256"],
                   config_file=cfg["config_source"]["file"],
                   location={k: str(v) for k, v in dirs.items()},
-                  deployment=c.deployment(dirs),
-                  layout_id=c.layout_id(dirs))
-    plan, threshold = c.delivery(inspection=inspection)
+                  deployment=registry.deployment(dirs),
+                  layout_id=registry.layout_id(dirs))
+    plan, threshold = registry.delivery(inspection=inspection)
     record.update(software_version=plan["software_compat"]["release"],
-                  model_version=plan["model_version"], delivery_sha256=c.DELIVERY,
+                  model_version=plan["model_version"], delivery_sha256=registry.DELIVERY,
                   assets_sha256=plan["assets_sha256"], contract_sha256=plan["contract_sha256"],
                   compatibility=plan["software_compat"], licence={"sources": plan["sources"]})
     record["items"] = [info(threshold)] + [info(row) for row in plan["files"]]
@@ -109,7 +110,7 @@ def describe(args, record, *, inspection=False):
 def scan(plan, dirs, items, *, pending=False):
     for key, folder in dirs.items():
         names = {r["source_path"] for r in plan["files"] if str(Path(r["path"]).parent) == key}
-        c.validate_directory(folder, names, pending=pending)
+        registry.validate_directory(folder, names, pending=pending)
     missing = []
     for row, entry in zip(plan["files"], items[1:], strict=True):
         if matches(target(dirs, row), row, entry):
@@ -138,8 +139,8 @@ def inspect(args):
         if mismatched:
             return 1
         registration = "unregistered"
-        c.check_markers(dirs)
-        if c.registered(dirs):
+        registry.check_markers(dirs)
+        if registry.registered(dirs):
             registration = "registered"
             ready = not gaps
     finally:
@@ -282,11 +283,11 @@ def source_tree(source_dir, dirs, plan, missing):
         source = c.safe_path(origin / key)
         c.setup(source.is_dir() and os.access(source, os.R_OK | os.X_OK),
                 "Missing or unreadable offline directory: " + key
-                + (" at " + c.VENDOR_REVISION if key == "vendor/ntv3" else ""))
-        c.validate_directory(source, {r["source_path"] for r in plan["files"]
+                + (" at " + registry.VENDOR_REVISION if key == "vendor/ntv3" else ""))
+        registry.validate_directory(source, {r["source_path"] for r in plan["files"]
                                       if str(Path(r["path"]).parent) == key})
     for row in plan["files"]:
-        revision = " at " + c.VENDOR_REVISION if row["source_id"] == "vendor" else ""
+        revision = " at " + registry.VENDOR_REVISION if row["source_id"] == "vendor" else ""
         c.setup(matches(c.safe_path(origin / row["path"]), row),
                 "Offline source missing or invalid: " + row["path"] + revision)
     return origin
@@ -315,8 +316,8 @@ def begin_work(record):
         if prior.exists():
             observed(prior)
             old = c.read_json(prior, unique_keys=True)
-            c.setup(old.get("schema") == c.RECEIPT_SCHEMA and old.get("install_id") == previous_id
-                    and old.get("request_sha256") == key == c.request_key(old),
+            c.setup(old.get("schema") == registry.RECEIPT_SCHEMA and old.get("install_id") == previous_id
+                    and old.get("request_sha256") == key == registry.request_key(old),
                     "Conflicting previous installation receipt")
             if old.get("status") in ("failed", "partial"):
                 record["resumed_from"] = previous_id
@@ -339,7 +340,7 @@ def commit(dirs, plan, record, key, missing):
             if marker.exists():
                 prior = c.read_json(marker, unique_keys=True)
                 c.setup(prior.get("key") == key, "Rerun the original install command")
-                if not missing and prior.get("install_id") and c.registered(dirs, prior["install_id"], key):
+                if not missing and prior.get("install_id") and registry.registered(dirs, prior["install_id"], key):
                     # A failed re-registration must not strand a previously committed layout.
                     markers.append(marker)
                     inherited.add(marker)
@@ -362,13 +363,13 @@ def commit(dirs, plan, record, key, missing):
             c.setup(matches(target(dirs, row), row, item), "Target changed before registration")
         for folder_key, folder in dirs.items():
             names = {r["source_path"] for r in plan["files"] if str(Path(r["path"]).parent) == folder_key}
-            c.validate_directory(folder, names, pending=True)
-        current, threshold = c.delivery()
+            registry.validate_directory(folder, names, pending=True)
+        current, threshold = registry.delivery()
         c.setup(current == plan and matches(c.CFG / "thresholds.tsv", threshold),
                 "Definitions changed before registration")
         record["phase"] = "receipt"
         set_result(record, "success")
-        c.setup(c.valid_registration(record, record["install_id"], dirs, plan, threshold),
+        c.setup(registry.valid_registration(record, record["install_id"], dirs, plan, threshold),
                 "Incomplete success receipt")
         save_receipt(record)
     except BaseException:
@@ -391,19 +392,19 @@ def commit(dirs, plan, record, key, missing):
 def install(args, record):
     dirs, plan = describe(args, record)
     record["phase"] = "preflight"
-    key = record["request_sha256"] = c.request_key(record)
+    key = record["request_sha256"] = registry.request_key(record)
     with ExitStack() as locks:
         for folder in sorted(dirs.values()):
             if folder.exists():
                 locks.enter_context(exclusive(folder))
-        c.check_markers(dirs, retry_key=key)
+        registry.check_markers(dirs, retry_key=key)
         missing = scan(plan, dirs, record["items"], pending=True)
         in_place = record["source_dir"] is None or all(
             Path(record["source_dir"]) / rel == dest for rel, dest in dirs.items())
         vendor = [r["path"] for r, item in missing if r["source_id"] == "vendor"
                   and (in_place or item["status"] == "invalid")]
         c.setup(not vendor, "Supply original files from InstaDeepAI/ntv3_base_model at "
-                + c.VENDOR_REVISION + ": " + ", ".join(vendor))
+                + registry.VENDOR_REVISION + ": " + ", ".join(vendor))
         if args.offline is None:
             nt = [r["path"] for r, _ in missing if r["source_id"] == "ntv3"]
             c.setup(not nt, "NTv3 automatic download unavailable. Provide official files: " + ", ".join(nt))
@@ -441,7 +442,7 @@ def diagnostic(exc):
 
 def run(args):
     transport = "online" if args.offline is None else "existing" if args.offline is True else "offline"
-    record = dict(schema=c.RECEIPT_SCHEMA, access=dict.fromkeys(c.GROUPS, "not_attempted"),
+    record = dict(schema=registry.RECEIPT_SCHEMA, access=dict.fromkeys(registry.GROUPS, "not_attempted"),
                   install_id=str(uuid.uuid4()), started_at=c.utc(), phase="setup",
                   config_source="explicit" if args.config else
                   "local" if os.path.lexists(c.CFG / "local.json") else "defaults",
