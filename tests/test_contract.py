@@ -96,6 +96,7 @@ def test_input_independence_and_reason(tmp_path):
         (10200, [10000, 200]),
         (20000, [10000, 10000]),
         (20001, [10000, 5000, 5001]),
+        (20199, [10000, 5000, 5199]),
     ],
 )
 def test_partition(size, lengths):
@@ -328,3 +329,13 @@ def test_t6x(mode, tmp_path):
     for bad in (rows[:-1], rows[:2] + rows[1:]):
         with pytest.raises(c.Error):
             out.validate_rows(tmp_path / c.CSV, bad, 6, mode)
+
+
+@pytest.mark.parametrize("mode", ["direct", "weighted"])
+def test_just_below_minimum(tmp_path, mode):
+    path = tmp_path / "short.fa"
+    path.write_text(">short\n" + "A" * 199 + "\n")
+    record, = reader.iter_records(path)
+    (row, part), = mc.plan_rows(record, mode)
+    assert row[-2:] == ["skipped", "below_minimum_length"]
+    assert part is None

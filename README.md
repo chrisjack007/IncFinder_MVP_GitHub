@@ -216,3 +216,14 @@ python scripts/cli.py resume \
 ## 维护和来源
 
 唯一业务命令入口为 [cli.py](scripts/cli.py)。在 VS Code 的 WSL 窗口使用本项目解释器，选择该入口和对应 step，在业务函数内放断点。独立函数测试直接导入模块。外部模型、真实数据、私有配置、运行结果与本地核查记录不纳入源码分发。随附文件均为人工合成测试材料，不能据此判断真实样本上的性能。详见 [许可原文](LICENSE) 和 [来源与修改](THIRD_PARTY.md)。
+
+## 开发回归
+
+在工程根目录使用已安装依赖的 Bash 环境。日常修改先跑第一组。安装登记和传输改动还要跑第二组。两组均使用公开测试材料，网络用例仅连接本地回环服务。
+
+```bash
+python -m pytest -p no:cacheprovider -q tests/test_{contract,faults,management,revision}.py
+python -m pytest -p no:cacheprovider -q tests/test_{installer,transfer,pub_v2}.py
+```
+
+完整回归用 `python -m pytest -p no:cacheprovider -q tests`。真实模型和规模验收需在获准的本地环境另做。不要把模型、运行回执、配置或科研数据加入提交。

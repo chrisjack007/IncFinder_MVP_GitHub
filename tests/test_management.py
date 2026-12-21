@@ -1,5 +1,6 @@
 """Command grammar, stage controls, data protection and fault injection."""
 
+import csv
 import errno
 import gzip
 import os
@@ -361,3 +362,28 @@ def test_reject_reserved_names_and_conflicting_setup(tmp_path):
         "--out-dir",
         p,
     )
+
+
+@pytest.mark.parametrize("mode,counts", [("direct", (6, 6, 3)), ("weighted", (6, 7, 5))])
+def test_prepared_counts(tmp_path, mode, counts):
+    run = act("step", "prepare", "--input", ROOT / "examples/T6.fasta",
+              "--mode", mode, "--out-dir", tmp_path)
+    assert (run["record_count"], run["map_count"], run["unit_count"]) == counts
+
+
+def test_zero_repeat_and_read_only_verify(tmp_path):
+    source = ROOT / "examples/Z.fasta"
+    seen = {}
+    for _ in range(2):
+        run = act("run", "--input", source, "--mode", "weighted", "--out-dir", tmp_path)
+        path = Path(run["directory"])
+        before = snap(path)
+        assert run["unit_count"] == 0 and run["flow_status"] == "COMPLETE"
+        assert set(before) == {"run.json", c.CSV, c.MAP}
+        result = act("verify", "--source", path, "--input", source)
+        assert result["external_input"] and result["verified"] == "all"
+        assert snap(path) == before
+        with (path / c.CSV).open(encoding="utf-8-sig", newline="") as stream:
+            assert [len(row) for row in csv.reader(stream)] == [38, 38, 38]
+        seen[run["run_id"]] = (path / c.CSV).read_bytes()
+    assert len(seen) == 2 and len(set(seen.values())) == 1

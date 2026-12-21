@@ -1,0 +1,33 @@
+name: Public regression
+
+on:
+  push:
+    branches: [main, mvp/rebuild]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+      - name: Identify tested commit and tree
+        run: git rev-parse HEAD 'HEAD^{tree}'
+      - name: Install pinned dependencies with CPU PyTorch
+        run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu "$(grep '^torch==' requirements.txt)"
+          python -m pip install -r requirements.txt
+          python -m pip check
+      - name: Business logic and recovery
+        run: python -m pytest -p no:cacheprovider -q tests/test_{contract,faults,management,revision}.py
+      - name: Offline installation and loopback transfer
+        run: python -m pytest -p no:cacheprovider -q tests/test_{installer,transfer,pub_v2}.py
