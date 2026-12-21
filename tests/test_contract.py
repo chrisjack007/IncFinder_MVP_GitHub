@@ -9,7 +9,7 @@ from pathlib import Path
 import common as c
 import model_registry as registry
 import encode_ntv3 as nt
-import mode_control as mc
+import pipeline
 import numpy as np
 import predict_rf as rf
 import pytest
@@ -73,7 +73,7 @@ def test_input_independence_and_reason(tmp_path):
     )
     records = reader.iter_records(f)
     assert iter(records) is records
-    rows = [next(mc.plan_rows(r, "direct"))[0] for r in records]
+    rows = [next(pipeline.plan_rows(r, "direct"))[0] for r in records]
     assert rows[0][2] == "a  test\t2"
     assert rows[0][4] == rows[1][4] == rows[2][4] == c.digest(b"A" * 200)
     assert len({r[5] for r in rows[:4]}) == 4 and rows[3][4] != rows[2][4]
@@ -101,7 +101,7 @@ def test_input_independence_and_reason(tmp_path):
     ],
 )
 def test_partition(size, lengths):
-    parts = list(mc.segments(size))
+    parts = list(pipeline.segments(size))
     assert [b - a + 1 for a, b in parts] == lengths
     assert parts[0][0] == 1 and parts[-1][1] == size
 
@@ -223,7 +223,7 @@ def test_local_and_shared_model_errors():
 
 def fixture(sequence, mode="weighted", position=0):
     r = reader.Record(position, "NA", "NA", sequence)
-    rows = [dict(zip(c.MAP_FIELDS, map(str, row))) for row, seq in mc.plan_rows(r, mode)]
+    rows = [dict(zip(c.MAP_FIELDS, map(str, row))) for row, seq in pipeline.plan_rows(r, mode)]
     ready = [row for row in rows if row["plan_status"] == "ready"]
     return rows, list(enumerate(ready))
 
@@ -236,24 +236,24 @@ def test_partial_and_candidates():
         ([0.6, 0.1], "full_length_gate_rejected"),
         ([0.6, 0.8], "below_full_length_label_threshold"),
     ]:
-        r = mc.summarize(rows, ids, observations(values, [(0, 0)]), "weighted", cuts)
+        r = pipeline.summarize(rows, ids, observations(values, [(0, 0)]), "weighted", cuts)
         out.validate_record(r, 0, "weighted")
         assert r["candidate_labels"] == ["Inc18"] and r["fragment_support_reason"] == reason
         assert r["result"] == "Inc Unclassified" and r["predicted_label_count"] == 0
         assert out.format_row(r)[35:37] == ["Inc18", ""]
     data = observations([0.9, 0.9], [(0, 0), (1, 0), (0, 1), (1, 1)])
-    r = mc.summarize(rows, ids, data, "weighted", cuts)
+    r = pipeline.summarize(rows, ids, data, "weighted", cuts)
     assert r["predicted_label_count"] == 2 and r["result"] == "Inc18;IncC"
     assert out.format_row(r)[35:] == ["", "", ""]
     rows, ids = fixture("A" * 10000 + "N" * 10000 + "C" * 10000)
     for positive, expected in [([(0, 0)], "Inc18"), ([], "")]:
-        r = mc.summarize(rows, ids, observations([0.8, 0.75], positive, (1,)), "weighted", cuts)
+        r = pipeline.summarize(rows, ids, observations([0.8, 0.75], positive, (1,)), "weighted", cuts)
         assert r["reason"] == "calculation_failed" and r["status"] == "incomplete"
         assert r["failed_unit_ids"] == ["R000000_S003"]
         assert out.format_row(r)[35:] == ["NA", expected, "full_length_incomplete"]
         r["incomplete_fragment_labels"] = None
         assert out.format_row(r)[36] == "NA"
-    r = mc.summarize(rows, ids, data, "weighted", cuts)
+    r = pipeline.summarize(rows, ids, data, "weighted", cuts)
     assert r["reason"] == "all_n_fragment" and not r["failed_unit_ids"]
 
 
@@ -272,12 +272,12 @@ def test_binary64_and_empty_length(tmp_path):
     rows, ids = fixture("")
     for raw, expected in [("", "NA"), ("0", "0")]:
         rows[0]["length_bp"] = raw
-        obj = mc.summarize(rows, ids, {}, "weighted", None)
+        obj = pipeline.summarize(rows, ids, {}, "weighted", None)
         out.validate_record(obj, 0, "weighted")
         assert out.format_row(obj)[4] == expected and out.format_row(obj)[1] == "NA"
         assert json.loads(c.compact(obj))["length_bp"] == (None if raw == "" else 0)
     rows, ids = fixture("A" * 1000)
-    r = mc.summarize(rows, ids, observations([0.75]), "weighted", np.full(21, 0.6))
+    r = pipeline.summarize(rows, ids, observations([0.75]), "weighted", np.full(21, 0.6))
     r["stage1_weighted"] = 0.30000000000000004
     p = tmp_path / "round.csv"
     with p.open("w", encoding="utf-8-sig", newline="") as stream:
@@ -304,12 +304,12 @@ def test_t6x(mode, tmp_path):
     rows = []
     offset = 0
     for rec in records:
-        items = [dict(zip(c.MAP_FIELDS, map(str, row))) for row, _ in mc.plan_rows(rec, mode)]
+        items = [dict(zip(c.MAP_FIELDS, map(str, row))) for row, _ in pipeline.plan_rows(rec, mode)]
         positions = [
             (offset + i, row) for i, row in enumerate(items) if row["plan_status"] == "ready"
         ]
         offset += len(positions)
-        rows.append(mc.summarize(items, positions, data, mode, c.thresholds()))
+        rows.append(pipeline.summarize(items, positions, data, mode, c.thresholds()))
     with c.Progress() as monitor:
         out.publish_csv(tmp_path, iter(rows), lambda: iter(rows), 6, mode, monitor)
     with (tmp_path / c.CSV).open(encoding="utf-8-sig") as f:
@@ -337,6 +337,6 @@ def test_just_below_minimum(tmp_path, mode):
     path = tmp_path / "short.fa"
     path.write_text(">short\n" + "A" * 199 + "\n")
     record, = reader.iter_records(path)
-    (row, part), = mc.plan_rows(record, mode)
+    (row, part), = pipeline.plan_rows(record, mode)
     assert row[-2:] == ["skipped", "below_minimum_length"]
     assert part is None

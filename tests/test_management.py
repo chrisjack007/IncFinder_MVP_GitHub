@@ -11,6 +11,7 @@ from pathlib import Path
 import cli
 import common as c
 import mode_control as mc
+import pipeline
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -239,11 +240,11 @@ def test_migration_and_hidden_changes(tmp_path, mode):
     state = mc.load_run(p)
     state["prepare"]["input_path"] = os.path.relpath(f, p)
     state.pop("actual_path")
-    assert mc.locate(p, state) == f
+    assert pipeline.locate(p, state) == f
     copy = tmp_path / "copy"
     copy.write_bytes(raw)
-    assert mc.locate(p, state, copy) == copy
-    assert list(mc.iter_units(copy, p, state))
+    assert pipeline.locate(p, state, copy) == copy
+    assert list(pipeline.iter_units(copy, p, state))
     bad = tmp_path / "notfound"
     expect(10, "verify", "--source", p, "--input", bad)
     expect(10, "step", "prepare", "--source", p, "--replace", "--input", bad)
@@ -254,7 +255,7 @@ def test_migration_and_hidden_changes(tmp_path, mode):
     f.write_bytes(copy.read_bytes())
     os.utime(f, ns=(stat.st_atime_ns, stat.st_mtime_ns))
     with pytest.raises(c.Error, match="Second pass"):
-        list(mc.iter_units(f, p, state))
+        list(pipeline.iter_units(f, p, state))
     f.write_bytes(gzip.compress(raw, mtime=1))
     r = start(tmp_path, mode, f)
     copy.write_bytes(gzip.compress(raw, mtime=2))
@@ -270,7 +271,7 @@ def test_tail_and_skipped_identity(tmp_path):
     old = mc.load_run(p)
     f.write_bytes(f.read_bytes().replace(b"NN", b"NC"))
     with pytest.raises(c.Error, match="Record or unit"):
-        list(mc.iter_units(f, p, old))
+        list(pipeline.iter_units(f, p, old))
     expect(20, "step", "prepare", "--source", p, "--replace")
     assert (p / c.FRAG).exists()
     f.write_bytes(f.read_bytes().replace(b"NC", b"NN"))

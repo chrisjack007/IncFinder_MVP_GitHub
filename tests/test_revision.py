@@ -16,6 +16,7 @@ import cli
 import common as c
 import joblib
 import mode_control as mc
+import pipeline
 import numpy as np
 import predict_rf as rf
 import pytest
@@ -296,9 +297,9 @@ def test_write_no_aggregate(tmp_path, models, mode, nonempty, monkeypatch):
     def forbidden(*args, **kwargs):
         pytest.fail("write invoked aggregation or record stream")
 
-    monkeypatch.setattr(mc, "aggregate", forbidden)
-    monkeypatch.setattr(mc, "record_stream", forbidden)
-    monkeypatch.setattr(mc, "summarize", forbidden)
+    monkeypatch.setattr(pipeline, "aggregate", forbidden)
+    monkeypatch.setattr(pipeline, "record_stream", forbidden)
+    monkeypatch.setattr(pipeline, "summarize", forbidden)
     for extra in ([], ["--replace"]):
         data = call("step", "write", "--source", practice_dir, *extra)
         assert data["files"] == (9 if nonempty else 4)
@@ -357,7 +358,7 @@ def test_no_fallback_to_aggregate(tmp_path, issue, monkeypatch):
             del rec["summary"]["records_sha256"]
         (p / "run.json").write_text(c.compact(dict(rec, envelope_sha256=c.signature(rec))))
     before = snapshot(p)
-    monkeypatch.setattr(mc, "aggregate", lambda *a: pytest.fail("unauthorized fallback"))
+    monkeypatch.setattr(pipeline, "aggregate", lambda *a: pytest.fail("unauthorized fallback"))
     args = ["step", "write", "--source", p]
     if issue != "invalidated":
         args.append("--replace")
@@ -501,16 +502,16 @@ def test_progress_probe_and_cadence(monkeypatch, capsys):
 @pytest.mark.parametrize("mode", MODES)
 def test_abort_unsubmitted_prepare(tmp_path, mode, monkeypatch):
     raw = sequence_file(tmp_path, mode)
-    original = mc.prepare
+    original = pipeline.prepare
 
     def abort(*args):
         original(*args)
         raise c.Error(32, "after reading, before committing")
 
-    monkeypatch.setattr(mc, "prepare", abort)
+    monkeypatch.setattr(pipeline, "prepare", abort)
     call("run", "--input", raw, "--mode", mode, "--out-dir", tmp_path, expected=32)
     work = next((tmp_path / ".work").iterdir())
-    monkeypatch.setattr(mc, "prepare", original)
+    monkeypatch.setattr(pipeline, "prepare", original)
     assert "input_sha256" not in mc.load_run(work)
     call("resume", "--source", work, expected=21)
     call("resume", "--source", work, "--input", raw, expected=21)
@@ -615,7 +616,7 @@ def ban_computation(patch):
         pytest.fail("write-only resume entered an upstream calculation")
 
     for name in ("aggregate", "record_stream", "summarize"):
-        patch.setattr(mc, name, forbidden)
+        patch.setattr(pipeline, name, forbidden)
     patch.setattr(mc.encode_ntv3, "save_features", forbidden)
     patch.setattr(rf, "save_prediction", forbidden)
 
