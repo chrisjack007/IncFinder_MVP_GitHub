@@ -7,10 +7,64 @@
 在工程根目录执行下列 Bash 命令。参考环境为 WSL Ubuntu 和 Python 3.12.15，使用名为 `IncFinder_Reconstruct` 的 Conda 环境。已有合格环境可直接激活。新机器可参考 `environment.yml`，该文件描述本次使用的 Linux CUDA 组合。`requirements.txt` 列出直接依赖，不能单独保证 CUDA 构建或数学库一致。更换环境时先核对版本和设备，再做相同输入回归。
 
 ```bash
+# 首次使用且尚无该环境时，先执行 conda env create -f environment.yml
 conda activate IncFinder_Reconstruct
 python scripts/cli.py --help
 python -m pytest -p no:cacheprovider -q tests
 ```
+
+## 模型准备
+
+**先自行准备 7 个 NTv3 模型文件和 4 份配套源码。** 安装器可以从原发行页补齐两份 RF 权重。已有全部 13 件外部文件时，可以直接离线登记。业务命令不会下载模型。
+
+### 默认目录
+
+先按[获取文件](#获取文件)准备完整材料。默认目录和工程内配置直接使用以下命令。检查未就绪时先看缺件信息。以下登记只适用于文件已经完整的情况。
+
+```bash
+python tools/model_install.py --offline
+python tools/model_install.py --check
+```
+
+## 运行与核验
+
+在项目根目录运行。`--out-dir` 指定输出根目录。将命令返回的 JSON 保存到 Bash 变量，成功后提取本次的 `directory`。只在核验通过后查看主表。
+
+```bash
+INPUT=examples/T6.fasta
+if RUN=$(python scripts/cli.py run \
+  --input "$INPUT" \
+  --mode weighted \
+  --out-dir runs); then
+  RESULT=$(python -c 'import json,sys; print(json.load(sys.stdin)["directory"])' <<< "$RUN") &&
+  python scripts/cli.py verify \
+    --source "$RESULT" \
+    --input "$INPUT" &&
+  printf '%s\n' "$RESULT/sequence_results.csv"
+fi
+```
+
+T6 应有 6 条记录、38 列，weighted 对应 7 行映射、5 个计算单位。改用 `--mode direct` 时为 6 行映射、3 个计算单位。先核对 COMPLETE 和记录数，再看[结果解释](#结果解释和核对)。需要同时核对覆盖量时，可用 `python tools/check_run.py --source "$RESULT" --input "$INPUT"`。G 是过门数，V 是有效二级输出数，V 为零也可能正常交付。累计时间包含先前已完成的工作，缺测资源显示为 null。
+
+### 外置配置
+
+只在使用工程外配置时，先把 `SETTINGS` 设为文件绝对路径。登记、检查和运行使用同一份配置，不能传空字符串。运行时在上例的 `--mode weighted` 后添加一行 `--config "$SETTINGS"` 并保留续行符。核验仍使用实际输出目录和原输入。
+
+### 中断后继续
+
+确认是同一次未完成的正式运行，将 `WORK` 指向它的 `.work/<run_id>`。默认配置用 `python scripts/cli.py resume --source "$WORK"`。外置配置和迁移见[高级说明](#中断恢复与迁移)。
+
+## 结果解释和核对
+
+- `row_index` 从 0 开始，同名和相同内容照常独立计算。单位编号含原始位置和从 1 开始的片段号。坐标两端包含。仅 ready 分配连续的 feature_index，重复内容仍有独立行。映射为 13 列，索引 4 列，矩阵为 N×1536 的 float32，概率包含七个按特征行对齐的数组。禁止依赖 ID 去重或仅比较文件名。
+- 读取支持折行、gzip、大小写和缺标题。FASTQ 的质量总长须与序列一致。边界损坏停止整次运行。已知空为 0，可靠定位但序列无法解码时跳过，长度记未知。原始标题或 ID 中的 NA 仍是原文。
+- `status=predicted` 且无正式命中时结果为 Inc Unclassified，查看 gate_pass 区分未过门控和通过后无命中。后者单位状态为 Inc_no_call。其余状态 skipped、unscoreable、incomplete、failed 的正式三格为 NA。全 N 不属于计算失败。已知空列表写空字段，未知或不适用写 NA。多标签按固定列序用半角分号连接。候选和不完整证据不增加正式计数。
+- weighted 保持全长分母。仅在全长门控通过且完整时报告 21 个分数。direct 对应列为 NA。CSV 采用 UTF-8 BOM，有限浮点按 binary64 最短可回读十进制写出。不要根据电子表格显示位数重新判定。表头及固定顺序见 [计算定义](config/contract.json)。
+- 异常检查可以在已有结果上运行 `verify` 并选取未生成的阶段，预期返回 12。回执能核对登记与实际文件，无法独自证明整套材料未被替换。需要独立归档外部摘要。
+
+能定位到单个单位的无效概率或明确的单位错误会记入 `prediction.json` 的 `failures`。已有的第一阶段概率及门控保留，未知标签保留缺失。其他单位继续计算。整条没有有效结论时标为 failed，有有效片段但不完整时标为 incomplete。若全部计划单位失败，或出现共享模型错误、缺少正常对照且无法归因的模型异常，返回 30，停止发布。可查 `.work` 内已完成的阶段和失败记录。
+
+## 准备材料和离线练习
 
 在没有外部模型的情况下，可以先用这两条命令检查文件和零单位分支。后一条应交付 2 行、38 列和 3 个文件。
 
@@ -22,10 +76,6 @@ python scripts/cli.py run \
   --input examples/Z.fasta \
   --mode weighted
 ```
-
-## 模型准备
-
-**先自行准备 7 个 NTv3 模型文件和 4 份配套源码。** 安装器可以从原发行页补齐两份 RF 权重。已有全部 13 件外部文件时，可以直接离线登记。业务命令不会下载模型。
 
 ### 获取文件
 
@@ -124,22 +174,11 @@ python tools/model_install.py \
 
 进度中的速度取本阶段最近约 60 秒的工作量差和时间差。稀疏更新保留窗口前沿的一个样本，实际间隔见 `window`。阶段切换后重新采样。编码和预测分别显示实际批量、units/s 和 bp/s，两段预测的分母分别为全部计划单位数和实际通过第一段门控的单位数。观测不足、总量未知或零工作量时 ETA 可为 NA。交互终端最快每秒刷新一次，后台每分钟追加摘要，阶段切换即时输出。资源每 2 或 5 秒采样一次，取不到的值记为 NA。累计有效时间不含恢复前的等待。
 
-## 登记成功后运行
+## 高级用法
 
-以下示例说明完成模型登记后的预期结果。配置在默认位置时可以省去 `--config`。每次以终端 JSON 的 `directory` 为准。`--out-dir` 指向输出根，不能直接指向已有交付目录。示例中的 T6 有 6 条记录，含同名、重复内容、短序列和全 N。direct 的映射和特征分别为 6、3 行，weighted 为 7、5 行。两份主表均为 6 行，按输入顺序保留。
+以下演示外置配置、复算和分步运行。使用默认配置时省略整组 `--config` 选项和相邻的续行符。
 
-```bash
-python scripts/cli.py run \
-  --input examples/T6.fasta \
-  --mode direct \
-  --config "$SETTINGS"
-python scripts/cli.py run \
-  --input examples/T6.fasta \
-  --mode weighted \
-  --config "$SETTINGS"
-```
-
-把第二条命令返回的目录作为下文的 `RESULT`。默认正式结果位于 `results/<run_id>/`，有就绪单位时共 8 件。主表、回执、映射、特征组三件、预测组两件均必需。只在实际汇总时可加 `--export record-results` 生成 `record_results.jsonl`。仅在 weighted 实际准备时可选 `--export fragments`。两个导出可一起使用。片段文件不参与下一步输入。
+把上方正式运行返回的目录作为下文的 `RESULT`。默认正式结果位于 `results/<run_id>/`，有就绪单位时共 8 件。主表、回执、映射、特征组三件、预测组两件均必需。只在实际汇总时可加 `--export record-results` 生成 `record_results.jsonl`。仅在 weighted 实际准备时可选 `--export fragments`。两个导出可一起使用。片段文件不参与下一步输入。
 
 ```bash
 python scripts/cli.py verify \
@@ -203,16 +242,6 @@ python scripts/cli.py resume \
 
 核查支持 `--scope all` 或任一产物阶段。默认只检查已登记材料，加 `--input` 可比对原件。终端状态 0 表示本次动作成功。分步或核验成功仍可能处于 INCOMPLETE。正式交付同时确认 COMPLETE、记录计数和独立核验。返回 1 表示内部错误，2 参数，10 原件，11 环境或配置，12 当前状态，20 一致性损坏，21 缺证，30 计算，31 资源，32 读写，40 目录忙。外部终止单列。分步不能跳过前置，两个模式均不支持在正式目录替换。每个动作和 step 均提供 `--help`。
 
-## 结果解释和核对
-
-- `row_index` 从 0 开始，同名和相同内容照常独立计算。单位编号含原始位置和从 1 开始的片段号。坐标两端包含。仅 ready 分配连续的 feature_index，重复内容仍有独立行。映射为 13 列，索引 4 列，矩阵为 N×1536 的 float32，概率包含七个按特征行对齐的数组。禁止依赖 ID 去重或仅比较文件名。
-- 读取支持折行、gzip、大小写和缺标题。FASTQ 的质量总长须与序列一致。边界损坏停止整次运行。已知空为 0，可靠定位但序列无法解码时跳过，长度记未知。原始标题或 ID 中的 NA 仍是原文。
-- `status=predicted` 且无正式命中时结果为 Inc Unclassified，查看 gate_pass 区分未过门控和通过后无命中。后者单位状态为 Inc_no_call。其余状态 skipped、unscoreable、incomplete、failed 的正式三格为 NA。全 N 不属于计算失败。已知空列表写空字段，未知或不适用写 NA。多标签按固定列序用半角分号连接。候选和不完整证据不增加正式计数。
-- weighted 保持全长分母。仅在全长门控通过且完整时报告 21 个分数。direct 对应列为 NA。CSV 采用 UTF-8 BOM，有限浮点按 binary64 最短可回读十进制写出。不要根据电子表格显示位数重新判定。表头及固定顺序见 [计算定义](config/contract.json)。
-- 异常检查可以在已有结果上运行 `verify` 并选取未生成的阶段，预期返回 12。回执能核对登记与实际文件，无法独自证明整套材料未被替换。需要独立归档外部摘要。
-
-能定位到单个单位的无效概率或明确的单位错误会记入 `prediction.json` 的 `failures`。已有的第一阶段概率及门控保留，未知标签保留缺失。其他单位继续计算。整条没有有效结论时标为 failed，有有效片段但不完整时标为 incomplete。若全部计划单位失败，或出现共享模型错误、缺少正常对照且无法归因的模型异常，返回 30，停止发布。可查 `.work` 内已完成的阶段和失败记录。
-
 ## 维护和来源
 
 唯一业务命令入口为 [cli.py](scripts/cli.py)。在 VS Code 的 WSL 窗口使用本项目解释器，选择该入口和对应 step，在业务函数内放断点。独立函数测试直接导入模块。外部模型、真实数据、私有配置、运行结果与本地核查记录不纳入源码分发。随附文件均为人工合成测试材料，不能据此判断真实样本上的性能。详见 [许可原文](LICENSE) 和 [来源与修改](THIRD_PARTY.md)。
@@ -227,3 +256,7 @@ python -m pytest -p no:cacheprovider -q tests/test_{installer,transfer,pub_v2}.p
 ```
 
 完整回归用 `python -m pytest -p no:cacheprovider -q tests`。真实模型和规模验收需在获准的本地环境另做。不要把模型、运行回执、配置或科研数据加入提交。
+
+### 教学版对照
+
+业务逻辑先维护标准版。两个仓库各自独立运行，不互相导入。将 `TUTORIAL` 设为已检出的教学仓库根目录，执行 `python tools/compare_tutorial.py "$TUTORIAL"`。仅比对干净快照中已跟踪的脚本、工具、测试、配置、环境和示例。Python 比较语法树，其他文件逐字节比较。退出 0 表示一致，1 表示列出的差异待审核，2 表示未能核对。源码移动会产生预期差异，须另核实际结果。此命令不会同步文件。
