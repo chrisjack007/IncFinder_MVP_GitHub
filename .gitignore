@@ -70,3 +70,11 @@ secrets.*
 *.pfx
 id_rsa
 id_ed25519
+
+# 只跟踪随版的 T6，不收录用户输入、运行产物和本地安装元数据。
+/inputs/*
+!/inputs/T6.fasta
+/outputs/
+*.egg-info/
+/build/
+/dist/

@@ -86,15 +86,17 @@ InstaDeep 的 [nucleotide-transformer GitHub 仓库](https://github.com/instadee
 
 ## 5. 示例及科研数据
 
-`examples/` 和 `tests/` 使用人工构造的序列、模拟矩阵及受控异常材料验证软件功能。
+除下述公开原件外，`examples/` 和 `tests/` 使用人工构造的序列、模拟矩阵及受控异常材料验证软件功能。
 
-本工程不包含原始科研样本、训练数据、原始训练标签或用户私人配置。原始数据分别遵守其来源条款。
+[酵母 2 μm 环状质粒 J01347.1](examples/J01347.1.fasta) 来自 [European Nucleotide Archive](https://www.ebi.ac.uk/ena/browser/view/J01347.1)，随附 [FASTA 原文](https://www.ebi.ac.uk/ena/browser/api/fasta/J01347.1)。序列长度 6,318 bp。保留数据库标题和登录号。请查阅 [EMBL-EBI 使用条款](https://www.ebi.ac.uk/about/terms-of-use/)及该记录的参考文献。该记录单独按来源条件使用，用于软件教学，不是模型训练标签。
+
+本工程不包含私人科研样本、训练数据、原始训练标签或用户私人配置。原始数据分别遵守其来源条款。
 
 合成数据测试及软件一致性测试不能用于证明真实样本上的敏感性、特异性或其他科学性能。
 
 ### T6 参考主表
 
-[direct](examples/expected/direct/sequence_results.csv) 和 [weighted](examples/expected/weighted/sequence_results.csv) 是使用公开合成输入 [T6.fasta](examples/T6.fasta) 和上述固定模型得到的两份静态输出。仅供非商业的软件复现与结果比对。它们不含模型、上游源码、私有样本或运行回执，也不构成独立真值。
+[direct](examples/expected/direct/sequence_results.csv) 和 [weighted](examples/expected/weighted/sequence_results.csv) 是使用公开合成输入 [T6.fasta](inputs/T6.fasta) 和上述固定模型得到的两份静态输出。仅供非商业的软件复现与结果比对。它们不含模型、上游源码、私有样本或运行回执，也不构成独立真值。
 
 请遵守 [InstaDeep Open Model Licence v1.0](https://instadeep.com/instadeep-open-model-licence/) 第 2(b)、3、4 条。输出的权属和非商业使用、分享限制依原条款处理。本工程的软件许可不扩展到这两份输出，不对其另行授权或再许可。请连同本说明保留来源和使用条件。
 
@@ -110,6 +112,8 @@ InstaDeep 的 [nucleotide-transformer GitHub 仓库](https://github.com/instadee
 - 将软件源码、外部模型、用户配置和运行结果分开管理。
 - 补充安装、配置、T6 双模式对照、自有输入和逐行追溯说明，增加上述两份合成示例的参考主表。
 
+- NTv3 新任务编码默认选择 CUDA，保留显式 CPU 与恢复计划。增加 Linux 操作、真实公开记录教学与设备选择测试。
+
 本工程保留原编码方法、分类阈值及标签顺序，未修改 NTv3 官方权重、四份配套源码及两份随机森林权重。
 
 ## 7. 模型获取、离线使用及再分发
@@ -123,3 +127,7 @@ InstaDeep 的 [nucleotide-transformer GitHub 仓库](https://github.com/instadee
 向其他人员提供模型副本、建立共享下载目录、重新打包、提供对外预测服务或开展商业使用前，应分别核实相应许可及授权。
 
 再分发本工程的软件源码及文档时，应保留原版权和许可声明，标明实质修改，并履行适用的第三方告知义务。
+
+## 本版入口和示例说明
+
+本版增加完整预测命令、带输入名的输出目录和运行摘要，保留显式模式脚本。首页和[示例附录](examples/README.md)中的表格来自随版输入与指定模型的软件复现实测，按适用来源条件仅用于非商业教学与复核。输入的来源和权利各自保留，模型、配套源码和私人运行记录不随工程提供。

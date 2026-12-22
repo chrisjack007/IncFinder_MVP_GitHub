@@ -292,7 +292,7 @@ def test_binary64_and_empty_length(tmp_path):
 
 @pytest.mark.parametrize("mode", ["direct", "weighted"])
 def test_t6x(mode, tmp_path):
-    records = list(reader.iter_records(ROOT / "examples/T6.fasta"))
+    records = list(reader.iter_records(ROOT / "inputs/T6.fasta"))
     weighted = mode == "weighted"
     data = (
         observations([0.1, 0.9, 0.8, 0.8, 0.8], [(1, 0), (4, 1)], (2, 3))

@@ -157,7 +157,7 @@ def path_for(value):
 
 def config(options):
     data = {
-        "device": "cpu",
+        "device": "cuda",
         "batch_size": 1,
         "threads": 4,
         "rf_block": 512,

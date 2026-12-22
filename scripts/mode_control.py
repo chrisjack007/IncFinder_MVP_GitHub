@@ -1,6 +1,8 @@
 """Streaming record planning and aggregation, transactional runs and read-only checks."""
 
 import csv
+import os
+import shlex
 import hashlib
 import shutil
 import sys
@@ -901,7 +903,18 @@ def advance(folder, run, stage, cfg, monitor, override=None, source_json=None):
         commit(folder, out, run, prior)
 
 
-def allocate(root, mode, review):
+def named_id(source, mode, suffix):
+    stem = Path(source).name
+    if stem.lower().endswith(".gz"):
+        stem = stem[:-3]
+    if Path(stem).suffix.lower() in {".fa", ".fasta", ".fna", ".fq", ".fastq"}:
+        stem = Path(stem).stem
+    safe = "".join(c if c.isalnum() or c in "-_." else "_" for c in stem)
+    prefix = safe.encode("utf-8")[:120].decode("utf-8", "ignore").strip("-_.")
+    return f"{prefix or 'input'}_{mode}_{suffix}"
+
+
+def allocate(root, mode, review, source=None):
     root = root.resolve()
     require(
         not any((p / RECEIPT).exists() for p in (root, *root.parents)),
@@ -909,11 +922,15 @@ def allocate(root, mode, review):
         12,
     )
     parent = root / ("review" if review else ".work")
+    require(not parent.is_symlink(), "Working directory cannot be a link", 12)
     parent.mkdir(parents=True, exist_ok=True)
     tag = ("S" if review else "") + mode[0].upper()
     for _ in range(3):
         name = utc("%Y%m%dT%H%M%SZ") + f"-{tag}-{uuid.uuid4()}"
-        if (root / "results" / name).exists():
+        if source is not None:
+            name = named_id(source, mode, name)
+        target = root / name if source is not None else root / "results" / name
+        if os.path.lexists(target):
             continue
         try:
             (parent / name).mkdir()
@@ -1195,9 +1212,11 @@ def finish(folder, run, cfg, monitor, override, detail):
         ),
         "Unexpected working artifacts, isolate before publication",
     )
-    target = folder.parent.parent / "results" / run["run_id"]
+    root = folder.parent.parent
+    parent = root if run.get("layout") == "named" else root / "results"
+    target = parent / run["run_id"]
     target.parent.mkdir(parents=True, exist_ok=True)
-    require(not target.exists(), "Formal result exists", 12)
+    require(not os.path.lexists(target), "Formal result exists", 12)
     (folder / "failure.json").unlink(missing_ok=True)
     folder.rename(target)
     return report(target, run)
@@ -1257,6 +1276,8 @@ def dispatch(opts, cfg, monitor):
             if not opts.config:
                 cfg.update(run["plan"])
                 cfg["config_source"]["resources"] = "resume.plan"
+            elif "device" not in cfg["config_source"].get("keys", []) and "device" in run["plan"]:
+                cfg["device"] = run["plan"]["device"]
             resume_plan(run, cfg)
             monitor.prior = run["elapsed_s"]
             detail = resume_detail(run, locks, monitor)
@@ -1292,10 +1313,16 @@ def dispatch(opts, cfg, monitor):
                     require(
                         opts.from_stage not in ("encode", "predict"), "Stage not applicable", 12
                     )
-            root = Path(opts.out_dir) if opts.out_dir else path_for(cfg["run_root"])
-            folder = allocate(root, mode, review)
+            named = action == "predict"
+            base = cfg["run_root"]
+            if named and "run_root" not in cfg["config_source"].get("keys", ()):
+                base = "outputs"
+            root = Path(opts.out_dir) if opts.out_dir else path_for(base)
+            folder = allocate(root, mode, review, opts.input if named else None)
             locks.enter_context(lock(folder, True))
             run = new_run(folder, opts, cfg, mode, review)
+            if named:
+                run["layout"] = "named"
             detail = None
             if review:
                 try:
@@ -1317,4 +1344,7 @@ def dispatch(opts, cfg, monitor):
             )
         except Exception as exc:
             record_failure(folder, exc, monitor)
+            if action == "predict" and run.get("input_sha256") and not (folder / ".committing").exists():
+                command = shlex.join(["python", "scripts/cli.py", "resume", "--source", str(folder)])
+                print(f"排除故障并保留原计划后可尝试恢复：{command}", file=sys.stderr)
             raise

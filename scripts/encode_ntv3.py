@@ -164,7 +164,7 @@ def save_features(out, units, total, cfg, context, monitor):
         raise Error(11, str(exc)) from exc
     device = cfg["device"]
     if device == "cuda":
-        require(torch.cuda.is_available(), "CUDA unavailable", 11)
+        require(torch.cuda.is_available(), "CUDA unavailable for NTv3. Check the GPU and PyTorch, or use --device cpu on a new run or step encode. Resume keeps its original plan.", 11)
         torch.backends.cuda.matmul.allow_tf32 = False
         torch.backends.cudnn.allow_tf32 = False
         torch.backends.cudnn.benchmark = False
