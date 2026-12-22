@@ -1,0 +1,7 @@
+﻿row_index,record_id,length_mode,header,length_bp,status,fragment_count,scored_length_ratio,stage1_weighted,gate_pass,result,predicted_label_count,Inc18,IncC,IncFIA,IncFIB,IncFIC,IncFII,IncHI1,IncHI2,IncI,IncK,IncL,IncN,IncP,IncQ,IncR,IncU,IncX1,IncX3,IncX_other,IncY,Inc_other,reason,failed_unit_ids,candidate_labels,incomplete_fragment_labels,fragment_support_reason
+0,A,weighted,A first,1000,predicted,1,0,0.20800000429153442,0,Inc Unclassified,0,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,
+1,A,weighted,A second,20000,predicted,2,0,0.18900000303983688,0,Inc Unclassified,0,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,
+2,C,weighted,C short,120,skipped,0,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,below_minimum_length,,NA,NA,
+3,D,weighted,D unknown,800,unscoreable,0,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,all_n_sequence,,NA,NA,
+4,E,weighted,E one,1000,predicted,1,0,0.20800000429153442,0,Inc Unclassified,0,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,
+5,F,weighted,F one,1500,predicted,1,0,0.20200000703334808,0,Inc Unclassified,0,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,

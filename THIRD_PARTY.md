@@ -92,6 +92,12 @@ InstaDeep 的 [nucleotide-transformer GitHub 仓库](https://github.com/instadee
 
 合成数据测试及软件一致性测试不能用于证明真实样本上的敏感性、特异性或其他科学性能。
 
+### T6 参考主表
+
+[direct](examples/expected/direct/sequence_results.csv) 和 [weighted](examples/expected/weighted/sequence_results.csv) 是使用公开合成输入 [T6.fasta](examples/T6.fasta) 和上述固定模型得到的两份静态输出。仅供非商业的软件复现与结果比对。它们不含模型、上游源码、私有样本或运行回执，也不构成独立真值。
+
+请遵守 [InstaDeep Open Model Licence v1.0](https://instadeep.com/instadeep-open-model-licence/) 第 2(b)、3、4 条。输出的权属和非商业使用、分享限制依原条款处理。本工程的软件许可不扩展到这两份输出，不对其另行授权或再许可。请连同本说明保留来源和使用条件。
+
 ## 6. 本版实质修改
 
 本工程在原 IncFinder 计算定义基础上进行了以下重构。
@@ -102,6 +108,7 @@ InstaDeep 的 [nucleotide-transformer GitHub 仓库](https://github.com/instadee
 - 增加分步执行、运行恢复、结果核验及调试机制。
 - 将最终结果整理为 38 列，分别保留正式判定、候选证据及不完整片段证据。
 - 将软件源码、外部模型、用户配置和运行结果分开管理。
+- 补充安装、配置、T6 双模式对照、自有输入和逐行追溯说明，增加上述两份合成示例的参考主表。
 
 本工程保留原编码方法、分类阈值及标签顺序，未修改 NTv3 官方权重、四份配套源码及两份随机森林权重。
 
