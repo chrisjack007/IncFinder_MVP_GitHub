@@ -51,8 +51,8 @@ jobs:
           passed = sum(not any(case.find(tag) is not None for tag in ("skipped", "error", "failure"))
                        for case in cases)
           print(f"Independent MVP passed {passed}/{len(cases)}")
-          if len(cases) < 41 or passed != len(cases):
-              raise SystemExit("Expected the 41 baseline tests, plus any additions, to pass")
+          if len(cases) < 54 or passed != len(cases):
+              raise SystemExit("Expected the 41 baseline and 13 numeric tests, plus any additions, to pass")
           PY
       - name: Build wheel and verify installed entry points outside the repository
         env:

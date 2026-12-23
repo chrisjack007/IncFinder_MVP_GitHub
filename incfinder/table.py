@@ -1,7 +1,11 @@
 """One canonical representation for export and independent re-reading."""
+from fractions import Fraction
 from math import isfinite
 
 from .rules import CUTOFF, THRESHOLDS
+
+# The frozen thresholds denote decimal values. Stored scores denote binary values.
+_EXACT_THRESHOLDS = {key: Fraction(str(t)) for key, t in THRESHOLDS.items()}
 
 COLUMNS = (
     "row_index record_id length_mode header length_bp status fragment_count "
@@ -28,9 +32,11 @@ def render(row, mode, scores):
     return {k: str(v) for k, v in fields.items()}
 
 
-def labels(values):
-    return [name for (name, threshold), value in zip(THRESHOLDS.items(), values, strict=True)
-            if float(value) >= threshold]
+def labels(values, *, exact=False):
+    thresholds = _EXACT_THRESHOLDS if exact else THRESHOLDS
+    scores = values if exact else map(float, values)
+    return [name for (name, threshold), value in zip(thresholds.items(), scores, strict=True)
+            if value >= threshold]
 
 
 def decision(fields, passed, calls):
@@ -39,16 +45,18 @@ def decision(fields, passed, calls):
 
 
 def number(x):
-    return str(int(x)) if x in (0, 1) else repr(x)
+    return str(int(x)) if x in (0, 1) else repr(float(x))
 
 
 def classify(fields, row, scores):
     weighted = fields["length_mode"] == "weighted"
-    totals = dict.fromkeys(THRESHOLDS, 0.0)
+    exact = weighted and len(row["parts"]) > 1
+    scalar = Fraction if exact else float
+    totals = dict.fromkeys(THRESHOLDS, scalar(0))
     failed = []
     missing = False
     support = set()
-    primary = 0.0
+    primary = scalar(0)
     measured = good = 0
     length = row["length_bp"]
     for seqno, (left, right, index) in enumerate(row["parts"], 1):
@@ -62,13 +70,14 @@ def classify(fields, row, scores):
             continue
         good += 1
         width = right - left + 1
-        weight = width / length
-        primary += first * weight
+        # Keep the exact ratio and binary score through the full-record comparisons.
+        weight = scalar(width) / length
+        primary += scalar(first) * weight
         if gated:
             measured += width
             support.update(labels(second))
             for key, value in zip(THRESHOLDS, second, strict=True):
-                totals[key] += value * weight
+                totals[key] += scalar(value) * weight
 
     if failed or missing:
         fields.update(status="incomplete" if good else "failed",
@@ -80,7 +89,7 @@ def classify(fields, row, scores):
         return
 
     passed = primary >= CUTOFF
-    calls = labels(totals.values()) if passed else []
+    calls = labels(totals.values(), exact=exact) if passed else []
     decision(fields, passed, calls)
     if not fields["record_id"]:
         fields["reason"] = "missing_header"
