@@ -304,6 +304,7 @@ def test_real_pins(tmp_path):
     stage = next(row for row in plan["files"] if row["assembly"] == "concat")
     assert len(stage["parts"]) == 22 and stage["size_bytes"] == 22864832025
     for name in ("requirements.txt", "tools/model_install.py", "tools/transfer.py", "scripts/common.py",
+                 "incfinder/__init__.py", "incfinder/installation.py",
                  "config/contract.json", "config/model_delivery.json", "config/assets.json",
                  "config/local.example.json", "config/thresholds.tsv"):
         (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
@@ -931,4 +932,3 @@ def test_fix4_different_receipt_cannot_clear_marker(tiny, monkeypatch):
     with pytest.raises(c.Error):
         c.verified_assets({}, "encode")
     assert snapshot(c.ROOT) == before
-

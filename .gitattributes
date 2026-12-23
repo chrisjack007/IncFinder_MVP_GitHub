@@ -1,0 +1,5 @@
+incfinder/identity.tsv -text
+config/thresholds.tsv -text
+config/*.json text eol=lf
+requirements.txt text eol=lf
+incfinder/*.py text eol=lf
