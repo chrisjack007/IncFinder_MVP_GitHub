@@ -70,3 +70,26 @@ secrets.*
 *.pfx
 id_rsa
 id_ed25519
+
+# 研究分支只公开指定类型的资料。data 目录只收录相对索引。
+/local_private/
+/research/*
+!/research/*/
+/research/*/*
+!/research/*/data/
+!/research/*/script/
+!/research/*/mermaid/
+!/research/*/table/
+!/research/*/report/
+/research/*/data/*
+!/research/*/data/index.csv
+/research/*/script/*
+!/research/*/script/README.md
+/research/*/mermaid/*
+!/research/*/mermaid/workflow.mmd
+/research/*/table/*
+!/research/*/table/*.csv
+/research/*/report/*
+!/research/*/report/report.md
+!/research/*/report/report.csv
+!/research/README.md

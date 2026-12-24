@@ -1,0 +1,5 @@
+id,资料,逻辑文件名,维度或行数,文件_sha256,摘要来源
+T01,训练折分,train_cv_fold.int16.npy,"int16 (800265,)",0e1a930db620d3726d1a45b55c9e5e0763f9b57cef422e059853d665a00f42e5,实核
+T02,训练参考,train.Y_inc.uint8.npy,"uint8 (800265,22)",896f520a696d061e95e143e472fce96c6c344d52e81fc025770d9f4b0f78807d,实核
+T03,一级折外行映射,stage1_oof_rows.tsv,800265 行,75f9a79352bc7355b14984880684c44dfb2a8f211bd038709a510bf68c9988c8,实核
+T04,二级折外行映射,stage2_oof_rows.tsv,168657 行,63471dd4bd8b034116e46491d5301dae129448b10f6b4b7ae2936bba25312105,实核

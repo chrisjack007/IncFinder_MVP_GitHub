@@ -1,0 +1,4 @@
+资料,相对路径,查阅范围,用途
+资料主表,../table/inventory.csv,D01 至 D14,查找摘要、数量、核查来源与可复用范围
+预测版本,../../R1.1_model_identity/table/identity.csv,V03 至 V13,关联主表中的运行与模型
+核验状态,../../R1.3_prediction_results/table/verification.csv,全部,识别只能暂作候选的输出

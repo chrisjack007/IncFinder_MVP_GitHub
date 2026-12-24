@@ -1,0 +1,5 @@
+资料,相对路径,查阅范围,用途
+折外预测,../../R1.5_consistency/table/inventory.csv,D12、D13,按阶段检索矩阵维度和摘要
+训练资料,../table/training.csv,T01 至 T04,核对折分、训练标签与两级行映射
+资料覆盖,../table/validation.csv,全部,区分可用于描述和可用于确认的材料
+重叠审计,../table/overlap.csv,全部,检查分组交集及摘要交集

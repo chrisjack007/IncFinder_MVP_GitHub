@@ -1,0 +1,3 @@
+资料,相对路径,查阅范围,用途
+上游与候选,../../R1.1_model_identity/table/identity.csv,V01 至 V04,追溯两个提交及各自的文件树
+公开清单,../table/scope.csv,全部,核对首版公开范围

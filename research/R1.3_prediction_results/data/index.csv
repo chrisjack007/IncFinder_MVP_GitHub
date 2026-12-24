@@ -1,0 +1,4 @@
+资料,相对路径,查阅范围,用途
+版本,../../R1.1_model_identity/table/identity.csv,V03 至 V11,核对实际候选和阈值
+第一轮输入与结果,../../R1.5_consistency/table/inventory.csv,D01、D07 至 D11,检索整体文件摘要和维度
+双跑状态,../table/verification.csv,全部,独立核验与配对分列

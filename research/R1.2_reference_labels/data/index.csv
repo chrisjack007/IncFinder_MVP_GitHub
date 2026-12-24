@@ -1,0 +1,5 @@
+资料,相对路径,查阅范围,用途
+输入与参考文件,../../R1.5_consistency/table/inventory.csv,D01 至 D06,按摘要与同一批次的输入关联
+范围定义,../table/cohorts.csv,全部,分开输入类型、长度和来源
+列定义,../table/columns.csv,全部,按名称对照预测列和参考列
+判定顺序,../../R1.1_model_identity/table/thresholds.csv,全部,检查标签顺序一致

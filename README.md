@@ -1,3 +1,11 @@
+# IncFinder 预测可靠性与过滤性能评价
+
+[研究入口](research/README.md) · [完整清单](checklist.md) · [资料对照表](research/R1.5_consistency/table/inventory.csv) · [研究可行性](research/R1.6_feasibility/report/report.md)
+
+本分支用于研究 IncFinder 预测与母序列 MOB-SUITE 参考分型的一致性。研究代码起点与生成既有预测的候选版本分别记录。下方保留上游软件使用说明。
+
+---
+
 # IncFinder MVP · GitHub 标准版
 
 本地 Linux 命令行工程，支持 direct 整条评分和 weighted 全长加权。输入为 FASTA、FASTQ 及其 gzip 文件。先看 `sequence_results.csv`，再通过 `run.json` 和 `details/` 核查。训练、批次级续跑和集群调度均不在本版内。

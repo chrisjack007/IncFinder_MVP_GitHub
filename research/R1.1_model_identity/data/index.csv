@@ -1,0 +1,4 @@
+资料,相对路径,查阅范围,用途
+版本与设备无关的模型身份,../table/identity.csv,V01 至 V13,比对版本、来源和摘要类型
+阈值及标签顺序,../table/thresholds.csv,全部,核实每类判定下限
+运行记录,../../R1.5_consistency/table/inventory.csv,D07,与实际预测来源交叉核对

@@ -1,0 +1,14 @@
+id,对象,标识或名称,摘要类型,完整摘要,字节数,证据,范围
+V01,研究分支起点,mvp/rebuild,Git commit SHA-256,7bada307780eb8e4943b6a6d27ceeacb7557599b39c2339f438c9b9c30d480d0,NA,实核,代码历史
+V02,研究起点文件树,mvp/rebuild,Git tree SHA-256,222853650bba3f1ec3984a24c1a5edb90158e1a2d5c5283e5e5beff6bdbb77dc,NA,实核,上游源码
+V03,预测候选,0.5.0rc2+rebuild.1,Git commit SHA-256,f16a875772f6c8d15746503388184c2c62a074bee04afb6baada67e09ef741cb,NA,实核,P5.8 direct
+V04,预测候选文件树,P5.8,Git tree SHA-256,e0b66243f5185087e662213a7aa2860bd4f7d2e98943c7d197f89f943245ea15,NA,实核,候选源码
+V05,候选源码归档,candidate.zip,SHA-256,8d092745e951fdc7a6ddeeb71a453df2c3ddecded97634b3a77275f79646b70a,193580,实核,冻结归档
+V06,运行安装包,incfinder_mvp-0.5.0rc2+rebuild.1-py3-none-any.whl,SHA-256,6e9d5e08bb6a945930a6f0fa15f3e7859e27b6df8998f691d3a842e2f8184fdd,28508,实核,9 个运行文件与第一轮登记一致
+V07,模型身份清单,identity.tsv,SHA-256,eb30a1393ed7369a611ccee6c0454d081d2ebe20d8d9f20b7bfeb120f31f7754,1162,实核,与安装包及第一轮运行一致
+V08,NTv3_650M_pre,model.safetensors,SHA-256,4052aeda062de895e3734e3fac2aea10d1b40149995543cf4f6a9fba0a996b8c,2607356620,清单引用,权重未重新读取
+V09,一级 RF,stage1.joblib,SHA-256,c72909c77c219fce16a17b58439c00d140153065deb5017143d0060050b1396e,1883287385,清单引用,权重未重新读取
+V10,二级 RF,stage2.joblib,SHA-256,e54dac5245b3f74281ae2c0243e956cfbc32202c0e51b4c35527886d1c8cb567,22864832025,清单引用,权重未重新读取
+V11,二级阈值,thresholds.tsv,SHA-256,29d6b71918a2a6eacb3d5ee6034b3d749617d0d4a98627c898953183cbd2260b,458,实核,候选与重训表，LF
+V12,历史阈值,s2_thr.tsv,SHA-256,b4340382cf7f9b193f7cb28f8e4b736d52e36c78c34cbbb4d62620e17f95cfb4,456,实核,只作历史对照
+V13,实际运行判定规则,rules.py,SHA-256,35116697e37e820488f3008d5e09b98c17456f69d98febaf826b1bc97bbf8aef,2257,实核,第一轮与候选安装包一致

@@ -1,0 +1,4 @@
+资料,相对路径,查阅范围,用途
+研究任务,../table/feasibility.csv,F01 至 F06,核对每项所需资料和当前限制
+输入证据,../../R1.5_consistency/table/inventory.csv,D01 至 D14,复核研究资料完整性
+开发与确认资料,../../R1.4_validation_data/table/validation.csv,全部,复核训练折外资料限制
