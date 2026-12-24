@@ -1,6 +1,8 @@
 # IncFinder 预测可靠性与过滤性能评价
 
-**当前阶段为研究输入核查。** 六项核查已通过五项。第一轮 direct 的 200,095 条记录均完成预测，第二轮配对尚待核验。完成预测的记录数不能说明分型正确率。
+**P0 已完成，R1 六项资料核查均已通过。** 两次 direct 全量运行分别通过独立核验，主表、行映射、分数和特征配对一致。研究只纳入第一轮的 200,095 条记录，第二轮用于复核。
+
+[首版 c5a18b3](https://github.com/chrisjack007/IncFinder_MVP_GitHub/commit/c5a18b3ffec1a8f792997915907025ce04db55c6a345cb62e6cfd066a71e102d)保留配对前的状态。本页只报告 R1 的资料验收与可用范围。运行重复性不能说明分型正确率。Q1、Q2 的计数仅反映本阶段直接提供的实证结论。
 
 [查看完整清单](../checklist.md) · [查阅 14 项资料](R1.5_consistency/table/inventory.csv) · [查看六项可行性判断](R1.6_feasibility/table/feasibility.csv)
 
@@ -19,7 +21,7 @@
 | 研究分支来自哪里，能公开哪些材料 | [P0 工作区与公开范围](P0_workspace/report/report.md) |
 | 什么版本生成了已有结果 | [R1.1 软件、模型与阈值](R1.1_model_identity/report/report.md) |
 | 片段如何分组，参考列如何对应预测列 | [R1.2 输入和标签](R1.2_reference_labels/report/report.md) |
-| 第一轮核了什么，第二轮还缺什么 | [R1.3 预测结果](R1.3_prediction_results/report/report.md) |
+| 两轮怎样配对，为什么只纳入第一轮 | [R1.3 预测结果](R1.3_prediction_results/report/report.md) |
 | 为什么两层折外预测不能直接合并使用 | [R1.4 验证资料](R1.4_validation_data/report/report.md) |
 | 如何追溯文件身份和核查深度 | [R1.5 资料对照](R1.5_consistency/report/report.md) |
 | 哪些研究仍缺数据 | [R1.6 可行性判断](R1.6_feasibility/report/report.md) |
@@ -28,6 +30,6 @@
 
 ## 复核示例
 
-要了解第一轮分数矩阵的含义，先在 [R1.5 资料表](R1.5_consistency/table/inventory.csv) 找到 D10。该矩阵有 200,095 行、22 列，文件级摘要引用运行记录。再看 [R1.2 列定义](R1.2_reference_labels/table/columns.csv)。第一列是一级分数，余下 21 列按二级标签顺序排列。参考矩阵 D03 的最后一列才是显式空集指示。最后核对 [R1.3 双跑检查表](R1.3_prediction_results/table/verification.csv)，确认能否绑定为分析输入。
+要了解第一轮分数矩阵的含义，先在 [R1.5 资料表](R1.5_consistency/table/inventory.csv) 找到 D10。该矩阵有 200,095 行、22 列，文件级摘要引用运行记录。再看 [R1.2 列定义](R1.2_reference_labels/table/columns.csv)。第一列是一级分数，余下 21 列按二级标签顺序排列。参考矩阵 D03 的最后一列才是显式空集指示。最后核对 [R1.3 双跑检查表](R1.3_prediction_results/table/verification.csv)，核实两轮配对结果和第一轮的纳入依据。
 
 完整原件、逐条结果和访问地址不随本分支分发。持有原件者可按资料编号、文件名、字节数和 SHA-256 复核身份。仅凭公开的汇总表无法重新计算逐条性能。表中 `NA` 表示不适用、尚无值或尚未核实，原因见对应行的状态与说明。
