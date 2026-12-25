@@ -1,0 +1,3 @@
+﻿row_index,record_id,length_mode,header,length_bp,status,fragment_count,scored_length_ratio,stage1_weighted,gate_pass,result,predicted_label_count,Inc18,IncC,IncFIA,IncFIB,IncFIC,IncFII,IncHI1,IncHI2,IncI,IncK,IncL,IncN,IncP,IncQ,IncR,IncU,IncX1,IncX3,IncX_other,IncY,Inc_other,reason,failed_unit_ids,candidate_labels,incomplete_fragment_labels,fragment_support_reason
+0,w1,weighted,w1 synthetic,10111,predicted,2,0,0.20081336916247575,0,Inc Unclassified,0,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,
+1,w2,weighted,w2 test,570,predicted,1,0,0.19599999487400055,0,Inc Unclassified,0,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,,,
