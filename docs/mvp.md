@@ -1,6 +1,6 @@
 # IncFinder MVP 验收约定
 
-候选版 `0.5.0rc2+rebuild.1` 面向 Linux / Python 3.12。`incfinder predict` 与 `python -m incfinder run` 共用 `pipeline.run`。两个入口的默认值、路径及退出码见[使用与迁移](usage.md)。
+包版本 `0.5.0rc2+rebuild.1` 面向 Linux / Python 3.12。`incfinder predict` 与 `python -m incfinder run` 共用 `pipeline.run`。两个入口的默认值、路径及退出码见[使用与迁移](usage.md)。
 
 ## 输入与计算
 
@@ -24,4 +24,37 @@
 
 [免模型示例](../README.md)的 `demo.fa` 应有 2 条记录、0 个计算单位。核心回归用 `python -m pytest -q tests_mvp`。维护时从 `incfinder/__main__.py` 进入 `pipeline.py`，输入和分段见 `reader.py`、`rules.py`，计算和写表见 `models.py`、`table.py`。旧版 `tests/` 的结果单列。
 
-**真实模型验收待完成。** 使用冻结候选独立运行工程样例、代表性子集及承诺负载。T6 的 R/M/N 预期为 `direct` 6/6/3、`weighted` 6/7/5。还需核对有有效二级输出的工程样例。全量目标为 `direct` 200,095 条、986,681,057 bp 和 `weighted` 9,384 条、1,027,861,709 bp。预算明确后逐模式独立双跑，记录资源与重试成本，比较主表字节、特征、概率和缺失位置。历史回放、候选真实运行、本人维护演练和独立科学评价分别验收。
+工程样例应包含能产生有效二级输出的记录。
+T6 的 R/M/N 预期为 `direct` 6/6/3、
+`weighted` 6/7/5。
+复验时记录资源用量和重试成本。
+
+## 本版验收记录
+
+2026-12-25，[PR #1](https://github.com/chrisjack007/IncFinder_MVP_GitHub/pull/1)
+合入 `main`，合并提交为
+[`09a2ca9355cd`](https://github.com/chrisjack007/IncFinder_MVP_GitHub/commit/09a2ca9355cd17375b6e78021f2abf1443c50207e8fbdcb2b7f3608a5325512e)。
+
+[该提交的自动化回归](https://github.com/chrisjack007/IncFinder_MVP_GitHub/actions/runs/51711363155/job/159856072153)
+通过682项测试。真实模型验收单独进行。
+
+| 模式 | 每轮全量记录数 | 每轮总碱基数（bp） | 全量运行 |
+|---|---:|---:|---|
+| `direct` | 200,095 | 986,681,057 | 独立运行两次 |
+| `weighted` | 9,384 | 1,027,861,709 | 独立运行两次 |
+
+每种模式另完成两次128条工程样例运行和一次代表性子集运行。
+
+共尝试11次，首次 `weighted` 工程样例因文件描述符不足退出，
+临时调高文件描述符软上限后补跑成功。
+
+10份成功结果均通过独立核验。
+工程样例和全量数据共形成4组同模式配对，
+每组的主表字节、记录映射、特征与概率数值及缺失位置均一致。
+
+项目维护者已独立完成维护演练。
+历史结果回放与本次真实模型运行分开核验。
+
+上述结论限于本次输入和环境，
+跨环境可能存在数值差异。
+分型准确率需另用独立真值评价。

@@ -1,14 +1,17 @@
 # IncFinder MVP
 
-**Linux · Python 3.12 · 候选版 `0.5.0rc2+rebuild.1`**
+**Linux · Python 3.12 · 包版本 `0.5.0rc2+rebuild.1`**
 
 输入一份 FASTA、FASTQ 或相应的 gzip 文件，`incfinder predict` 会按原顺序生成 38 列的 `sequence_results.csv`。默认 `weighted` 支持长记录。需要整条评分时显式选择 `direct`。
 
-第一次使用可先完成下方的免模型示例，检查命令、主表和独立回执。本候选的真实模型运行和全量双跑仍待验收。
+第一次使用可先完成下方的免模型示例，检查命令、主表和独立回执。
+`direct` 和 `weighted` 均已通过真实模型验收，
+各自完成两次独立全量运行。
+详见[验收记录](docs/mvp.md#本版验收记录)。
 
 ## 1　在 Linux 安装
 
-在 Linux x86-64 或 WSL Ubuntu 中打开 Bash，进入含 [pyproject.toml](pyproject.toml)、[environment.yml](environment.yml)、`incfinder/`、`config/` 和 `tools/` 的本版工程根目录。以下命令使用同一终端。将旧版和本候选放在不同目录，使用独立环境，避免同名命令相互覆盖。
+在 Linux x86-64 或 WSL Ubuntu 中打开 Bash，进入含 [pyproject.toml](pyproject.toml)、[environment.yml](environment.yml)、`incfinder/`、`config/` 和 `tools/` 的本版工程根目录。以下命令使用同一终端。将旧版和本版放在不同目录，使用独立环境，避免同名命令相互覆盖。
 
 首次用随版清单创建环境。已经创建过本版环境时，从激活开始。
 
@@ -141,4 +144,4 @@ receipts/
 
 主表先看 `status`。只有 `predicted` 有正式判断，`Inc Unclassified` 表示没有正式命中。多个正式标签以分号分隔。`candidate_labels` 是片段支持的其他候选，不计入正式阳性。空串表示已知为空，`NA` 表示缺失或不适用。
 
-若命令失败，按[退出码和迁移说明](docs/usage.md)排查。保留原输入、完整结果目录、独立回执、当次版本及环境。历史结果请切回原环境核验。旧版的分步、恢复和导出命令不适用于本候选。判定规则和测试范围见[验收约定](docs/mvp.md)。
+若命令失败，按[退出码和迁移说明](docs/usage.md)排查。保留原输入、完整结果目录、独立回执、当次版本及环境。历史结果请切回原环境核验。旧版的分步、恢复和导出命令不适用于本版。判定规则和测试范围见[验收约定](docs/mvp.md)。
