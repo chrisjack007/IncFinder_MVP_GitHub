@@ -1,6 +1,127 @@
-# 七份示例的输入、返回目录与判读
+# IncFinder 示例输入与预期结果
 
-> **旧版示例存档。** 下文中的“本版”指旧版标准工程。命令、目录、运行编号和分数属于对应历史运行。当前候选的免模型示例见[首页](../README.md)，真实模型运行仍待独立验收。
+本目录提供 7 份公开示例输入和 `0.5.0rc2+rebuild.1` 的预期结果。每份输入在 `direct` 和 `weighted` 模式下各有一张独立的参考主表。每条原始记录占一行，共 38 列，跳过和无法评分的记录也保留。T6 沿用原有输入和参考表路径。历史命令和输出见[旧版示例运行记录](#旧版示例运行记录)。
+
+| 输入文件 | 记录数 | direct | weighted |
+|---|---:|---|---|
+| [D0.fasta](D0.fasta) | 2 | [CSV](expected/direct/D0.fasta.csv) | [CSV](expected/weighted/D0.fasta.csv) |
+| [J01347.1.fasta](J01347.1.fasta) | 1 | [CSV](expected/direct/J01347.1.fasta.csv) | [CSV](expected/weighted/J01347.1.fasta.csv) |
+| [Q0.fasta](Q0.fasta) | 2 | [CSV](expected/direct/Q0.fasta.csv) | [CSV](expected/weighted/Q0.fasta.csv) |
+| [Q0.fastq](Q0.fastq) | 2 | [CSV](expected/direct/Q0.fastq.csv) | [CSV](expected/weighted/Q0.fastq.csv) |
+| [W-ref.fasta](W-ref.fasta) | 2 | [CSV](expected/direct/W-ref.fasta.csv) | [CSV](expected/weighted/W-ref.fasta.csv) |
+| [W0.fasta](W0.fasta) | 4 | [CSV](expected/direct/W0.fasta.csv) | [CSV](expected/weighted/W0.fasta.csv) |
+| [Z.fasta](Z.fasta) | 2 | [CSV](expected/direct/Z.fasta.csv) | [CSV](expected/weighted/Z.fasta.csv) |
+| [T6.fasta](../inputs/T6.fasta) | 6 | [CSV](expected/direct/sequence_results.csv) | [CSV](expected/weighted/sequence_results.csv) |
+
+按 `row_index` 从 0 开始核对输入顺序。同一个 `record_id` 可以出现多次。正式分型见 `result`，候选证据见 `candidate_labels`，两者分别统计。`NA` 表示该字段无可报告值，请保留空字符串与 `NA` 的区别。`Inc Unclassified` 表示本次未给出正式分型，不能据此认定生物学阴性。
+
+## 运行、核验并比对 Z.fasta
+
+示例来自源码仓库。请按[首页](../README.md)安装并激活环境，在含 `examples/` 的工程根目录用 Bash 执行整段命令。单独安装 wheel 后，请从对应源码版本取得示例文件。
+
+`Z.fasta` 无需模型。下面依次运行两种模式，每次新建输出目录，只取该次成功运行的唯一主表。每种模式应有 1 条跳过、1 条无法评分，计算单位为 0。
+
+```bash
+(
+  set -euo pipefail
+  shopt -s nullglob
+  NAME=Z.fasta
+  INPUT="examples/$NAME"
+
+  for MODE in direct weighted; do
+    OUT="$(mktemp -d /tmp/incfinder-example.XXXXXXXX)"
+    incfinder predict \
+      --input "$INPUT" \
+      --mode "$MODE" \
+      --out-dir "$OUT"
+
+    tables=("$OUT"/*/sequence_results.csv)
+    test "${#tables[@]}" -eq 1
+    CSV="${tables[0]}"
+    RUN_DIR="$(dirname "$CSV")"
+    RECEIPT="$OUT/receipts/$(basename "$RUN_DIR").sha256"
+    test -f "$RECEIPT"
+
+    python -m incfinder verify \
+      --source "$RUN_DIR" \
+      --input "$INPUT" \
+      --receipt "$RECEIPT"
+
+    cmp -- \
+      "$CSV" \
+      "examples/expected/$MODE/$NAME.csv"
+    printf '%s 比对一致  %s\n' "$MODE" "$CSV"
+  done
+)
+```
+
+**核验本次运行。** `verify` 用原输入、完整运行目录和独立回执检查本次交付。确认退出码为 0 且 JSON 中 `verified` 为 `true`。请保留运行目录和回执。单独一张 CSV 无法完成这项检查。
+
+**比对参考表。** `cmp` 逐字节比较本次主表与同一输入、同一模式的参考表。两次都通过时会分别打印 `direct 比对一致` 和 `weighted 比对一致`。跨环境可能有数值差异。若比对失败，请依次核对输入 SHA-256、模式、软件和模型版本、编码设备、文件编码和换行符、数值末位，最后检查正式标签、候选、状态及原因。保留原始文件，不要舍入、补零或调整阈值。
+
+其余 6 份示例需要已登记的模型。按[首页](../README.md)检查模型就绪状态，替换 `NAME`，并在 `predict` 中显式选择 `--device cpu` 或 `--device cuda`。使用外部配置时，模型检查和预测须使用同一份 `--config`，`verify` 不接收该参数。T6 的文件名规则不同，见[原有比对说明](../ADVANCED.md)。
+
+## 参考结果来源与使用边界
+
+这些主表用于复核指定版本和运行条件下的程序行为，不构成独立生物学真值，不能用于证明预测准确率。详见[使用与核验](../docs/usage.md)、[科学定义与验收](../docs/mvp.md)和[第三方来源与使用条件](../THIRD_PARTY.md)。
+
+`J01347.1.fasta` 是欧洲核酸档案库（ENA）收录的酵母 2 μm 环状质粒记录，保留原始标题和登录号，仅作教学示例。原始记录及其使用条件见[旧版示例运行记录](#旧版示例运行记录)第 7 项和第三方说明。其余输入为合成示例。模型输出仅供非商业教学与复核，使用和分享须遵守 InstaDeep Open Model Licence v1.0 等适用条款，请一并保留来源和使用条件。
+
+<details>
+<summary>查看本版运行条件、运行编号和 SHA-256</summary>
+
+2026-12-25，使用 `incfinder-mvp 0.5.0rc2+rebuild.1` 分别执行 14 次 `incfinder predict`。运行代码经逐文件比对，匹配[源码提交 f80ec7e7b14b](https://github.com/chrisjack007/IncFinder_MVP_GitHub/commit/f80ec7e7b14bd40f4789424c1cf2dd2405f8618ff30e1866e49a6fb87f1985e0)。每次均用原输入、完整运行目录及独立回执通过 `verify`，再按原始字节复制 `sequence_results.csv`，保留 UTF-8 BOM 和 LF。
+
+- 运行环境为 WSL 2、Ubuntu 24.04.1、Python 3.12.15。12 次有计算单位的运行使用 NVIDIA GeForce RTX 5070 Ti Laptop GPU 编码（PyTorch 2.11.0、CUDA 12.9、Transformers 4.57.6），随机森林使用 CPU（scikit-learn 1.9.0）。批量为 1，线程数为 4。Z 的两次运行均未加载模型。
+- 模型为 NTv3_650M_pre 和两级随机森林。[模型身份清单](../incfinder/identity.tsv)的 SHA-256 为 `eb30a1393ed7369a611ccee6c0454d081d2ebe20d8d9f20b7bfeb120f31f7754`。[阈值表](../config/thresholds.tsv)的 SHA-256 为 `29d6b71918a2a6eacb3d5ee6034b3d749617d0d4a98627c898953183cbd2260b`。
+- 两种 Q0 按输入格式独立运行。同一模式下逐行比对全部 38 列均相同，因此两张主表摘要相同。运行编号和输入摘要可区分来源。
+
+**输入文件**
+
+| 文件 | SHA-256 |
+|---|---|
+| `D0.fasta` | `7099a0124217dfa0707c9dde2549e524fbfa3119fbe2b13672844f0c2019e325` |
+| `J01347.1.fasta` | `312fc5d659a713a2372fc9eda996198e747a628ea26bd3262e533cde9a418ffd` |
+| `Q0.fasta` | `901b2eea68d72c48b46080c06fa221dfeb84a40f08d0a04fa42527eca85ada3d` |
+| `Q0.fastq` | `a5eba23477578c3a3649365b03cc5da857ba1a4c9c540f5a575ac3cb8bc2a421` |
+| `W-ref.fasta` | `0b3de21f0377472c80bbe5bebfa15878c6b057cdbe0ec6eba7ef84a5692d03d0` |
+| `W0.fasta` | `378b99fc74508e79b36eb7d6b768474ca5bb47a83296d984a6b8e5b7f0ff3735` |
+| `Z.fasta` | `86686511df04a22dd2562bd17942ea61917be5335408a8a972abc11594d6453c` |
+
+**独立运行与参考主表**
+
+| 输入 | 模式 | 运行编号 | CSV SHA-256 |
+|---|---|---|---|
+| `D0.fasta` | direct | `D0_direct_20261225T144551Z-D-ae9df0d4-d13e-4678-9ab7-272e6df01191` | `d898ce48ae6bba73b9ba1da88e680183bb9077d9abd4296d9c12acc49f9c5f5a` |
+| `J01347.1.fasta` | direct | `J01347.1_direct_20261225T144727Z-D-7e6d92f9-86a7-4d89-a50a-54119f17d1fe` | `cf4e4072793afc96667e5ce54bbd87058ce6fd849f63dda4d3011992c38a9b8e` |
+| `Q0.fasta` | direct | `Q0_direct_20261225T144633Z-D-bdab2830-13f5-4eb8-a5b0-860a386bd9ae` | `98f01ddaccaa2bddfafe3c3a403c577c922641b91b4ff774af79a6972f5d7a41` |
+| `Q0.fastq` | direct | `Q0_direct_20261225T144701Z-D-146995fc-183f-4b9e-80d6-a75f4f58fa04` | `98f01ddaccaa2bddfafe3c3a403c577c922641b91b4ff774af79a6972f5d7a41` |
+| `W-ref.fasta` | direct | `W-ref_direct_20261225T144756Z-D-f8c9b21b-418f-4d58-b791-7729c0cc66b3` | `d603d32b14ee017e18242d1d327b9ad4232051ddefb8236ee7169df2f30c2c2b` |
+| `W0.fasta` | direct | `W0_direct_20261225T144824Z-D-e1b5203c-d03c-4dc6-ad71-22dc3aaf2c9d` | `b47ca53fb55f0a5b3937bd1face025ee474b2abd3f6e2ece707fbed18918e338` |
+| `Z.fasta` | direct | `Z_direct_20261225T144551Z-D-1a01ca38-c08c-43ca-9730-36e892f6bb48` | `e57ceab67e7bf94047411af28a91d852a2b09b81061c0651ab9535a4103f4c41` |
+| `D0.fasta` | weighted | `D0_weighted_20261225T144618Z-W-4e96af9d-4b70-4239-8cd3-5319682529e5` | `512e5523116d8b555b5d6a84151ca6d07bbca7294a8ee6d1450e31c285c7704c` |
+| `J01347.1.fasta` | weighted | `J01347.1_weighted_20261225T144743Z-W-18042cc8-8681-457c-b90f-29ea4352556f` | `4cbca61a804403cb2edaea86e032692f7aa68c46393de3de6ada70c02ac8845f` |
+| `Q0.fasta` | weighted | `Q0_weighted_20261225T144646Z-W-bbdc90e7-d402-4908-b003-aca77501912e` | `6619744fd275b99f00f422dd43641b612fd1c92217e938236f8719a4170e86fb` |
+| `Q0.fastq` | weighted | `Q0_weighted_20261225T144714Z-W-6f984a90-a47d-4853-97b8-1c98e0337ece` | `6619744fd275b99f00f422dd43641b612fd1c92217e938236f8719a4170e86fb` |
+| `W-ref.fasta` | weighted | `W-ref_weighted_20261225T144810Z-W-f2f1f0fa-6d0b-48ca-8320-80fc26f2411e` | `3f3b1c6c035763e45dea74359e20857a5427e931bec7719e24f0f508f50936d2` |
+| `W0.fasta` | weighted | `W0_weighted_20261225T144839Z-W-51196763-cb65-40a5-a4b3-4eed243ab26d` | `1f1a0239e33ef24d8d974448b34a1f0f22b4477f5adfdf49204ea1eba0b82520` |
+| `Z.fasta` | weighted | `Z_weighted_20261225T144551Z-W-927f5a16-1dd3-4a1e-9603-24c68bacac85` | `87738ff82f40413c12d9941ff69778fcd35a70b1e06caf419237cba938255acf` |
+
+**T6 原有参考表**
+
+T6 沿用上述源码提交中已有的公开合成输入及固定模型输出。本次仅核对原件，未重跑或重新生成。来源见[第三方说明](../THIRD_PARTY.md)。
+
+| 文件 | SHA-256 |
+|---|---|
+| `inputs/T6.fasta` | `90288ba01b90a85af4d8e8247e739f3e77b76d5703aed396357c9dcbe4260b57` |
+| `examples/expected/direct/sequence_results.csv` | `5967ad5f7c40ee2ddc7111e2b2116dba91f3e2d73e7fa37e0bc509f0aceb6cdd` |
+| `examples/expected/weighted/sequence_results.csv` | `ea913ebb067ad2518506677ca702e45a9f4c1bc82f0aab504cb09963442c1df6` |
+
+</details>
+
+## 旧版示例运行记录
+
+> 以下七项原样保留旧版标准工程的操作说明、运行编号和内嵌 CSV。下文的“本版”、旧目录结构及命令仅适用于当时的工程和环境。复核当前版本时，请使用页首索引中的独立参考表。
 
 回到[首页](../README.md)安装并激活本版环境，所有命令都在 `Incfinder/` 工程根目录执行。直接使用 `examples/` 原件即可。个人输入建议放在 `inputs/`。本页按各文件独立展开，目录树只画对应变化。
 
