@@ -78,3 +78,7 @@ id_ed25519
 *.egg-info/
 /build/
 /dist/
+
+.work/
+results/
+receipts/
