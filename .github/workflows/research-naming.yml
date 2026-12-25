@@ -1,0 +1,31 @@
+name: Research naming
+
+on:
+  pull_request:
+    branches: [research/reliability]
+  push:
+    branches: [research/reliability]
+
+permissions:
+  contents: read
+
+jobs:
+  naming:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Verify the event commit and comparison base
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          git clone --no-tags --no-checkout "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" .
+          git fetch --no-tags origin "$GITHUB_SHA"
+          test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          git checkout --detach "$GITHUB_SHA"
+          git rev-parse --verify "$BASE^{commit}"
+      - name: Test reference naming and Git checks
+        run: python3 -B -m unittest discover -s tests -p test_naming.py -v
+      - name: Check additions across the entire change
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: python3 -B tools/check_naming.py --base "$BASE" --head "$GITHUB_SHA"

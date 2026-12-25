@@ -15,5 +15,8 @@
 ## 质控标准
 保留原始输入。区分参考空集、未知映射、缺失与技术失败。使用记录类型区分模拟片段和短完整序列。重复运行仅作一致性检查。历史描述不能充当独立验证。
 
+## 新增材料的命名
+按 [NAMING.md](NAMING.md) 使用 `Inc Unclassified`。分别解释参考状态和预测结果。只在新输出中规范名称，保留历史文件、原始字典及验收摘要。新增私有表在本地用 `python tools/check_naming.py --files 文件路径` 检查，禁止上传。提交前运行 `python tools/check_naming.py` 检查暂存差异，并运行命名测试。
+
 ## 文件和发布
 每项任务沿用 research 下的编号及 data、script、mermaid、table、report 结构。原始数据、逐条明细、访问位置、凭据和未经审查的材料不进入公开提交。仅在研究分支发布经核查的汇总和方法。按实际情况更新 projectprocess.md。
