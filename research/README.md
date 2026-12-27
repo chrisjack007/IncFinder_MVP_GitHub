@@ -1,10 +1,10 @@
 # IncFinder 预测可靠性与过滤性能评价
 
-**P0 已完成，R1 六项资料核查均已通过。** 两次 direct 全量运行分别通过独立核验，主表、行映射、分数和特征配对一致。研究只纳入第一轮的 200,095 条记录，第二轮用于复核。
+**[查看完整研究清单 1.1](../checklist.md)**　截至 2026-12-27，已签收 32/41 项，其中科学操作 25/34。科学实证已核 5/8 项，Q1 为 2/4，Q2 为 3/4。
 
-[首版 c5a18b3](https://github.com/chrisjack007/IncFinder_MVP_GitHub/commit/c5a18b3ffec1a8f792997915907025ce04db55c6a345cb62e6cfd066a71e102d)保留配对前的状态。本页只报告 R1 的资料验收与可用范围。运行重复性不能说明分型正确率。Q1、Q2 的计数仅反映本阶段直接提供的实证结论。
+本版将资料核查和后续研究的进度统一到一份清单。已有证据可用于历史分层描述和已完成的过滤对照。交互稳定性、独立适用范围和产品取舍仍待核实。
 
-[查看完整清单](../checklist.md) · [查阅 14 项资料](R1.5_consistency/table/inventory.csv) · [查看六项可行性判断](R1.6_feasibility/table/feasibility.csv)
+[七项阶段快照](../checklist_R1_20261225.md) · [资料对照表](R1.5_consistency/table/inventory.csv) · [可行性判断](R1.6_feasibility/table/feasibility.csv) · [工作记录](../projectprocess.md)
 
 ## 研究问题
 
@@ -14,7 +14,13 @@
 
 评价依据是母序列经 MOB-SUITE 分型后按项目规则归一化的标签。模拟片段继承母序列标签。因此，研究衡量的是预测与该参考的一致性。片段自身是否包含相应分型证据，需要另外验证。
 
-## 阅读顺序
+## 2026-12-25 资料核查阶段
+
+**P0 已完成，R1 六项资料核查均已通过。** 两次 direct 全量运行分别通过独立核验，主表、行映射、分数和特征配对一致。研究只纳入第一轮的 200,095 条记录，第二轮用于复核。
+
+[首版 c5a18b3](https://github.com/chrisjack007/IncFinder_MVP_GitHub/commit/c5a18b3ffec1a8f792997915907025ce04db55c6a345cb62e6cfd066a71e102d)保留配对前的状态。这一阶段只核对资料和重复运行的一致性，对 Q1、Q2 各自直接提供的实证为 0/4。后续成果见[现行清单](../checklist.md)。
+
+### 七项报告导航
 
 | 要核实的内容 | 从这里开始 |
 |---|---|
@@ -28,7 +34,7 @@
 
 每项的 `report/report.md` 包含结论与操作流程，`report/report.csv` 提供同一核查记录的表格版。按 `data/index.csv` 中相对于该索引的路径打开表格。核查步骤保存在 `script/README.md`，流程图源码位于 `mermaid/workflow.mmd`。
 
-## 复核示例
+### 复核示例
 
 要了解第一轮分数矩阵的含义，先在 [R1.5 资料表](R1.5_consistency/table/inventory.csv) 找到 D10。该矩阵有 200,095 行、22 列，文件级摘要引用运行记录。再看 [R1.2 列定义](R1.2_reference_labels/table/columns.csv)。第一列是一级分数，余下 21 列按二级标签顺序排列。参考矩阵 D03 的最后一列才是显式空集指示。最后核对 [R1.3 双跑检查表](R1.3_prediction_results/table/verification.csv)，核实两轮配对结果和第一轮的纳入依据。
 
