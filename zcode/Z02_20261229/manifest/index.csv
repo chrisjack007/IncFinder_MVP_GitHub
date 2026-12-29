@@ -94,9 +94,9 @@ Z02-B-092,B/02_tables,Resource_delivery_20261229_Z02/02_tables/strict_scan_summa
 Z02-B-093,B/02_tables,Resource_delivery_20261229_Z02/02_tables/validation_IE.json,535,7d9065f63c2f782f0be7ccb805c3532895d283d4380b1d8036f69a108d8c062d,,zcode/Z02_20261229/resource/script/build_input_strict96.py,
 Z02-B-094,B/02_tables,Resource_delivery_20261229_Z02/02_tables/zagui2026_pubmed.json,247,e1d7e0903e018593064a88eb10610d739b38ca624c2ed9cc1c27973245474dff,,,逐条明细
 Z02-B-095,B/datasets.csv,Resource_delivery_20261229_Z02/datasets.csv,4845,8acd8c6f54044ee7f59bf4421b17cc93dfeabac10818cc33addd59605d1b2c44,,zcode/Z02_20261229/resource/script/build_input_strict96.py,
-Z02-B-096,B/projectprocess.md,Resource_delivery_20261229_Z02/projectprocess.md,8141,37e080ba70f33d2c078374607b737112e753ff5377b367f83c1c697129dca5c0,,zcode/Z02_20261229/resource/script/build_input_strict96.py,
+Z02-B-096,B/projectprocess.md,Resource_delivery_20261229_Z02/projectprocess.md,8687,1e17307c0ddeedd71023ef6307be811f33edd7b0947f5f24764fbe24d5c42a52,,zcode/Z02_20261229/resource/script/build_input_strict96.py,
 Z02-B-097,B/README.md,Resource_delivery_20261229_Z02/README.md,1609,d83ca0b4079583b6ba0788e7a3aaad1392f16bad35746e7b0a35b0b4094bb663,,zcode/Z02_20261229/resource/script/build_input_strict96.py,
-Z02-B-098,B/report,Resource_delivery_20261229_Z02/report/handoff.md,9959,60d18973b3aabbafffa92c1c145fe933bc40fad09abab1eeb4234fe5f2bdcb38,,zcode/Z02_20261229/resource/script/build_input_strict96.py,
+Z02-B-098,B/report,Resource_delivery_20261229_Z02/report/handoff.md,10365,25a7f61997a310f1dc9e7b01c0f51a430a09b66be6c93d6ecfc83264122eab95,,zcode/Z02_20261229/resource/script/build_input_strict96.py,
 Z02-B-099,B/report,Resource_delivery_20261229_Z02/report/ledger_reconciliation.md,2198,05f93a76babf87e5280c29f9437ccf4f6e4445d2f1137b68853a34cf1a36592f,,zcode/Z02_20261229/resource/script/build_input_strict96.py,
 Z02-B-100,B/script,Resource_delivery_20261229_Z02/script/build_genbank_tables.py,8009,2ef05ead2195690fda120df7a46356e10f1099987ccc39ee8f25221d5751d4ed,,zcode/Z02_20261229/resource/script/build_input_strict96.py,
 Z02-B-101,B/script,Resource_delivery_20261229_Z02/script/build_input_strict96.py,6099,6a149e13b870edf1a1c523156d98e31864e81fb75c4887d4da12ddae9fc0159b,,zcode/Z02_20261229/resource/script/build_input_strict96.py,
