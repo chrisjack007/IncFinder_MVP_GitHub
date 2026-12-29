@@ -1,0 +1,24 @@
+﻿板块,门控状态,作者含裸IncF标注,序列状态,记录数,accession,作者标注,stage1_weighted,candidate_labels,统计量,数值,备注
+门控交叉计数,过门,是,complete,7,,,,,,,
+门控交叉计数,过门,是,WGS contig/draft,0,,,,,,,
+门控交叉计数,过门,是,other,1,,,,,,,
+门控交叉计数,过门,否,complete,24,,,,,,,
+门控交叉计数,过门,否,WGS contig/draft,16,,,,,,,
+门控交叉计数,过门,否,other,8,,,,,,,
+门控交叉计数,未过门,是,complete,0,,,,,,,
+门控交叉计数,未过门,是,WGS contig/draft,0,,,,,,,
+门控交叉计数,未过门,是,other,0,,,,,,,
+门控交叉计数,未过门,否,complete,2,,,,,,,
+门控交叉计数,未过门,否,WGS contig/draft,1,,,,,,,
+门控交叉计数,未过门,否,other,0,,,,,,,
+门控交叉计数,未评分(status=skipped),是,complete,0,,,,,,,
+门控交叉计数,未评分(status=skipped),是,WGS contig/draft,0,,,,,,,
+门控交叉计数,未评分(status=skipped),是,other,0,,,,,,,
+门控交叉计数,未评分(status=skipped),否,complete,2,,,,,,,
+门控交叉计数,未评分(status=skipped),否,WGS contig/draft,0,,,,,,,
+门控交叉计数,未评分(status=skipped),否,other,0,,,,,,,
+门控分数分布,,,,,,,,,最小,0.1573,"n=59(有分数记录, 全部61条作者均有Inc标注); 四分位=inclusive线性插值"
+门控分数分布,,,,,,,,,下四分位Q1,0.8604,"n=59(有分数记录, 全部61条作者均有Inc标注); 四分位=inclusive线性插值"
+门控分数分布,,,,,,,,,中位数,0.9147,"n=59(有分数记录, 全部61条作者均有Inc标注); 四分位=inclusive线性插值"
+门控分数分布,,,,,,,,,上四分位Q3,0.9437,"n=59(有分数记录, 全部61条作者均有Inc标注); 四分位=inclusive线性插值"
+门控分数分布,,,,,,,,,最大,1.0000,"n=59(有分数记录, 全部61条作者均有Inc标注); 四分位=inclusive线性插值"
