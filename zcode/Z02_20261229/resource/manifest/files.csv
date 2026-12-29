@@ -1,67 +1,138 @@
-﻿file_id,文件,字节,sha256,台账行_按摘要,台账行_按名称,对应种类,说明
-Z02-R001,00_raw_original/Z02-GBK-IE/NCBI/esearch_PRJNA1150201.xml,572,e7569b35c4182aa2fdbaa5dd8266d3f0741af3d40b648616ff107d5623a7916a,,52,按名称对应，台账无摘要,台账第 52 行当时未算摘要
-Z02-R002,00_raw_original/Z02-GBK-IE/NCBI/esearch_PRJNA1150219.xml,572,82f8ab1c93dfd8eb9d145a53858b1c7365000d9370894f21cf0d683a03fc892d,,50,按名称对应，台账无摘要,台账第 50 行当时未算摘要
-Z02-R003,00_raw_original/Z02-GBK-IE/NCBI/esearch_PRJNA1283607.xml,815,14faa78c9a9b692d11d3aa346e4a15a5fde886a4a2d97b9788e6ce8105e7ec4f,,54,按名称对应，台账无摘要,台账第 54 行当时未算摘要
-Z02-R004,00_raw_original/Z02-GBK-IE/NCBI/esearch_PRJNA1289657.xml,732,7e76a85e2d82c5d0f109e59978cd35983fd722a26464ec04be705bcd017d9f11,,56,按名称对应，台账无摘要,台账第 56 行当时未算摘要
-Z02-R005,00_raw_original/Z02-GBK-IE/NCBI/esearch_Q1_plasmid_INC_ENV.xml,24234,f1d62f9f36f2c780ed045e560ce4c0b31b99d03487537d2d707804ebb465af45,1,1,按摘要对应,台账第 1 行
-Z02-R006,00_raw_original/Z02-GBK-IE/NCBI/esearch_Q1_plasmid_INC_ENV_ids.txt,6300,d11796d190e7a57c390e8f32d8d53dfc00e791a9c4d38c9ca0a701b0a9fa3aa2,,,脚本派生，无传输,由 esearch 结果抽出的登录号列表，字节不计入传输量
-Z02-R007,00_raw_original/Z02-GBK-IE/NCBI/esearch_Q2_complete_INC_ENV.xml,22469,32cf78b4e466727783a9eff3671844d5dd6f266067a240d1273325b2259d1cca,2,2,按摘要对应,台账第 2 行
-Z02-R008,00_raw_original/Z02-GBK-IE/NCBI/esearch_Q2_complete_INC_ENV_ids.txt,5184,9805707608b4ffad666529c348166ce3e985595d2035e0f5a2faaa5b7926f2e4,,,脚本派生，无传输,由 esearch 结果抽出的登录号列表，字节不计入传输量
-Z02-R009,00_raw_original/Z02-GBK-IE/NCBI/esummary_dates.xml,74648,af4c73ee74dc613b7c6b85f54d4243f6b4327830846c82994fe999179800183c,,,多次响应合并写出,7 次 esummary 响应合并写出一个文件；台账第 21、22 行为占位行，无字节
-Z02-R010,00_raw_original/Z02-GBK-IE/NCBI/fasta_chunk01.fasta,13231974,096a8ba0d7fa8d74f73dbb16959711ad8aad211cf2252cc693795469ffd5a20d,9,9,按摘要对应,台账第 9 行
-Z02-R011,00_raw_original/Z02-GBK-IE/NCBI/fasta_chunk02.fasta,11701180,b5864302c728906ff63a803644ba97d7a21638318c6bcae530529773b9122b07,10,10,按摘要对应,台账第 10 行
-Z02-R012,00_raw_original/Z02-GBK-IE/NCBI/fasta_chunk03.fasta,13015162,51b2250a5da83a4544fe1a4f5fb9d5675b95233e5e362fac739ace297c264083,11,11,按摘要对应,台账第 11 行
-Z02-R013,00_raw_original/Z02-GBK-IE/NCBI/fasta_chunk04.fasta,10678859,bac1913568ddd948063de9ef8cdb9ea8ec0dbf685a8bbba24405d5e43b3380ec,12,12,按摘要对应,台账第 12 行
-Z02-R014,00_raw_original/Z02-GBK-IE/NCBI/fasta_chunk05.fasta,10320384,6d0e4f47cbf152ad4d531962cb82c0ae9dad1e085a7251c2b19462cd8c23c6a4,13,13,按摘要对应,台账第 13 行
-Z02-R015,00_raw_original/Z02-GBK-IE/NCBI/fasta_chunk06.fasta,1917224,3f14ef0ea233720eccfd1515e0c834b61e8bacdf27b6bdda4a69d95bcca32493,14,14,按摘要对应,台账第 14 行
-Z02-R016,00_raw_original/Z02-GBK-IE/NCBI/gb_PRJNA1150201.gb,3947,4704ead4b1db5f9d3355837340649352c37c8dcf08ed37f0d105f80de989ed51,53,53,按摘要对应,台账第 53 行
-Z02-R017,00_raw_original/Z02-GBK-IE/NCBI/gb_PRJNA1150219.gb,3858,1e1e2eea89e1c71b17a93575d8683c616ec1e82c46d40a53e9fe8225f772af07,51,51,按摘要对应,台账第 51 行
-Z02-R018,00_raw_original/Z02-GBK-IE/NCBI/gb_PRJNA1283607.gb,8196546,e154836c819468ae1eaf9985093d0f08a7a998afc8b06d484a8d41556e44f29b,55,55,按摘要对应,台账第 55 行
-Z02-R019,00_raw_original/Z02-GBK-IE/NCBI/gb_PRJNA1289657.gb,34191,657d3b935efc4d063f3f82dd9eb0880a3df7f9f215da47d621b8ef46f8ba532a,57,57,按摘要对应,台账第 57 行
-Z02-R020,00_raw_original/Z02-GBK-IE/NCBI/gb_chunk01.gb,29817191,ad7b34eb06b6e2f0aad7518aa0a887e6fb69936f26cde8d658a334ad0b8b64f7,3,3,按摘要对应,台账第 3 行
-Z02-R021,00_raw_original/Z02-GBK-IE/NCBI/gb_chunk02.gb,25821383,2a89afe7661b85b73f2326b7ff61b423034f6158b435e2406c157211e0f3c15c,4,4,按摘要对应,台账第 4 行
-Z02-R022,00_raw_original/Z02-GBK-IE/NCBI/gb_chunk03.gb,25948776,1270c17b334c1d3b99a34c2e7d1c95097f9a9dc79f9a7e4680d03b6d586ad58d,5,5,按摘要对应,台账第 5 行
-Z02-R023,00_raw_original/Z02-GBK-IE/NCBI/gb_chunk04.gb,20785338,d34ca14a34a9a2a5ab254d852515613ea6b2075385b3f5e8d7dea40cad8f45d9,6,6,按摘要对应,台账第 6 行
-Z02-R024,00_raw_original/Z02-GBK-IE/NCBI/gb_chunk05.gb,20614471,dea859db0b6c5803bbabf20af35641c980914b3970183d8590d819898e6fd328,7,7,按摘要对应,台账第 7 行
-Z02-R025,00_raw_original/Z02-GBK-IE/NCBI/gb_chunk06.gb,3256362,130f1dba298cd3e3e96fc9894b5a77473c22e18e59a6e3912c689e6e404667a7,8,8,按摘要对应,台账第 8 行
-Z02-R026,00_raw_original/Z02-GBK-IE/NCBI/orig_records_fasta.fasta,1531551,7abf2b20769b1039a5a9eb49d945f2075fb1aee4c6763d742a7ecbcc74dde7ed,70,70,按摘要对应,台账第 70 行
-Z02-R027,00_raw_original/Z02-GBK-IE/NCBI/orig_records_gb.gb,10965409,3646528373e8de974ed1cef42007e4daaa264e036662585ef6f6530738d0937e,,20,按名称对应，台账无摘要,"台账第 20 行当时未算摘要；行内字节 10,801,975 与文件 10,965,409 相差 163,434 B，差额补记"
-Z02-R028,00_raw_original/Z02-GBK-IE/NCBI/union_ids.txt,6300,06bc8d3440410710e04ecb4ca94edf535e5a318e24f6cc35fec5073908d4122f,,,脚本派生，无传输,由 esearch 结果抽出的登录号列表，字节不计入传输量
-Z02-R029,00_raw_original/Z02-LIT/PMC/PMC10703447_Cummins2026_Ecoli_F_plasmidome.xml,224283,9d9f8d92532c5136b21a9e5ef86049b42bb15c23aa9d6864775a2e2c52831496,25,25,按摘要对应,台账第 25 行
-Z02-R030,00_raw_original/Z02-LIT/PMC/PMC12853721_Hwang2026_longread_ww_resistome.xml,204313,74b887e8bf8d35c846c81b5b67384728603f6870bb5267a55f82b0a9bc165065,30,30,按摘要对应,台账第 30 行
-Z02-R031,00_raw_original/Z02-LIT/PMC/PMC2803857_Debroas2025_global_metaplasmidome.xml,65450,cfb7432d2cc7605287d71da1c8b883f3fe993db113a1bd69602c3d40df60a1b2,28,28,按摘要对应,台账第 28 行
-Z02-R032,00_raw_original/Z02-LIT/PMC/PMC4302049_Mao2026_particle_attached_plasmid_diversity.xml,233850,f58d746de6bb7a446de7c5a49a0bf48861258ffe7ea8f25f7f8d31efaaf90dcf,27,27,按摘要对应,台账第 27 行
-Z02-R033,00_raw_original/Z02-LIT/PMC/PMC6764390_Winkler2026_Kp_OneHealth_plasmids.xml,292658,e2bdf03974a6454adae6b0389d4374cbb8c963815695ac934ca1c4ce981a88eb,24,24,按摘要对应,台账第 24 行
-Z02-R034,00_raw_original/Z02-LIT/PMC/PMC6986851_Zagui2026_related_CPE_wastewater_Brazil_PMC6986851.xml,104777,d9463fa8f1d202e94082382d765b818f195bd93a320f8871f7ca04eec452c260,29,29,按摘要对应,台账第 29 行
-Z02-R035,00_raw_original/Z02-LIT/PMC/PMC7498323_FragaPampin2025_Vibrionaceae_replicon.xml,156638,033b8ceb55c2cdad1f1852a478a15ec27f3b0022688240131b83de9287aa3ee3,23,23,按摘要对应,台账第 23 行
-Z02-R036,00_raw_original/Z02-LIT/PMC/pubmed_zagui2026.xml,5924,debf9b1085e68395e94e41c23a5cf586872c50d6105f46cdd30ce104b0a1bdc9,,,手工取件，未入账,手工取件：Zagui 2026 的 PubMed 记录，未入账
-Z02-R037,00_raw_original/Z02-LIT/PMC_epmc/PMC11757743_PMID39849009.xml,135160,e160d9ffe56de39d4eab8df2ce6b67d6e99504bb51b5c7dc6bd19921fa73abf5,31,31,按摘要对应,台账第 31 行
-Z02-R038,00_raw_original/Z02-LIT/PMC_epmc/PMC11767815_PMID39858915.xml,201820,1d8e0833b247d099187792dd353ba4275351bf13a27d703eb507935d11faf07a,32,32,按摘要对应,台账第 32 行
-Z02-R039,00_raw_original/Z02-LIT/PMC_epmc/PMC11790903_PMID39900801.xml,120942,8b651a04b148e6eba882f8f0c93bfa6af16a586caf9acefbf8dbffaa2c72c5b7,33,33,按摘要对应,台账第 33 行
-Z02-R040,00_raw_original/Z02-LIT/PMC_epmc/PMC11832629_PMID37632676.xml,234366,2074b38e0fb21ffc453b92ddf66d7af6733e0e1a1d65574b1b21f34fe12cdcf3,34,34,按摘要对应,台账第 34 行
-Z02-R041,00_raw_original/Z02-LIT/PMC_epmc/PMC11877719_PMID40038805.xml,152621,503444111bd101c21c27785a8cec73e9d8701d0a363a0daaf8200f02beaece76,35,35,按摘要对应,台账第 35 行
-Z02-R042,00_raw_original/Z02-LIT/PMC_epmc/PMC11921664_PMID40108678.xml,185292,61e519c06772c6d81f45b1c4d41441090f0b8a0a4899f6b5d9e1c32cb9322147,36,36,按摘要对应,台账第 36 行
-Z02-R043,00_raw_original/Z02-LIT/PMC_epmc/PMC12029780_PMID40284646.xml,136865,f368250ac03c8e0cb5dbe2cf303fee92654edd644dc5856621d10355c8ed79b2,37,37,按摘要对应,台账第 37 行
-Z02-R044,00_raw_original/Z02-LIT/PMC_epmc/PMC12179727_PMID40547208.xml,189213,e0ac4047d5656869bad6bf27e74e5d94f57990c7e68f3f1ac10763fe82f4e231,39,39,按摘要对应,台账第 39 行
-Z02-R045,00_raw_original/Z02-LIT/PMC_epmc/PMC12210979_PMID40396774.xml,149316,23dea82ea21993af1146e57d1d80b7b7e7bd3747b9bdba4b1ddff4de8fff8c98,40,40,按摘要对应,台账第 40 行
-Z02-R046,00_raw_original/Z02-LIT/PMC_epmc/PMC12263697_PMID40673007.xml,143039,9983173f076b9b179531baa66ecb6baca0d52048ff074d75b4ff99452df78584,41,41,按摘要对应,台账第 41 行
-Z02-R047,00_raw_original/Z02-LIT/PMC_epmc/PMC12284255_PMID40696136.xml,155363,a4728bd05646e17f8c58de9ceefe23e9a9fe5748569480685628e4751c128754,42,42,按摘要对应,台账第 42 行
-Z02-R048,00_raw_original/Z02-LIT/PMC_epmc/PMC12375680_PMID40862153.xml,250672,54bbd1600195d8af6ad9ad982d31f27e523bfc04ef083194c7aecd985e3d5a19,43,43,按摘要对应,台账第 43 行
-Z02-R049,00_raw_original/Z02-LIT/PMC_epmc/PMC12382643_PMID40867992.xml,176277,387b5d7222cb93b06df7bb1cced6cffec4cc8fd9e876db24e075a5fcb3f8a5ee,44,44,按摘要对应,台账第 44 行
-Z02-R050,00_raw_original/Z02-LIT/PMC_epmc/PMC12458926_PMID41000824.xml,172248,96e15e219314aece68df44527ba12a532c3a21faa6984fb7e5c44a1765463b97,45,45,按摘要对应,台账第 45 行
-Z02-R051,00_raw_original/Z02-LIT/PMC_epmc/PMC12483243_PMID41026744.xml,223295,ac4b28757b797ec2d9b4c1afa1a6b416e8b4d270f71e2beb1f47ea9fc5b5be8b,46,46,按摘要对应,台账第 46 行
-Z02-R052,00_raw_original/Z02-LIT/PMC_epmc/PMC12569027_PMID41152332.xml,86906,df43e81937a01e68262d5fe93a830f9c852589d56f8f70d8927ea63b47ccc631,48,48,按摘要对应,台账第 48 行
-Z02-R053,00_raw_original/Z02-LIT/PMC_epmc/PMC12607884_PMID41065360.xml,188173,deff3e988cb5f00d04ed7a231fe178973d0eb7974f91cc2bd441742fede4a318,49,49,按摘要对应,台账第 49 行
-Z02-R054,00_raw_original/Z02-LIT/PMC_epmc/PMC12652098_PMID41303395.xml,135936,ec7d54cb64f7bd54792c32ee56a761512dd1e3e7d0245d7f8ef837b1c30699ab,59,59,按摘要对应,台账第 59 行
-Z02-R055,00_raw_original/Z02-LIT/PMC_epmc/PMC12685809_PMID41376792.xml,164967,7e4b83ccfe2423dc11c16ea229589ee6945544774451d703a677eb2026a4e93e,60,60,按摘要对应,台账第 60 行
-Z02-R056,00_raw_original/Z02-LIT/PMC_epmc/PMC12825282_PMID41572348.xml,136130,2b4ec6b3e4e92f905b167cebbe361736236e26647ae95f1653f5a5de0d3e4994,67,63;67,按摘要对应,台账第 67 行
-Z02-R057,00_raw_original/Z02-LIT/PMC_epmc/PMC12868207_PMID41648013.xml,209101,1f1891b71c1230adcadf8f75278abd276dd104f99267fcb24eae6c78ec087c3e,65,65,按摘要对应,台账第 65 行
-Z02-R058,00_raw_original/Z02-LIT/PMC_epmc/PMC12900256_PMID41678256.xml,146409,3697c0a5393fdf979e9253e687e7dd1588ba7624a5ba278e1e1c1e4e499d0261,66,66,按摘要对应,台账第 66 行
-Z02-R059,00_raw_original/Z02-LIT/PMC_epmc/PMC12969353_PMID41809044.xml,171517,41c11a6c05095d104d01a3e2348bdb6cf7cf261c3de8299b3cc662fceaa5a191,69,69,按摘要对应,台账第 69 行
-Z02-R060,00_raw_original/Z02-LIT/PMC_epmc/PMC13340213_PMID42294728.xml,166406,2d315ff846fb7450af53b394c3547341f27ce1a5dbdf4bbd4b915fe5c66bfd34,68,68,按摘要对应,台账第 68 行
-Z02-R061,00_raw_original/Z02-LIT/abstracts_01.xml,2354425,c3e5a2b1e25988cb1b755451b8cfdd457b390a49b1384da3402927b30ac7b2f1,,19,按名称对应，台账无摘要,台账第 19 行当时未算摘要
-Z02-R062,00_raw_original/Z02-LIT/esearch_P1_env_typing_2025.xml,1815,909fe491069be807360efdcfcd5a81d9bf3629146e7362a8c3476eefcbba4ff4,,15,按名称对应，台账无摘要,台账第 15 行当时未算摘要
-Z02-R063,00_raw_original/Z02-LIT/esearch_P2_plasmidome_env_2025.xml,1912,cb2a7c48e301c0dae3841c08068c09ff5931cb5f01050e10c9b32b4b00ca2783,,16,按名称对应，台账无摘要,台账第 16 行当时未算摘要
-Z02-R064,00_raw_original/Z02-LIT/esearch_P3_complete_plasmid_sequences_env_2025.xml,1949,80cef34348fcd6808e5b617a502c102f879b32aadeb62ea4d58a687f9dfbe7cf,,17,按名称对应，台账无摘要,台账第 17 行当时未算摘要
-Z02-R065,00_raw_original/Z02-LIT/esummary_01.xml,200620,26628ae93e2a44ca0a01eba201dc4066cc70c66fd606965a6aa95fe3b5881dbb,,18,按名称对应，台账无摘要,台账第 18 行当时未算摘要
-Z02-R066,00_raw_original/Z02-LIT/union_pmids.txt,750,1691d3f172dc45c9b73df365336bd947c01330a6ca21e9f521f99c9dc6117c8a,,,脚本派生，无传输,由 esearch 结果抽出的登录号列表，字节不计入传输量
+﻿永久编号,V1编号,文件,字节,sha256,台账行_按摘要,台账行_按名称,对应种类,说明
+Z02-F0003,Z02-R001,00_raw_original/Z02-GBK-IE/NCBI/esearch_PRJNA1150201.xml,572,e7569b35c4182aa2fdbaa5dd8266d3f0741af3d40b648616ff107d5623a7916a,,台账 第 52 行,按名称对应，台账无摘要,台账 第 52 行，当时未算摘要
+Z02-F0004,Z02-R002,00_raw_original/Z02-GBK-IE/NCBI/esearch_PRJNA1150219.xml,572,82f8ab1c93dfd8eb9d145a53858b1c7365000d9370894f21cf0d683a03fc892d,,台账 第 50 行,按名称对应，台账无摘要,台账 第 50 行，当时未算摘要
+Z02-F0005,Z02-R003,00_raw_original/Z02-GBK-IE/NCBI/esearch_PRJNA1283607.xml,815,14faa78c9a9b692d11d3aa346e4a15a5fde886a4a2d97b9788e6ce8105e7ec4f,,台账 第 54 行,按名称对应，台账无摘要,台账 第 54 行，当时未算摘要
+Z02-F0006,Z02-R004,00_raw_original/Z02-GBK-IE/NCBI/esearch_PRJNA1289657.xml,732,7e76a85e2d82c5d0f109e59978cd35983fd722a26464ec04be705bcd017d9f11,,台账 第 56 行,按名称对应，台账无摘要,台账 第 56 行，当时未算摘要
+Z02-F0007,Z02-R005,00_raw_original/Z02-GBK-IE/NCBI/esearch_Q1_plasmid_INC_ENV.xml,24234,f1d62f9f36f2c780ed045e560ce4c0b31b99d03487537d2d707804ebb465af45,台账 第 1 行,,按摘要对应,台账 第 1 行
+Z02-F0008,Z02-R006,00_raw_original/Z02-GBK-IE/NCBI/esearch_Q1_plasmid_INC_ENV_ids.txt,6300,d11796d190e7a57c390e8f32d8d53dfc00e791a9c4d38c9ca0a701b0a9fa3aa2,,,脚本派生，无传输,由 esearch 结果抽出的登录号列表，字节不计入传输量
+Z02-F0009,Z02-R007,00_raw_original/Z02-GBK-IE/NCBI/esearch_Q2_complete_INC_ENV.xml,22469,32cf78b4e466727783a9eff3671844d5dd6f266067a240d1273325b2259d1cca,台账 第 2 行,,按摘要对应,台账 第 2 行
+Z02-F0010,Z02-R008,00_raw_original/Z02-GBK-IE/NCBI/esearch_Q2_complete_INC_ENV_ids.txt,5184,9805707608b4ffad666529c348166ce3e985595d2035e0f5a2faaa5b7926f2e4,,,脚本派生，无传输,由 esearch 结果抽出的登录号列表，字节不计入传输量
+Z02-F0011,Z02-R009,00_raw_original/Z02-GBK-IE/NCBI/esummary_dates.xml,74648,af4c73ee74dc613b7c6b85f54d4243f6b4327830846c82994fe999179800183c,,,多次响应合并写出,7 次 esummary 响应合并写出一个文件；台账第 21、22 行为占位行，无字节
+Z02-F0012,Z02-R010,00_raw_original/Z02-GBK-IE/NCBI/fasta_chunk01.fasta,13231974,096a8ba0d7fa8d74f73dbb16959711ad8aad211cf2252cc693795469ffd5a20d,台账 第 9 行,,按摘要对应,台账 第 9 行
+Z02-F0013,Z02-R011,00_raw_original/Z02-GBK-IE/NCBI/fasta_chunk02.fasta,11701180,b5864302c728906ff63a803644ba97d7a21638318c6bcae530529773b9122b07,台账 第 10 行,,按摘要对应,台账 第 10 行
+Z02-F0014,Z02-R012,00_raw_original/Z02-GBK-IE/NCBI/fasta_chunk03.fasta,13015162,51b2250a5da83a4544fe1a4f5fb9d5675b95233e5e362fac739ace297c264083,台账 第 11 行,,按摘要对应,台账 第 11 行
+Z02-F0015,Z02-R013,00_raw_original/Z02-GBK-IE/NCBI/fasta_chunk04.fasta,10678859,bac1913568ddd948063de9ef8cdb9ea8ec0dbf685a8bbba24405d5e43b3380ec,台账 第 12 行,,按摘要对应,台账 第 12 行
+Z02-F0016,Z02-R014,00_raw_original/Z02-GBK-IE/NCBI/fasta_chunk05.fasta,10320384,6d0e4f47cbf152ad4d531962cb82c0ae9dad1e085a7251c2b19462cd8c23c6a4,台账 第 13 行,,按摘要对应,台账 第 13 行
+Z02-F0017,Z02-R015,00_raw_original/Z02-GBK-IE/NCBI/fasta_chunk06.fasta,1917224,3f14ef0ea233720eccfd1515e0c834b61e8bacdf27b6bdda4a69d95bcca32493,台账 第 14 行,,按摘要对应,台账 第 14 行
+Z02-F0024,Z02-R016,00_raw_original/Z02-GBK-IE/NCBI/gb_PRJNA1150201.gb,3947,4704ead4b1db5f9d3355837340649352c37c8dcf08ed37f0d105f80de989ed51,台账 第 53 行,,按摘要对应,台账 第 53 行
+Z02-F0025,Z02-R017,00_raw_original/Z02-GBK-IE/NCBI/gb_PRJNA1150219.gb,3858,1e1e2eea89e1c71b17a93575d8683c616ec1e82c46d40a53e9fe8225f772af07,台账 第 51 行,,按摘要对应,台账 第 51 行
+Z02-F0026,Z02-R018,00_raw_original/Z02-GBK-IE/NCBI/gb_PRJNA1283607.gb,8196546,e154836c819468ae1eaf9985093d0f08a7a998afc8b06d484a8d41556e44f29b,台账 第 55 行,,按摘要对应,台账 第 55 行
+Z02-F0027,Z02-R019,00_raw_original/Z02-GBK-IE/NCBI/gb_PRJNA1289657.gb,34191,657d3b935efc4d063f3f82dd9eb0880a3df7f9f215da47d621b8ef46f8ba532a,台账 第 57 行,,按摘要对应,台账 第 57 行
+Z02-F0018,Z02-R020,00_raw_original/Z02-GBK-IE/NCBI/gb_chunk01.gb,29817191,ad7b34eb06b6e2f0aad7518aa0a887e6fb69936f26cde8d658a334ad0b8b64f7,台账 第 3 行,,按摘要对应,台账 第 3 行
+Z02-F0019,Z02-R021,00_raw_original/Z02-GBK-IE/NCBI/gb_chunk02.gb,25821383,2a89afe7661b85b73f2326b7ff61b423034f6158b435e2406c157211e0f3c15c,台账 第 4 行,,按摘要对应,台账 第 4 行
+Z02-F0020,Z02-R022,00_raw_original/Z02-GBK-IE/NCBI/gb_chunk03.gb,25948776,1270c17b334c1d3b99a34c2e7d1c95097f9a9dc79f9a7e4680d03b6d586ad58d,台账 第 5 行,,按摘要对应,台账 第 5 行
+Z02-F0021,Z02-R023,00_raw_original/Z02-GBK-IE/NCBI/gb_chunk04.gb,20785338,d34ca14a34a9a2a5ab254d852515613ea6b2075385b3f5e8d7dea40cad8f45d9,台账 第 6 行,,按摘要对应,台账 第 6 行
+Z02-F0022,Z02-R024,00_raw_original/Z02-GBK-IE/NCBI/gb_chunk05.gb,20614471,dea859db0b6c5803bbabf20af35641c980914b3970183d8590d819898e6fd328,台账 第 7 行,,按摘要对应,台账 第 7 行
+Z02-F0023,Z02-R025,00_raw_original/Z02-GBK-IE/NCBI/gb_chunk06.gb,3256362,130f1dba298cd3e3e96fc9894b5a77473c22e18e59a6e3912c689e6e404667a7,台账 第 8 行,,按摘要对应,台账 第 8 行
+Z02-F0028,Z02-R026,00_raw_original/Z02-GBK-IE/NCBI/orig_records_fasta.fasta,1531551,7abf2b20769b1039a5a9eb49d945f2075fb1aee4c6763d742a7ecbcc74dde7ed,台账 第 70 行,,按摘要对应,台账 第 70 行
+Z02-F0029,Z02-R027,00_raw_original/Z02-GBK-IE/NCBI/orig_records_gb.gb,10965409,3646528373e8de974ed1cef42007e4daaa264e036662585ef6f6530738d0937e,,台账 第 20 行,按名称对应，台账无摘要,"台账 第 20 行，当时未算摘要；行内字节 10,801,975 与文件 10,965,409 相差 163,434 B，差额补记"
+Z02-F0030,Z02-R028,00_raw_original/Z02-GBK-IE/NCBI/union_ids.txt,6300,06bc8d3440410710e04ecb4ca94edf535e5a318e24f6cc35fec5073908d4122f,,,脚本派生，无传输,由 esearch 结果抽出的登录号列表，字节不计入传输量
+Z02-F0036,Z02-R029,00_raw_original/Z02-LIT/PMC/PMC10703447_Cummins2026_Ecoli_F_plasmidome.xml,224283,9d9f8d92532c5136b21a9e5ef86049b42bb15c23aa9d6864775a2e2c52831496,台账 第 25 行,,按摘要对应,台账 第 25 行
+Z02-F0037,Z02-R030,00_raw_original/Z02-LIT/PMC/PMC12853721_Hwang2026_longread_ww_resistome.xml,204313,74b887e8bf8d35c846c81b5b67384728603f6870bb5267a55f82b0a9bc165065,台账 第 30 行;台账 第 76 行,,按摘要对应,台账 第 30 行、台账 第 76 行
+Z02-F0038,Z02-R031,00_raw_original/Z02-LIT/PMC/PMC2803857_Debroas2025_global_metaplasmidome.xml,65450,cfb7432d2cc7605287d71da1c8b883f3fe993db113a1bd69602c3d40df60a1b2,台账 第 28 行,,按摘要对应,台账 第 28 行
+Z02-F0039,Z02-R032,00_raw_original/Z02-LIT/PMC/PMC4302049_Mao2026_particle_attached_plasmid_diversity.xml,233850,f58d746de6bb7a446de7c5a49a0bf48861258ffe7ea8f25f7f8d31efaaf90dcf,台账 第 27 行,,按摘要对应,台账 第 27 行
+Z02-F0040,Z02-R033,00_raw_original/Z02-LIT/PMC/PMC6764390_Winkler2026_Kp_OneHealth_plasmids.xml,292658,e2bdf03974a6454adae6b0389d4374cbb8c963815695ac934ca1c4ce981a88eb,台账 第 24 行,,按摘要对应,台账 第 24 行
+Z02-F0041,Z02-R034,00_raw_original/Z02-LIT/PMC/PMC6986851_Zagui2026_related_CPE_wastewater_Brazil_PMC6986851.xml,104777,d9463fa8f1d202e94082382d765b818f195bd93a320f8871f7ca04eec452c260,台账 第 29 行,,按摘要对应,台账 第 29 行
+Z02-F0042,Z02-R035,00_raw_original/Z02-LIT/PMC/PMC7498323_FragaPampin2025_Vibrionaceae_replicon.xml,156638,033b8ceb55c2cdad1f1852a478a15ec27f3b0022688240131b83de9287aa3ee3,台账 第 23 行,,按摘要对应,台账 第 23 行
+Z02-F0043,Z02-R036,00_raw_original/Z02-LIT/PMC/pubmed_zagui2026.xml,5924,debf9b1085e68395e94e41c23a5cf586872c50d6105f46cdd30ce104b0a1bdc9,,,手工取件，未入账,手工取件：Zagui 2026 的 PubMed 记录，未入账
+Z02-F0044,Z02-R037,00_raw_original/Z02-LIT/PMC_epmc/PMC11757743_PMID39849009.xml,135160,e160d9ffe56de39d4eab8df2ce6b67d6e99504bb51b5c7dc6bd19921fa73abf5,台账 第 31 行,,按摘要对应,台账 第 31 行
+Z02-F0045,Z02-R038,00_raw_original/Z02-LIT/PMC_epmc/PMC11767815_PMID39858915.xml,201820,1d8e0833b247d099187792dd353ba4275351bf13a27d703eb507935d11faf07a,台账 第 32 行,,按摘要对应,台账 第 32 行
+Z02-F0046,Z02-R039,00_raw_original/Z02-LIT/PMC_epmc/PMC11790903_PMID39900801.xml,120942,8b651a04b148e6eba882f8f0c93bfa6af16a586caf9acefbf8dbffaa2c72c5b7,台账 第 33 行,,按摘要对应,台账 第 33 行
+Z02-F0047,Z02-R040,00_raw_original/Z02-LIT/PMC_epmc/PMC11832629_PMID37632676.xml,234366,2074b38e0fb21ffc453b92ddf66d7af6733e0e1a1d65574b1b21f34fe12cdcf3,台账 第 34 行,,按摘要对应,台账 第 34 行
+Z02-F0048,Z02-R041,00_raw_original/Z02-LIT/PMC_epmc/PMC11877719_PMID40038805.xml,152621,503444111bd101c21c27785a8cec73e9d8701d0a363a0daaf8200f02beaece76,台账 第 35 行,,按摘要对应,台账 第 35 行
+Z02-F0049,Z02-R042,00_raw_original/Z02-LIT/PMC_epmc/PMC11921664_PMID40108678.xml,185292,61e519c06772c6d81f45b1c4d41441090f0b8a0a4899f6b5d9e1c32cb9322147,台账 第 36 行,,按摘要对应,台账 第 36 行
+Z02-F0050,Z02-R043,00_raw_original/Z02-LIT/PMC_epmc/PMC12029780_PMID40284646.xml,136865,f368250ac03c8e0cb5dbe2cf303fee92654edd644dc5856621d10355c8ed79b2,台账 第 37 行,,按摘要对应,台账 第 37 行
+Z02-F0052,Z02-R044,00_raw_original/Z02-LIT/PMC_epmc/PMC12179727_PMID40547208.xml,189213,e0ac4047d5656869bad6bf27e74e5d94f57990c7e68f3f1ac10763fe82f4e231,台账 第 39 行,,按摘要对应,台账 第 39 行
+Z02-F0053,Z02-R045,00_raw_original/Z02-LIT/PMC_epmc/PMC12210979_PMID40396774.xml,149316,23dea82ea21993af1146e57d1d80b7b7e7bd3747b9bdba4b1ddff4de8fff8c98,台账 第 40 行,,按摘要对应,台账 第 40 行
+Z02-F0054,Z02-R046,00_raw_original/Z02-LIT/PMC_epmc/PMC12263697_PMID40673007.xml,143039,9983173f076b9b179531baa66ecb6baca0d52048ff074d75b4ff99452df78584,台账 第 41 行,,按摘要对应,台账 第 41 行
+Z02-F0055,Z02-R047,00_raw_original/Z02-LIT/PMC_epmc/PMC12284255_PMID40696136.xml,155363,a4728bd05646e17f8c58de9ceefe23e9a9fe5748569480685628e4751c128754,台账 第 42 行,,按摘要对应,台账 第 42 行
+Z02-F0056,Z02-R048,00_raw_original/Z02-LIT/PMC_epmc/PMC12375680_PMID40862153.xml,250672,54bbd1600195d8af6ad9ad982d31f27e523bfc04ef083194c7aecd985e3d5a19,台账 第 43 行,,按摘要对应,台账 第 43 行
+Z02-F0057,Z02-R049,00_raw_original/Z02-LIT/PMC_epmc/PMC12382643_PMID40867992.xml,176277,387b5d7222cb93b06df7bb1cced6cffec4cc8fd9e876db24e075a5fcb3f8a5ee,台账 第 44 行,,按摘要对应,台账 第 44 行
+Z02-F0058,Z02-R050,00_raw_original/Z02-LIT/PMC_epmc/PMC12458926_PMID41000824.xml,172248,96e15e219314aece68df44527ba12a532c3a21faa6984fb7e5c44a1765463b97,台账 第 45 行,,按摘要对应,台账 第 45 行
+Z02-F0059,Z02-R051,00_raw_original/Z02-LIT/PMC_epmc/PMC12483243_PMID41026744.xml,223295,ac4b28757b797ec2d9b4c1afa1a6b416e8b4d270f71e2beb1f47ea9fc5b5be8b,台账 第 46 行,,按摘要对应,台账 第 46 行
+Z02-F0061,Z02-R052,00_raw_original/Z02-LIT/PMC_epmc/PMC12569027_PMID41152332.xml,86906,df43e81937a01e68262d5fe93a830f9c852589d56f8f70d8927ea63b47ccc631,台账 第 48 行,,按摘要对应,台账 第 48 行
+Z02-F0062,Z02-R053,00_raw_original/Z02-LIT/PMC_epmc/PMC12607884_PMID41065360.xml,188173,deff3e988cb5f00d04ed7a231fe178973d0eb7974f91cc2bd441742fede4a318,台账 第 49 行,,按摘要对应,台账 第 49 行
+Z02-F0064,Z02-R054,00_raw_original/Z02-LIT/PMC_epmc/PMC12652098_PMID41303395.xml,135936,ec7d54cb64f7bd54792c32ee56a761512dd1e3e7d0245d7f8ef837b1c30699ab,台账 第 59 行,,按摘要对应,台账 第 59 行
+Z02-F0065,Z02-R055,00_raw_original/Z02-LIT/PMC_epmc/PMC12685809_PMID41376792.xml,164967,7e4b83ccfe2423dc11c16ea229589ee6945544774451d703a677eb2026a4e93e,台账 第 60 行,,按摘要对应,台账 第 60 行
+Z02-F0068,Z02-R056,00_raw_original/Z02-LIT/PMC_epmc/PMC12825282_PMID41572348.xml,136130,2b4ec6b3e4e92f905b167cebbe361736236e26647ae95f1653f5a5de0d3e4994,台账 第 67 行,台账 第 63 行,按摘要对应,台账 第 67 行
+Z02-F0070,Z02-R057,00_raw_original/Z02-LIT/PMC_epmc/PMC12868207_PMID41648013.xml,209101,1f1891b71c1230adcadf8f75278abd276dd104f99267fcb24eae6c78ec087c3e,台账 第 65 行,,按摘要对应,台账 第 65 行
+Z02-F0071,Z02-R058,00_raw_original/Z02-LIT/PMC_epmc/PMC12900256_PMID41678256.xml,146409,3697c0a5393fdf979e9253e687e7dd1588ba7624a5ba278e1e1c1e4e499d0261,台账 第 66 行,,按摘要对应,台账 第 66 行
+Z02-F0074,Z02-R059,00_raw_original/Z02-LIT/PMC_epmc/PMC12969353_PMID41809044.xml,171517,41c11a6c05095d104d01a3e2348bdb6cf7cf261c3de8299b3cc662fceaa5a191,台账 第 69 行,,按摘要对应,台账 第 69 行
+Z02-F0087,Z02-R060,00_raw_original/Z02-LIT/PMC_epmc/PMC13340213_PMID42294728.xml,166406,2d315ff846fb7450af53b394c3547341f27ce1a5dbdf4bbd4b915fe5c66bfd34,台账 第 68 行,,按摘要对应,台账 第 68 行
+Z02-F0031,Z02-R061,00_raw_original/Z02-LIT/abstracts_01.xml,2354425,c3e5a2b1e25988cb1b755451b8cfdd457b390a49b1384da3402927b30ac7b2f1,,台账 第 19 行,按名称对应，台账无摘要,台账 第 19 行，当时未算摘要
+Z02-F0032,Z02-R062,00_raw_original/Z02-LIT/esearch_P1_env_typing_2025.xml,1815,909fe491069be807360efdcfcd5a81d9bf3629146e7362a8c3476eefcbba4ff4,,台账 第 15 行,按名称对应，台账无摘要,台账 第 15 行，当时未算摘要
+Z02-F0033,Z02-R063,00_raw_original/Z02-LIT/esearch_P2_plasmidome_env_2025.xml,1912,cb2a7c48e301c0dae3841c08068c09ff5931cb5f01050e10c9b32b4b00ca2783,,台账 第 16 行,按名称对应，台账无摘要,台账 第 16 行，当时未算摘要
+Z02-F0034,Z02-R064,00_raw_original/Z02-LIT/esearch_P3_complete_plasmid_sequences_env_2025.xml,1949,80cef34348fcd6808e5b617a502c102f879b32aadeb62ea4d58a687f9dfbe7cf,,台账 第 17 行,按名称对应，台账无摘要,台账 第 17 行，当时未算摘要
+Z02-F0035,Z02-R065,00_raw_original/Z02-LIT/esummary_01.xml,200620,26628ae93e2a44ca0a01eba201dc4066cc70c66fd606965a6aa95fe3b5881dbb,,台账 第 18 行,按名称对应，台账无摘要,台账 第 18 行，当时未算摘要
+Z02-F0097,Z02-R066,00_raw_original/Z02-LIT/union_pmids.txt,750,1691d3f172dc45c9b73df365336bd947c01330a6ca21e9f521f99c9dc6117c8a,,,脚本派生，无传输,由 esearch 结果抽出的登录号列表，字节不计入传输量
+Z02-F0051,,00_raw_original/Z02-LIT/PMC_epmc/PMC12117755_PMID40437365.xml,90738,2695b0df86f124fdd4411c8cce449385c10e4d0c5c70f7b125d529241f0a4a9b,台账 第 71 行,台账 第 38 行,按摘要对应,台账 第 71 行
+Z02-F0060,,00_raw_original/Z02-LIT/PMC_epmc/PMC12492617_PMID41039513.xml,107474,6314b7715d1b01bf06f897268b1b3951b3ee1ec5cce52ff185c98efb0db7f521,台账 第 72 行,台账 第 47 行,按摘要对应,台账 第 72 行
+Z02-F0063,,00_raw_original/Z02-LIT/PMC_epmc/PMC12627491_PMID41253804.xml,183449,b076d0285e249b47a6607152b84b65566f27bee7a5c556c966512d7fd8f3b7e6,台账 第 73 行,台账 第 58 行,按摘要对应,台账 第 73 行
+Z02-F0066,,00_raw_original/Z02-LIT/PMC_epmc/PMC12729771_PMID41463733.xml,108185,1d8da55acefff9c31809f41bb39ae8c1e32ea503f96ea013658eef5035467729,台账 第 75 行,台账 第 61 行,按摘要对应,台账 第 75 行
+Z02-F0067,,00_raw_original/Z02-LIT/PMC_epmc/PMC12753305_PMID41369271.xml,232927,03f8cb0dabfee01cd32bcc0a27b66aaa675f13beacf1b548396cbd321b7f4408,台账 第 74 行,台账 第 62 行,按摘要对应,台账 第 74 行
+Z02-F0069,,00_raw_original/Z02-LIT/PMC_epmc/PMC12853721_PMID41588461.xml,204313,74b887e8bf8d35c846c81b5b67384728603f6870bb5267a55f82b0a9bc165065,台账 第 30 行;台账 第 76 行,台账 第 64 行,按摘要对应（同内容副本）,台账 第 30 行、台账 第 76 行；与 00_raw_original/Z02-LIT/PMC/PMC12853721_Hwang2026_longread_ww_resistome.xml 内容相同
+Z02-F0072,,00_raw_original/Z02-LIT/PMC_epmc/PMC12919850_PMID41712274.xml,150061,c8c8478bc1cab48eed13bb1ebc19fbc34ee1063a5c6e21ae49971ada2f02f32d,台账 第 78 行,,按摘要对应,台账 第 78 行
+Z02-F0073,,00_raw_original/Z02-LIT/PMC_epmc/PMC12957190_PMID41788335.xml,120471,34ab9ec8c42ed87c922dabd684db2a4d4d6cd71046297a0948fada36ee92f55d,台账 第 79 行,,按摘要对应,台账 第 79 行
+Z02-F0075,,00_raw_original/Z02-LIT/PMC_epmc/PMC12999957_PMID41868360.xml,163074,6ece7e2b70a66eb5d18a8cf44c3996819d21edcdf8eaa5a9094fc266d87e1bd5,台账 第 80 行;transfer_provenance.jsonl 第 38 行,,按摘要对应,台账 第 80 行、transfer_provenance.jsonl 第 38 行
+Z02-F0076,,00_raw_original/Z02-LIT/PMC_epmc/PMC13030266_PMID41893692.xml,199809,2fab68bb0766b5cd2589bd0dc0e8831389fbeb8b5f382ba88a8c5849d9ed7ba9,台账 第 82 行,,按摘要对应,台账 第 82 行
+Z02-F0077,,00_raw_original/Z02-LIT/PMC_epmc/PMC13071764_PMID41697221.xml,36587,a978972281efb0696891d67ba17f575d7e73de704cc7867b536759bd9fdc16ad,台账 第 77 行,,按摘要对应,台账 第 77 行
+Z02-F0078,,00_raw_original/Z02-LIT/PMC_epmc/PMC13100333_PMID42014746.xml,6609,985a0dd283c0e7cc64e51f27cd90a6203ed9363725d1bd4a4fd36f54800df74f,台账 第 84 行,,按摘要对应,台账 第 84 行
+Z02-F0079,,00_raw_original/Z02-LIT/PMC_epmc/PMC13108677_PMID42030075.xml,206456,b25c50052fc7ca3e744ceb4beaa12c10627f4c5c4333ae940b8d1ff80beb97a7,台账 第 85 行,,按摘要对应,台账 第 85 行
+Z02-F0080,,00_raw_original/Z02-LIT/PMC_epmc/PMC13123364_PMID42058169.xml,157870,51a87af0ed8bb3f5468fc2971bbcfd6659ffd0572d304706819157df3ad5e32c,台账 第 86 行,,按摘要对应,台账 第 86 行
+Z02-F0081,,00_raw_original/Z02-LIT/PMC_epmc/PMC13141825_PMID41869816.xml,153338,4362f79346f6f6146c133a9b7c51483fac65da741bc7ccddb37efa75bc9d1e3b,台账 第 81 行,,按摘要对应,台账 第 81 行
+Z02-F0082,,00_raw_original/Z02-LIT/PMC_epmc/PMC13168089_PMID42137809.xml,167606,4527e5d872f09b479d87387ba2a38bb234dba21fe262d120b5c3a10fba14058e,台账 第 87 行,,按摘要对应,台账 第 87 行
+Z02-F0083,,00_raw_original/Z02-LIT/PMC_epmc/PMC13227707_PMID42001152.xml,172246,a317ea2697a38384b387bd612d83ba78255185af32626bb8ae6963745fed318e,台账 第 83 行,,按摘要对应,台账 第 83 行
+Z02-F0084,,00_raw_original/Z02-LIT/PMC_epmc/PMC13239750_PMID42163526.xml,141044,43e8bbc2e681d80597192fe3934b88ad23579b4b9eed087f83fdcd2e0a7963ea,台账 第 88 行,,按摘要对应,台账 第 88 行
+Z02-F0085,,00_raw_original/Z02-LIT/PMC_epmc/PMC13240570_PMID42184816.xml,149826,2e795bc9e04c1a2f204a37d374dfa0e66bdd141b116658b4a45cce9629778c4d,台账 第 89 行,,按摘要对应,台账 第 89 行
+Z02-F0086,,00_raw_original/Z02-LIT/PMC_epmc/PMC13265652_PMID42306594.xml,96169,08fa30c493f515c16ee379a21ee3aece6c94a1e31309de8179e05f572fe4dd88,台账 第 90 行,,按摘要对应,台账 第 90 行
+Z02-F0088,,00_raw_original/Z02-LIT/PMC_epmc/PMC13341076_PMID42412100.xml,188097,823d59290bdaefb27953ffa29c5e404f0c97c2bbff84ddc075a09203cd762b1b,台账 第 95 行;transfer_provenance.jsonl 第 39 行,台账 第 94 行,按摘要对应,台账 第 95 行、transfer_provenance.jsonl 第 39 行
+Z02-F0089,,00_raw_original/Z02-LIT/PMC_epmc/PMC13380176_PMID42472019.xml,105787,b7757376125416c6336a867ca2c66866a356a0a77dd6960687401d84b829f37f,台账 第 96 行,,按摘要对应,台账 第 96 行
+Z02-F0090,,00_raw_original/Z02-LIT/PMC_epmc/PMC13381706_PMID42519694.xml,240882,7c4b9891492e00abd586d3e84cbbad8c82a606d8d4530353cedc1d1634d28f3f,台账 第 97 行,,按摘要对应,台账 第 97 行
+Z02-F0091,,00_raw_original/Z02-LIT/PMC_epmc/PMC13463825_PMID42378013.xml,206982,125bbcd68ab835db4d3a9c08184c2c9431feff2c9fd9ac73c8d66cd88f1ba2a2,台账 第 93 行,,按摘要对应,台账 第 93 行
+Z02-F0092,,00_raw_original/Z02-LIT/PMC_epmc/PMC13579767_PMID42363049.xml,90422,fff93ccbbb3736864840cbb3ed24862b45394db921336622ba2266f9c2a39755,台账 第 91 行,,按摘要对应,台账 第 91 行
+Z02-F0093,,00_raw_original/Z02-LIT/PMC_epmc/PMC13652355_PMID42853601.xml,117383,347d3edc99c148f97319f9d16f6645c78167fd9b42d6221c4bc76b2e7cb7c659,台账 第 98 行,,按摘要对应,台账 第 98 行
+Z02-F0094,,00_raw_original/Z02-LIT/PMC_epmc/PMC13678220_PMID42898562.xml,104271,02c8d7f8515f7c6d57dc58a80b2c22c2fc600243bbd75460d85496df31d7949b,台账 第 99 行,,按摘要对应,台账 第 99 行
+Z02-F0095,,00_raw_original/Z02-LIT/PMC_epmc/PMC13687108_PMID42373753.xml,195836,6b67821da463b4b6e04def7299cc50161e1f3f6cea2082148411728c7a82980f,台账 第 92 行,,按摘要对应,台账 第 92 行
+Z02-F0096,,00_raw_original/Z02-LIT/PMC_epmc/PMC13799878_PMID43090181.xml,111367,9584c406bc515dc4a4e7284686eb7ce9bb87c35951df34d824fceb21da06853f,台账 第 100 行,,按摘要对应,台账 第 100 行
+Z02-F0244,,00_raw_original/Z02-LIT/PMC_epmc/PMC13832031_PMID43127509.xml,165672,c6509ec8105a20a444376686d50d38d4463e2721c45e485f5d4edbfdf0a1cd2a,台账 第 101 行,,按摘要对应,台账 第 101 行
+Z02-F0245,,00_raw_original/Z02-LIT/PMC_epmc/PMC13849637_PMID43155769.xml,258864,e9f0dd3786abc6bc160828a500c4b479a782e7d09243e19774f556595020e349,台账 第 102 行,,按摘要对应,台账 第 102 行
+Z02-F0246,,00_raw_original/Z02-LIT/PMC_epmc/PMC13870095_PMID43195104.xml,207141,6fec9ec9f8616e5eb62f6d14fc2b39618b1fd1627603aab5844cf1b1802ccf0e,台账 第 103 行,,按摘要对应,台账 第 103 行
+Z02-F0098,,00_raw_original/Z02-PROV/efetch_bioproject_PRJNA1289657.xml,3856,dd2fb0b416a807fe8c7112b719d5826137a824f85d967d71f517858f4d8c854e,transfer_provenance.jsonl 第 3 行,,按摘要对应,transfer_provenance.jsonl 第 3 行
+Z02-F0099,,00_raw_original/Z02-PROV/efetch_bioproject_UID1177250.xml,2317,20d5a6d4ffce8c762c8b6b74dafc3d6b0eabae98d51e79261fb520baea1b6f99,transfer_provenance.jsonl 第 40 行,,按摘要对应,transfer_provenance.jsonl 第 40 行
+Z02-F0100,,00_raw_original/Z02-PROV/efetch_biosample_groupB_3.xml,6453,a26915f089c3599eccf5245f544bbec7e4ab62e5f56c6f54fe3617dcc309c730,transfer_provenance.jsonl 第 2 行,,按摘要对应,transfer_provenance.jsonl 第 2 行
+Z02-F0101,,00_raw_original/Z02-PROV/efetch_nucleotide_groupA_closed18.txt,3563802,7856fa81b5f1d809e87ef6e1ebdef5a4498656d7ea1d06a9d82a1bda3219ba45,transfer_provenance.jsonl 第 1 行,,按摘要对应,transfer_provenance.jsonl 第 1 行
+Z02-F0102,,00_raw_original/Z02-PROV/epmc_acc_PX560794.json,1058,47991048f7959719bda0a090b3af5d40de8ce19cf4810f04406de5bd37fdc814,transfer_provenance.jsonl 第 16 行,,按摘要对应,transfer_provenance.jsonl 第 16 行
+Z02-F0103,,00_raw_original/Z02-PROV/epmc_acc_PX560795.json,1058,8d87eaac3ed0f285f47d3974d7302832fc4314f49f12631bdef9dba9de4bd6f7,transfer_provenance.jsonl 第 17 行,,按摘要对应,transfer_provenance.jsonl 第 17 行
+Z02-F0104,,00_raw_original/Z02-PROV/epmc_acc_PX560796.json,1058,3c2da341666e19a8cff567af11ba891faaf56aaa5243c82a367707de925b2ef9,transfer_provenance.jsonl 第 37 行,,按摘要对应,transfer_provenance.jsonl 第 37 行
+Z02-F0105,,00_raw_original/Z02-PROV/epmc_acc_PX560797.json,1058,fd76d5b5b86c4846230d13319c813e0747c32ec0d96174accb1c31698a4829b0,transfer_provenance.jsonl 第 19 行,,按摘要对应,transfer_provenance.jsonl 第 19 行
+Z02-F0106,,00_raw_original/Z02-PROV/epmc_acc_PX560799.json,1058,0b54ba18fa0d1997a728c29c2fa68c4dacd05c1ee4d890bf85f74122142a17ea,transfer_provenance.jsonl 第 20 行,,按摘要对应,transfer_provenance.jsonl 第 20 行
+Z02-F0107,,00_raw_original/Z02-PROV/epmc_acc_PX560801.json,1058,cd72811d0ee653b345eb1919a803a2982311a9897e9a243446178c2f6c13458e,transfer_provenance.jsonl 第 21 行,,按摘要对应,transfer_provenance.jsonl 第 21 行
+Z02-F0108,,00_raw_original/Z02-PROV/epmc_acc_PX560803.json,1058,1e0d5b11227de91dd64ab68130c3fe74ea7d75f76aa06d966317d90b17835592,transfer_provenance.jsonl 第 22 行,,按摘要对应,transfer_provenance.jsonl 第 22 行
+Z02-F0109,,00_raw_original/Z02-PROV/epmc_acc_PX560863.json,1058,0669fba629bc26cae20f49bed60685f2050dd5ff2204d077dafc2f01fe503525,transfer_provenance.jsonl 第 23 行,,按摘要对应,transfer_provenance.jsonl 第 23 行
+Z02-F0110,,00_raw_original/Z02-PROV/epmc_acc_PX560865.json,1058,e1d1d25f784fac263b6eff5440b93f2596257e8922635162dc2a975404bd7cff,transfer_provenance.jsonl 第 24 行,,按摘要对应,transfer_provenance.jsonl 第 24 行
+Z02-F0111,,00_raw_original/Z02-PROV/epmc_acc_PX560866.json,1058,704dcd0a4e3383b4332aa7ee98a85f61711e5feaa74ae9f2b7c3763e839ac98d,transfer_provenance.jsonl 第 25 行,,按摘要对应,transfer_provenance.jsonl 第 25 行
+Z02-F0112,,00_raw_original/Z02-PROV/epmc_acc_PX560917.json,1058,c7de97afa572e533e04111e42d8b713b70dc30721f68d60aca6cea16504f33d9,transfer_provenance.jsonl 第 26 行,,按摘要对应,transfer_provenance.jsonl 第 26 行
+Z02-F0113,,00_raw_original/Z02-PROV/epmc_acc_PX560922.json,1058,c794cbb2be26d8415b840143145bad2c1c3afb4c2dcebda17554eb1ed9664405,transfer_provenance.jsonl 第 27 行,,按摘要对应,transfer_provenance.jsonl 第 27 行
+Z02-F0114,,00_raw_original/Z02-PROV/epmc_acc_PX560924.json,1058,b0bef352bf6e1a15303c5a735725cd06a08f8f2709d48412d396c1c347b337cd,transfer_provenance.jsonl 第 28 行,,按摘要对应,transfer_provenance.jsonl 第 28 行
+Z02-F0115,,00_raw_original/Z02-PROV/epmc_acc_PX560925.json,1058,a537d1071440ab47cf802d506c25a9e9ca872e395873968fa98ec0184879c8b1,transfer_provenance.jsonl 第 29 行,,按摘要对应,transfer_provenance.jsonl 第 29 行
+Z02-F0116,,00_raw_original/Z02-PROV/epmc_acc_PX560927.json,1058,57b24096e96fd26ead12b6ddccc483f40c2d97d1cc55a8c058514d185346c827,transfer_provenance.jsonl 第 30 行,,按摘要对应,transfer_provenance.jsonl 第 30 行
+Z02-F0117,,00_raw_original/Z02-PROV/epmc_acc_PX560932.json,1058,0075d07a6a30ff6d940a68b6add1ccdd9f9141be1fde398f85f558c12b87f1fc,transfer_provenance.jsonl 第 31 行,,按摘要对应,transfer_provenance.jsonl 第 31 行
+Z02-F0118,,00_raw_original/Z02-PROV/epmc_acc_PX651469.json,1058,a522ca5f13281ebbcb979be380b9b754e78c2093c31edbe69d0f10335997d1fa,transfer_provenance.jsonl 第 32 行,,按摘要对应,transfer_provenance.jsonl 第 32 行
+Z02-F0119,,00_raw_original/Z02-PROV/epmc_acc_PX651722.json,1058,f824f0571793df246032b4569e5cc14095da8045ae3029c6394ce0f9cfa4d331,transfer_provenance.jsonl 第 33 行,,按摘要对应,transfer_provenance.jsonl 第 33 行
+Z02-F0120,,00_raw_original/Z02-PROV/epmc_article_41868360_core.json,7898,26898841d7a8e0b3a61338e761ee0f88358b3a539112224203f1a1e44972ee52,transfer_provenance.jsonl 第 13 行,,按摘要对应,transfer_provenance.jsonl 第 13 行
+Z02-F0121,,00_raw_original/Z02-PROV/epmc_article_42412100_core.json,7948,05d16f3d5cafcb4e59df72d667f8b6eaba0ed7812e7e09a3b636b7d1f8a0b501,transfer_provenance.jsonl 第 14 行,,按摘要对应,transfer_provenance.jsonl 第 14 行
+Z02-F0122,,00_raw_original/Z02-PROV/epmc_fulltext_PMC12999957.xml,163074,6ece7e2b70a66eb5d18a8cf44c3996819d21edcdf8eaa5a9094fc266d87e1bd5,台账 第 80 行;transfer_provenance.jsonl 第 38 行,,按摘要对应（同内容副本）,台账 第 80 行、transfer_provenance.jsonl 第 38 行；与 00_raw_original/Z02-LIT/PMC_epmc/PMC12999957_PMID41868360.xml 内容相同
+Z02-F0123,,00_raw_original/Z02-PROV/epmc_fulltext_PMC13341076.xml,188097,823d59290bdaefb27953ffa29c5e404f0c97c2bbff84ddc075a09203cd762b1b,台账 第 95 行;transfer_provenance.jsonl 第 39 行,,按摘要对应（同内容副本）,台账 第 95 行、transfer_provenance.jsonl 第 39 行；与 00_raw_original/Z02-LIT/PMC_epmc/PMC13341076_PMID42412100.xml 内容相同
+Z02-F0124,,00_raw_original/Z02-PROV/epmc_search_CV601_plasmid.json,22892,270e4188e4d615b3a0c0a53974e74b21ee4a20d27c023b5c93f41f9da8985798,transfer_provenance.jsonl 第 11 行,,按摘要对应,transfer_provenance.jsonl 第 11 行
+Z02-F0128,,00_raw_original/Z02-PROV/epmc_search_LREC_APHA.json,3474,6298d35b89d484034d67cf6ef9aa031dbd25d15e7b31e6dac1200ed6d004a928,transfer_provenance.jsonl 第 8 行,,按摘要对应,transfer_provenance.jsonl 第 8 行
+Z02-F0129,,00_raw_original/Z02-PROV/epmc_search_PRJNA1289657.json,177,5769eb21c2bef4d9028a004cd333f86239cdf1a8f7fdab82b797cb0adecf2fcd,transfer_provenance.jsonl 第 9 行,,按摘要对应,transfer_provenance.jsonl 第 9 行
+Z02-F0125,,00_raw_original/Z02-PROV/epmc_search_groupA_accessions.json,1258,7a1bd8506f112c01bfaecc100e4b99c3cabb1412cd8fb9b468090679958dee2c,transfer_provenance.jsonl 第 7 行,,按摘要对应,transfer_provenance.jsonl 第 7 行
+Z02-F0126,,00_raw_original/Z02-PROV/epmc_search_groupB_contigs.json,256,7638f83725b4990bb6294d32b9a3ce4a5981e1533bf0548dcf8d87331e2bfb24,transfer_provenance.jsonl 第 12 行,,按摘要对应,transfer_provenance.jsonl 第 12 行
+Z02-F0127,,00_raw_original/Z02-PROV/epmc_search_groupB_strains.json,1058,ed7efcc2fa1c55a3a7cbe809f54c10b0d292e8967f0b8abf72157646f43e3d1b,transfer_provenance.jsonl 第 10 行,,按摘要对应,transfer_provenance.jsonl 第 10 行
+Z02-F0130,,00_raw_original/Z02-PROV/epmc_search_sunsat_ecoli_2025_2026.json,22368,b082fe9e8983e0653b349ca2595f347913807f3c0ed9f3abb6beee4175a5ec87,transfer_provenance.jsonl 第 6 行,,按摘要对应,transfer_provenance.jsonl 第 6 行
+Z02-F0131,,00_raw_original/Z02-PROV/epmc_strain_2017ESBL-342.json,1034,5cdea34bea64901244a5c160b4938e2c618afbfd90899c844793eee0c68ca6ac,transfer_provenance.jsonl 第 36 行,,按摘要对应,transfer_provenance.jsonl 第 36 行
+Z02-F0132,,00_raw_original/Z02-PROV/epmc_strain_LREC4557.json,177,dd5ca745fa3006ccad579008e92183267af8739b4eaed77320aad30109206f0b,transfer_provenance.jsonl 第 34 行,,按摘要对应,transfer_provenance.jsonl 第 34 行
+Z02-F0133,,00_raw_original/Z02-PROV/epmc_strain_LREC5338.json,1030,42df1c9cb3e387b085c60c6e331f35ff6db83151962f37d755f84f96a4cf21be,transfer_provenance.jsonl 第 35 行,,按摘要对应,transfer_provenance.jsonl 第 35 行
+Z02-F0134,,00_raw_original/Z02-PROV/esearch_bioproject_CV601.json,307,4e3633d81bd009feba7357acaecd68a50931b2aae7e12524dceac6a76b4d839e,transfer_provenance.jsonl 第 4 行,,按摘要对应,transfer_provenance.jsonl 第 4 行
+Z02-F0135,,00_raw_original/Z02-PROV/esearch_bioproject_PRJNA1289657.json,303,87baaaac2f61bb7ade1f2a03085ab761651adddc00625fbc904e6aced02e3562,transfer_provenance.jsonl 第 5 行,,按摘要对应,transfer_provenance.jsonl 第 5 行
+Z02-F0136,,00_raw_original/Z02-PROV/esummary_bioproject_cv601_candidates.json,4004,b4354734af6c604f38958d7b8584894d545d8581b78427569d8947435d00d990,transfer_provenance.jsonl 第 15 行,,按摘要对应,transfer_provenance.jsonl 第 15 行

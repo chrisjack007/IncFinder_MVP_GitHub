@@ -1,150 +1,2334 @@
 [
  {
-  "tag": "FragaPampin2025_Vibrionaceae_replicon",
-  "pmc": "PMC7498323",
-  "bytes": 156638,
+  "tag": "FernándezFernández2025_37632676",
+  "pmc": "PMC11832629",
+  "pmid": "37632676",
+  "year": "2025",
+  "first_author": "Fernández-Fernández",
+  "bytes": 234366,
   "tools": [
-   "centrifuge"
+   "PlasmidFinder"
   ],
   "dataids": [
-   "Bioproject",
-   "PRJNA602297",
-   "SAMN13887703",
-   "SAMN13887713",
-   "SAMN13887834",
-   "SAMN13887835",
-   "SAMN13910572"
+   "PRJNA974190"
   ],
+  "n_dataids": 1,
+  "inc_terms": [],
+  "n_inc_terms": 0,
+  "supp_mentions": 9,
+  "n_supp": 1,
+  "supplementary": [
+   "Supplementary file1 (DOCX 400 KB)"
+  ],
+  "doi": "10.1016/j.cimid.2019.03.006",
+  "title": "Genomic Analysis of Bacteriocin-Producing Staphylococci: High Prevalence of Lanthipeptides and the Micrococcin P1 Biosynthetic Gene Clusters",
+  "license": "Open Access  This article is licensed under a Creative Commons Attribution 4.0 International License, which permits use,",
+  "has_replicon_typing": true,
+  "n_tables": 2,
+  "n_plasmid_mentions": 20,
+  "habitats": [
+   "fresh",
+   "clinical",
+   "animal",
+   "food"
+  ]
+ },
+ {
+  "tag": "CalderónOsorno2025_39849009",
+  "pmc": "PMC11757743",
+  "pmid": "39849009",
+  "year": "2025",
+  "first_author": "Calderón-Osorno",
+  "bytes": 135160,
+  "tools": [
+   "MOB-suite",
+   "PlasmidFinder",
+   "Platon",
+   "metaSPAdes"
+  ],
+  "dataids": [
+   "PRJEB1787",
+   "PRJEB40454"
+  ],
+  "n_dataids": 2,
+  "inc_terms": [],
+  "n_inc_terms": 0,
+  "supp_mentions": 9,
+  "n_supp": 2,
+  "supplementary": [
+   "Supplementary Information.",
+   "Supplementary Information."
+  ],
+  "doi": "10.1093/nar/gkv1239",
+  "title": "The influence of depth on the global deep-sea plasmidome",
+  "license": "Open Access  This article is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International",
+  "has_replicon_typing": true,
+  "n_tables": 0,
+  "n_plasmid_mentions": 153,
+  "habitats": [
+   "ww",
+   "sediment",
+   "fresh",
+   "marine",
+   "gut"
+  ]
+ },
+ {
+  "tag": "Mohan2025_39858915",
+  "pmc": "PMC11767815",
+  "pmid": "39858915",
+  "year": "2025",
+  "first_author": "Mohan",
+  "bytes": 201820,
+  "tools": [],
+  "dataids": [],
+  "n_dataids": 0,
+  "inc_terms": [],
+  "n_inc_terms": 0,
+  "supp_mentions": 1,
+  "n_supp": 0,
+  "supplementary": [],
+  "doi": "10.1016/j.tifs.2018.05.007",
+  "title": "Plasma Optimization as a Novel Tool to Explore Plant–Microbe Interactions in Climate Smart Agriculture",
+  "license": "Licensee MDPI, Basel, Switzerland. This article is an open access article distributed under the terms and conditions of ",
+  "has_replicon_typing": false,
+  "n_tables": 1,
+  "n_plasmid_mentions": 64,
+  "habitats": [
+   "ww",
+   "soil",
+   "marine",
+   "plant",
+   "animal",
+   "food",
+   "air"
+  ]
+ },
+ {
+  "tag": "Tyrrell2025_39900801",
+  "pmc": "PMC11790903",
+  "pmid": "39900801",
+  "year": "2025",
+  "first_author": "Tyrrell",
+  "bytes": 120942,
+  "tools": [
+   "PlasClass",
+   "PlasmidFinder",
+   "platon"
+  ],
+  "dataids": [
+   "PRJNA1080214",
+   "SRP491607"
+  ],
+  "n_dataids": 2,
+  "inc_terms": [
+   "IncF",
+   "IncFIB",
+   "IncFII",
+   "IncN",
+   "IncP",
+   "IncX",
+   "IncX2",
+   "IncX5",
+   "IncY"
+  ],
+  "n_inc_terms": 9,
+  "supp_mentions": 7,
+  "n_supp": 2,
+  "supplementary": [
+   "Supplementary material",
+   "Supplementary material"
+  ],
+  "doi": "10.1128/AAC.02412-14",
+  "title": "Genomic analysis of antimicrobial resistant Escherichia coli isolated from manure and manured agricultural grasslands",
+  "license": "Open Access  This article is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International",
+  "has_replicon_typing": true,
+  "n_tables": 4,
+  "n_plasmid_mentions": 41,
+  "habitats": [
+   "soil",
+   "plant",
+   "gut",
+   "clinical",
+   "animal",
+   "food",
+   "air"
+  ]
+ },
+ {
+  "tag": "Diricks2025_40038805",
+  "pmc": "PMC11877719",
+  "pmid": "40038805",
+  "year": "2025",
+  "first_author": "Diricks",
+  "bytes": 152621,
+  "tools": [
+   "PLASMe",
+   "PlasmidFinder",
+   "platon"
+  ],
+  "dataids": [],
+  "n_dataids": 0,
+  "inc_terms": [
+   "IncP",
+   "IncP1"
+  ],
+  "n_inc_terms": 2,
+  "supp_mentions": 40,
+  "n_supp": 2,
+  "supplementary": [
+   "Additional file 1. Supplementary Tables. This file contains all Supplementary Tables and their corresponding legends.",
+   "Additional file 2. Supplementary Figures. This file contains all Supplementary Figures and their corresponding legends."
+  ],
+  "doi": "10.1016/j.ijid.2011.07.004",
+  "title": "Genomic insights into the plasmidome of non-tuberculous mycobacteria",
+  "license": "Open Access  This article is licensed under a Creative Commons Attribution 4.0 International License, which permits use,",
+  "has_replicon_typing": true,
+  "n_tables": 0,
+  "n_plasmid_mentions": 262,
+  "habitats": [
+   "soil",
+   "fresh",
+   "clinical"
+  ]
+ },
+ {
+  "tag": "Debroas2025_40108678",
+  "pmc": "PMC11921664",
+  "pmid": "40108678",
+  "year": "2025",
+  "first_author": "Debroas",
+  "bytes": 185292,
+  "tools": [
+   "MOB-suite",
+   "Metaplasmid",
+   "PlasClass",
+   "PlasFlow",
+   "metaplasmid"
+  ],
+  "dataids": [],
+  "n_dataids": 0,
+  "inc_terms": [
+   "IncP"
+  ],
+  "n_inc_terms": 1,
+  "supp_mentions": 48,
+  "n_supp": 4,
+  "supplementary": [
+   "Supplementary Material 1.",
+   "Supplementary Material 2.",
+   "Supplementary Material 3.",
+   "Supplementary Material 4."
+  ],
+  "doi": "10.1016/j.cell.2021.02.052",
+  "title": "Global analysis of the metaplasmidome: ecological drivers and spread of antibiotic resistance genes across ecosystems",
+  "license": "Open Access  This article is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International",
+  "has_replicon_typing": false,
+  "n_tables": 0,
+  "n_plasmid_mentions": 128,
+  "habitats": [
+   "ww",
+   "soil",
+   "sediment",
+   "fresh",
+   "marine",
+   "plant",
+   "gut",
+   "clinical",
+   "animal",
+   "air"
+  ]
+ },
+ {
+  "tag": "Alglave2025_40284646",
+  "pmc": "PMC12029780",
+  "pmid": "40284646",
+  "year": "2025",
+  "first_author": "Alglave",
+  "bytes": 136865,
+  "tools": [
+   "PlasmidFinder"
+  ],
+  "dataids": [],
+  "n_dataids": 0,
   "inc_terms": [
    "IncA",
    "IncC",
+   "IncF",
+   "IncFII",
+   "IncHI",
+   "IncL",
+   "IncM",
+   "IncM1",
+   "IncM2",
    "IncN",
    "IncP",
-   "IncT",
-   "IncW"
+   "IncU",
+   "IncX",
+   "IncX5"
+  ],
+  "n_inc_terms": 14,
+  "supp_mentions": 1,
+  "n_supp": 0,
+  "supplementary": [],
+  "doi": "10.1017/ash.2021.233",
+  "title": "Plasmid Dissemination in Multispecies Carbapenemase-Producing Enterobacterales Outbreaks Involving Clinical and Environmental Strains: A Narrative Review",
+  "license": "Licensee MDPI, Basel, Switzerland. This article is an open access article distributed under the terms and conditions of ",
+  "has_replicon_typing": true,
+  "n_tables": 4,
+  "n_plasmid_mentions": 49,
+  "habitats": [
+   "ww",
+   "soil",
+   "gut",
+   "clinical",
+   "animal",
+   "food"
+  ]
+ },
+ {
+  "tag": "Mauffrey2025_40396774",
+  "pmc": "PMC12210979",
+  "pmid": "40396774",
+  "year": "2025",
+  "first_author": "Mauffrey",
+  "bytes": 149316,
+  "tools": [
+   "MOB-suite"
+  ],
+  "dataids": [
+   "ERP161852"
+  ],
+  "n_dataids": 1,
+  "inc_terms": [
+   "IncC",
+   "IncF",
+   "IncFIA",
+   "IncFIB",
+   "IncFII",
+   "IncR"
   ],
   "n_inc_terms": 6,
-  "supp_mentions": 13,
-  "doi": "10.1093/nar/gkaa518",
-  "title": "IncC conjugative plasmids and SXT/R391 elements repair double-strand breaks caused by CRISPR–Cas during conjugation",
-  "license": "This is an Open Access article distributed under the terms of the Creative Commons Attribution Non-Commercial License (<"
- },
- {
-  "tag": "Winkler2026_Kp_OneHealth_plasmids",
-  "pmc": "PMC6764390",
-  "bytes": 292658,
-  "tools": [],
-  "dataids": [],
-  "inc_terms": [
-   "IncA",
-   "IncFK2"
+  "supp_mentions": 18,
+  "n_supp": 2,
+  "supplementary": [
+   "10.1128/spectrum.03284-24.SuF1 Supplemental figures spectrum.03284-24-s0001.pdf Fig. S1 to S6.",
+   "10.1128/spectrum.03284-24.SuF2 Supplemental tables spectrum.03284-24-s0002.xlsx Tables S1 to S7."
   ],
-  "n_inc_terms": 2,
-  "supp_mentions": 4,
-  "doi": "10.3389/fmicb.2019.02182",
-  "title": "Small <italic toggle=\"yes\">Klebsiella pneumoniae</italic> Plasmids: Neglected Contributors to Antibiotic Resistance",
-  "license": "This is an open-access article distributed under the terms of the Creative Commons Attribution License (CC BY). The use,"
+  "doi": "10.3389/fmicb.2022.1008905",
+  "title": "Plasmid diversity of Serratia marcescens and Klebsiella pneumoniae isolates involved in two carbapenem-resistant Enterobacteriaceae outbreaks in a Swiss hospital",
+  "license": "This is an open-access article distributed under the terms of the  Creative Commons Attribution 4.0 International licens",
+  "has_replicon_typing": false,
+  "n_tables": 2,
+  "n_plasmid_mentions": 139,
+  "habitats": [
+   "clinical"
+  ]
  },
  {
-  "tag": "Cummins2026_Ecoli_F_plasmidome",
-  "pmc": "PMC10703447",
-  "bytes": 224283,
+  "tag": "Sobkowiak2025_40437365",
+  "pmc": "PMC12117755",
+  "pmid": "40437365",
+  "year": "2025",
+  "first_author": "Sobkowiak",
+  "bytes": 90738,
   "tools": [
-   "COPLA",
-   "MOB-suite",
-   "PlasmidFinder",
-   "plasmidfinder"
+   "MOB-suite"
   ],
   "dataids": [
-   "BioProject",
-   "Figshare",
-   "PRJNA604975",
-   "PRJNA605147",
-   "figshare"
+   "PRJNA1177408"
   ],
+  "n_dataids": 1,
+  "inc_terms": [],
+  "n_inc_terms": 0,
+  "supp_mentions": 8,
+  "n_supp": 2,
+  "supplementary": [
+   "Additional file 1: Document containing supplementary Table 1 and supplementary Figures 1-3.",
+   "Additional file 1: Document containing supplementary Table 1 and supplementary Figures 1-3."
+  ],
+  "doi": "10.1016/j.ajic.2024.02.013",
+  "title": "Characterization of vanA -harboring plasmids supports differentiation of outbreak-related and sporadic vancomycin-resistant Enterococcus faecium isolates in a tertiary care hospital",
+  "license": "Open Access  This article is licensed under a Creative Commons Attribution 4.0 International License, which permits use,",
+  "has_replicon_typing": false,
+  "n_tables": 2,
+  "n_plasmid_mentions": 90,
+  "habitats": [
+   "clinical"
+  ]
+ },
+ {
+  "tag": "Shoaib2025_40547208",
+  "pmc": "PMC12179727",
+  "pmid": "40547208",
+  "year": "2025",
+  "first_author": "Shoaib",
+  "bytes": 189213,
+  "tools": [
+   "PlasmidFinder"
+  ],
+  "dataids": [],
+  "n_dataids": 0,
+  "inc_terms": [
+   "IncFIA",
+   "IncFIB",
+   "IncFII",
+   "IncI1",
+   "IncN",
+   "IncR"
+  ],
+  "n_inc_terms": 6,
+  "supp_mentions": 25,
+  "n_supp": 6,
+  "supplementary": [
+   "Table S1 SNP matrix of E. coli ZYX8158 and ZYS8091 with E. coli pathotypes. Table S1",
+   "Table S2 Allele differences and metadata of E. coli (ZYX8158) ST10 clone with other strains from the database. Table S2",
+   "Table S3 Allele differences and metadata of E. coli (ZYS8091) ST2325 clone with other strains from the database. Table S3",
+   "Table S1 SNP matrix of E. coli ZYX8158 and ZYS8091 with E. coli pathotypes. Table S1",
+   "Table S2 Allele differences and metadata of E. coli (ZYX8158) ST10 clone with other strains from the database. Table S2",
+   "Table S3 Allele differences and metadata of E. coli (ZYS8091) ST2325 clone with other strains from the database. Table S3"
+  ],
+  "doi": "10.3389/fmicb.2019.02892",
+  "title": "Genomic and phylogeographical analysis revealed CTX-M-55 producing Escherichia coli ST10 and ST2325 clones of One Health concern from dairy farm waste in Gansu, China",
+  "license": "This is an open access article under the CC BY-NC-ND license (http://creativecommons.org/licenses/by-nc-nd/4.0/).",
+  "has_replicon_typing": true,
+  "n_tables": 6,
+  "n_plasmid_mentions": 33,
+  "habitats": [
+   "ww",
+   "soil",
+   "fresh",
+   "plant",
+   "gut",
+   "clinical",
+   "animal",
+   "food"
+  ]
+ },
+ {
+  "tag": "Wang2025_40673007",
+  "pmc": "PMC12263697",
+  "pmid": "40673007",
+  "year": "2025",
+  "first_author": "Wang",
+  "bytes": 143039,
+  "tools": [
+   "MOB-typer"
+  ],
+  "dataids": [
+   "PRJNA1228993"
+  ],
+  "n_dataids": 1,
   "inc_terms": [
    "IncA",
+   "IncC",
+   "IncFIB",
+   "IncFII",
+   "IncH",
+   "IncL",
    "IncX3"
   ],
-  "n_inc_terms": 2,
-  "supp_mentions": 12,
-  "doi": "10.7554/eLife.85302",
-  "title": "Enterobacterales plasmid sharing amongst human bloodstream infections, livestock, wastewater, and waterway niches in Oxfordshire, UK",
-  "license": "This article is distributed under the terms of the <ext-link xmlns:xlink=\"http://www.w3.org/1999/xlink\" xlink:href=\"http"
+  "n_inc_terms": 7,
+  "supp_mentions": 3,
+  "n_supp": 0,
+  "supplementary": [],
+  "doi": "10.1007/s10482-017-0844-4",
+  "title": "A strain defined as a novel species in the Acinetobacter genus co-harboring chromosomal associated tet (X3) and plasmid associated bla NDM-1 from a beef cattle farm in Hebei, China",
+  "license": "This is an open-access article distributed under the terms of the Creative Commons Attribution License (CC BY). The use,",
+  "has_replicon_typing": true,
+  "n_tables": 6,
+  "n_plasmid_mentions": 56,
+  "habitats": [
+   "ww",
+   "fresh",
+   "clinical",
+   "animal"
+  ]
  },
  {
-  "tag": "Mao2026_particle_attached_plasmid_diversity",
-  "pmc": "PMC4302049",
-  "bytes": 233850,
-  "tools": [],
-  "dataids": [
-   "SRP001540",
-   "SRP004777"
+  "tag": "Tobin2025_40696136",
+  "pmc": "PMC12284255",
+  "pmid": "40696136",
+  "year": "2025",
+  "first_author": "Tobin",
+  "bytes": 155363,
+  "tools": [
+   "MOB-Suite",
+   "MOB-Typer",
+   "MOB-suite",
+   "MOB-typer"
   ],
+  "dataids": [
+   "10.6084/m9.figshare.28003652",
+   "10.6084/m9.figshare.28003661",
+   "10.6084/m9.figshare.28379513"
+  ],
+  "n_dataids": 3,
   "inc_terms": [],
   "n_inc_terms": 0,
-  "supp_mentions": 3,
-  "doi": "10.1186/s13059-014-0550-8",
-  "title": "Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2",
-  "license": "This is an Open Access article distributed under the terms of the Creative Commons Attribution License (<ext-link xmlns:"
+  "supp_mentions": 15,
+  "n_supp": 2,
+  "supplementary": [
+   "Supplementary Files",
+   "Supplementary Files"
+  ],
+  "doi": "10.1038/s44259-025-00133-z",
+  "title": "Pan-genus analysis and typing of antimicrobial resistance plasmids in Acinetobacter",
+  "license": "Open Access  This article is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International",
+  "has_replicon_typing": true,
+  "n_tables": 6,
+  "n_plasmid_mentions": 287,
+  "habitats": [
+   "ww",
+   "soil",
+   "fresh",
+   "marine",
+   "plant",
+   "gut",
+   "clinical",
+   "animal"
+  ]
  },
  {
-  "tag": "Debroas2025_global_metaplasmidome",
-  "pmc": "PMC2803857",
-  "bytes": 65450,
-  "tools": [],
-  "dataids": [],
-  "inc_terms": [],
-  "n_inc_terms": 0,
-  "supp_mentions": 3,
-  "doi": "10.1186/1471-2105-10-421",
-  "title": "BLAST+: architecture and applications",
-  "license": "This is an Open Access article distributed under the terms of the Creative Commons Attribution License (<ext-link xmlns:"
- },
- {
-  "tag": "Zagui2026_related_CPE_wastewater_Brazil_PMC6986851",
-  "pmc": "PMC6986851",
-  "bytes": 104777,
+  "tag": "PachecoAcosta2025_40862153",
+  "pmc": "PMC12375680",
+  "pmid": "40862153",
+  "year": "2025",
+  "first_author": "Pacheco-Acosta",
+  "bytes": 250672,
   "tools": [],
   "dataids": [
-   "ERR1541319",
-   "figshare"
+   "10.6084/m9.figshare.29429270.v4",
+   "10.6084/m9.figshare.29481206.v2",
+   "10.6084/m9.figshare.29481266.v3",
+   "10.6084/m9.figshare.29481323.v4",
+   "10.6084/m9.figshare.29546288",
+   "10.6084/m9.figshare.29546420",
+   "PRJNA914835"
   ],
+  "n_dataids": 7,
   "inc_terms": [
-   "IncFIB"
+   "IncC",
+   "IncQ",
+   "IncQ2"
+  ],
+  "n_inc_terms": 3,
+  "supp_mentions": 60,
+  "n_supp": 24,
+  "supplementary": [
+   "Supplementary Figure S1 Compatibility relationships among ‘ F. caldus ’ plasmids based on replicon co-occurrence. (A) Summary matrix displaying the co-occurrences of plasmid replicon types across ‘ F.",
+   "Supplementary Figure S2 Predicted origin of transfer (oriT) of mobilizable plasmids in ‘ F. caldus ’. Predicted oriT regions were consistently located between the mobA relaxase gene and the divergentl",
+   "Supplementary Figure S3 Defense systems diversity and distribution in ‘ F. caldus ’ genomes. (A) Frequency histogram showing the number of defense systems (DS) that could be assigned to a single genom",
+   "Supplementary Figure S4 Functional assignment of ‘ F. caldus ’ plasmid encoded protein cargo. Protein sequences recovered from non-backbone plasmid regions were used as queries for homology searches u",
+   "",
+   ""
+  ],
+  "doi": "10.3389/fmicb.2016.01960",
+  "title": "Exploring the eco-evolutionary role of plasmids and defense systems in ‘ Fervidacidithiobacillus caldus ’ extreme acidophile",
+  "license": "This is an open-access article distributed under the terms of the Creative Commons Attribution License (CC BY). The use,",
+  "has_replicon_typing": false,
+  "n_tables": 2,
+  "n_plasmid_mentions": 284,
+  "habitats": [
+   "ww",
+   "soil",
+   "fresh",
+   "marine",
+   "clinical"
+  ]
+ },
+ {
+  "tag": "BarrantesJiménez2025_40867992",
+  "pmc": "PMC12382643",
+  "pmid": "40867992",
+  "year": "2025",
+  "first_author": "Barrantes-Jiménez",
+  "bytes": 176277,
+  "tools": [],
+  "dataids": [
+   "PRJNA1240286"
+  ],
+  "n_dataids": 1,
+  "inc_terms": [],
+  "n_inc_terms": 0,
+  "supp_mentions": 23,
+  "n_supp": 2,
+  "supplementary": [
+   "",
+   ""
+  ],
+  "doi": "10.1186/s13765-022-00687-w",
+  "title": "Influence of Seasonality and Pollution on the Presence of Antibiotic Resistance Genes and Potentially Pathogenic Bacteria in a Tropical Urban River",
+  "license": "Licensee MDPI, Basel, Switzerland. This article is an open access article distributed under the terms and conditions of ",
+  "has_replicon_typing": false,
+  "n_tables": 1,
+  "n_plasmid_mentions": 83,
+  "habitats": [
+   "ww",
+   "sediment",
+   "fresh",
+   "marine",
+   "plant",
+   "gut",
+   "clinical",
+   "animal"
+  ]
+ },
+ {
+  "tag": "Ejikeugwu2025_41000824",
+  "pmc": "PMC12458926",
+  "pmid": "41000824",
+  "year": "2025",
+  "first_author": "Ejikeugwu",
+  "bytes": 172248,
+  "tools": [
+   "MOB-Recon",
+   "MOB-recon",
+   "MOB-suite",
+   "PlasmidFinder"
+  ],
+  "dataids": [
+   "PRJNA1293944"
+  ],
+  "n_dataids": 1,
+  "inc_terms": [
+   "IncF"
   ],
   "n_inc_terms": 1,
-  "supp_mentions": 10,
-  "doi": "10.3201/eid2602.190594",
-  "title": "Novel Subclone of Carbapenem-Resistant <italic>Klebsiella pneumoniae</italic> Sequence Type 11 with Enhanced Virulence and Transmissibility, China",
-  "license": "This is a publication of the U.S. Government. This publication is in the public domain and is therefore without copyrigh"
+  "supp_mentions": 3,
+  "n_supp": 0,
+  "supplementary": [],
+  "doi": "10.3390/ani11041112",
+  "title": "Whole-Genome Sequencing Uncovers Chromosomal and Plasmid-Borne Multidrug Resistance and Virulence Genes in Poultry-Associated Escherichia coli from Nigeria",
+  "license": "This work is licensed under a  Creative Commons Attribution-NoDerivatives 4.0 International License , which allows reuse",
+  "has_replicon_typing": true,
+  "n_tables": 4,
+  "n_plasmid_mentions": 52,
+  "habitats": [
+   "soil",
+   "fresh",
+   "gut",
+   "clinical",
+   "animal",
+   "food"
+  ]
  },
  {
-  "tag": "Hwang2026_longread_ww_resistome",
+  "tag": "Disastra2025_41026744",
+  "pmc": "PMC12483243",
+  "pmid": "41026744",
+  "year": "2025",
+  "first_author": "Disastra",
+  "bytes": 223295,
+  "tools": [
+   "MOB-suite",
+   "PlasmidFinder"
+  ],
+  "dataids": [
+   "PRJNA1037750"
+  ],
+  "n_dataids": 1,
+  "inc_terms": [],
+  "n_inc_terms": 0,
+  "supp_mentions": 5,
+  "n_supp": 17,
+  "supplementary": [
+   "S1 Table P. acidilactici strains used for phylogenetic analysis. * The genomic sequences of the 15 control strains were obtained from the NCBI database. The accession numbers correspond to the genomes",
+   "S2 Table MALDI-TOF and VITEK confirmation of P. acidilactici species identity. (XLSX)",
+   "S1 Fig Hemolytic Activity Test of five Thai P. acidilactici strains. 1: IAF5919; 2: IAF6519; 3: AF2519; 4: AF2019; 5: P72N; 6: Bacillus sp. (TIF)",
+   "S3 Table Unique clusters in strains AF2019, AF2519, and P72N from OrthoVenn3 analysis with HN9 as a reference. (XLSX)",
+   "S4 Table Antimicrobial resistance genes identified in the genome sequences of the five Thai. P. acidilactici strains by using ResFinder. (XLSX)",
+   "S2 Fig OrthoANI heatmap showing pairwise average nucleotide identity (ANI) values among the five Thai P. acidilactici strains and additional reference strains from diverse Pediococcus species. All fiv"
+  ],
+  "doi": "10.3389/fmicb.2021.797445",
+  "title": "Integrative genomic characterization of five Pediococcus acidilactici strains reveals differing probiotic safety profiles",
+  "license": "This is an open access article, free of all copyright, and may be freely reproduced, distributed, transmitted, modified,",
+  "has_replicon_typing": true,
+  "n_tables": 5,
+  "n_plasmid_mentions": 50,
+  "habitats": [
+   "fresh",
+   "gut",
+   "clinical",
+   "animal",
+   "food"
+  ]
+ },
+ {
+  "tag": "Weber2025_41039513",
+  "pmc": "PMC12492617",
+  "pmid": "41039513",
+  "year": "2025",
+  "first_author": "Weber",
+  "bytes": 107474,
+  "tools": [
+   "MOB-Suite",
+   "MOB-suite"
+  ],
+  "dataids": [
+   "PRJNA1250840"
+  ],
+  "n_dataids": 1,
+  "inc_terms": [
+   "IncFIB",
+   "IncFII",
+   "IncR"
+  ],
+  "n_inc_terms": 3,
+  "supp_mentions": 20,
+  "n_supp": 8,
+  "supplementary": [
+   "Supplementary Material 1",
+   "Supplementary Material 2",
+   "Supplementary Material 3",
+   "Supplementary Material 4",
+   "Supplementary Material 5",
+   "Supplementary Material 6"
+  ],
+  "doi": "10.3389/fmicb.2019.00276",
+  "title": "NDM-1 plasmid clustering reflects clonal transmission of Klebsiella pneumoniae ST147 in four hospitals in Berlin, Germany",
+  "license": "Open Access  This article is licensed under a Creative Commons Attribution 4.0 International License, which permits use,",
+  "has_replicon_typing": false,
+  "n_tables": 3,
+  "n_plasmid_mentions": 168,
+  "habitats": [
+   "fresh",
+   "clinical"
+  ]
+ },
+ {
+  "tag": "Serna2025_41065360",
+  "pmc": "PMC12607884",
+  "pmid": "41065360",
+  "year": "2025",
+  "first_author": "Serna",
+  "bytes": 188173,
+  "tools": [
+   "MOB-suite",
+   "MOB-typer",
+   "PlasmidFinder",
+   "centrifuge",
+   "mob-typer"
+  ],
+  "dataids": [
+   "PRJNA1256697"
+  ],
+  "n_dataids": 1,
+  "inc_terms": [
+   "IncA",
+   "IncC",
+   "IncF",
+   "IncFIA",
+   "IncFIB",
+   "IncFII",
+   "IncH",
+   "IncHI1",
+   "IncHI2",
+   "IncI1",
+   "IncL",
+   "IncN",
+   "IncR"
+  ],
+  "n_inc_terms": 13,
+  "supp_mentions": 21,
+  "n_supp": 2,
+  "supplementary": [
+   "10.1128/jcm.00673-25.SuF1 Supplemental figures jcm.00673-25-s0001.docx Figures S1 to S6.",
+   "10.1128/jcm.00673-25.SuF2 Supplemental tables jcm.00673-25-s0002.xlsx Tables S1 to S7."
+  ],
+  "doi": "10.1007/s10096-018-3231-9",
+  "title": "Persistent multispecies dissemination of armA -carrying IncR plasmids among clinical and environmental bacterial populations in a Spanish veterinary hospital",
+  "license": "This is an open-access article distributed under the terms of the  Creative Commons Attribution 4.0 International licens",
+  "has_replicon_typing": true,
+  "n_tables": 2,
+  "n_plasmid_mentions": 184,
+  "habitats": [
+   "ww",
+   "fresh",
+   "clinical",
+   "animal",
+   "food"
+  ]
+ },
+ {
+  "tag": "Ciuchcinski2025_41152332",
+  "pmc": "PMC12569027",
+  "pmid": "41152332",
+  "year": "2025",
+  "first_author": "Ciuchcinski",
+  "bytes": 86906,
+  "tools": [
+   "GeNomad",
+   "MOBsuite",
+   "Metaplasmid",
+   "centrifuge",
+   "geNomad",
+   "metaSPAdes",
+   "metaplasmid"
+  ],
+  "dataids": [
+   "PRJNA1216171"
+  ],
+  "n_dataids": 1,
+  "inc_terms": [],
+  "n_inc_terms": 0,
+  "supp_mentions": 8,
+  "n_supp": 2,
+  "supplementary": [
+   "Supplementary File 1",
+   "Supplementary File 1"
+  ],
+  "doi": "10.1002/imt2.191",
+  "title": "Taxonomy, function and plasmids of microbial soil communities of Polish salt graduation towers",
+  "license": "Open Access  This article is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International",
+  "has_replicon_typing": false,
+  "n_tables": 2,
+  "n_plasmid_mentions": 49,
+  "habitats": [
+   "soil",
+   "fresh",
+   "marine",
+   "food",
+   "air"
+  ]
+ },
+ {
+  "tag": "Fiamenghi2025_41253804",
+  "pmc": "PMC12627491",
+  "pmid": "41253804",
+  "year": "2025",
+  "first_author": "Fiamenghi",
+  "bytes": 183449,
+  "tools": [
+   "COPLA",
+   "geNomad"
+  ],
+  "dataids": [
+   "10.5281/zenodo.15042296"
+  ],
+  "n_dataids": 1,
+  "inc_terms": [],
+  "n_inc_terms": 0,
+  "supp_mentions": 38,
+  "n_supp": 12,
+  "supplementary": [
+   "Supplementary Information",
+   "Description of Additional Supplementary Files",
+   "Supplementary Data",
+   "Reporting Summary",
+   "Transparent Peer Review file",
+   "Source Data"
+  ],
+  "doi": "10.1038/s41587-020-00774-7",
+  "title": "A global soil plasmidome resource unveils functional and ecological roles of plasmids in soil microbiomes",
+  "license": "Open Access  This article is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International",
+  "has_replicon_typing": false,
+  "n_tables": 0,
+  "n_plasmid_mentions": 396,
+  "habitats": [
+   "soil",
+   "fresh",
+   "plant",
+   "clinical",
+   "air"
+  ]
+ },
+ {
+  "tag": "Šamanić2025_41303395",
+  "pmc": "PMC12652098",
+  "pmid": "41303395",
+  "year": "2025",
+  "first_author": "Šamanić",
+  "bytes": 135936,
+  "tools": [
+   "MOB-recon",
+   "MOB-suite",
+   "Mob-recon",
+   "PlasmidFinder",
+   "mob-recon"
+  ],
+  "dataids": [
+   "PRJEB49384"
+  ],
+  "n_dataids": 1,
+  "inc_terms": [
+   "IncA",
+   "IncP",
+   "IncP6"
+  ],
+  "n_inc_terms": 3,
+  "supp_mentions": 7,
+  "n_supp": 1,
+  "supplementary": [
+   ""
+  ],
+  "doi": "10.1093/bioinformatics/btp163",
+  "title": "Characterisation of Plasmid-Associated Antimicrobial Resistance Genes in Coastal Marine Enterobacterales from the Central Adriatic Sea: De Novo Assembly and Bioinformatic Profiling",
+  "license": "Licensee MDPI, Basel, Switzerland. This article is an open access article distributed under the terms and conditions of ",
+  "has_replicon_typing": true,
+  "n_tables": 5,
+  "n_plasmid_mentions": 128,
+  "habitats": [
+   "ww",
+   "sediment",
+   "fresh",
+   "marine",
+   "gut",
+   "clinical",
+   "animal"
+  ]
+ },
+ {
+  "tag": "FragaPampín2025_41369271",
+  "pmc": "PMC12753305",
+  "pmid": "41369271",
+  "year": "2025",
+  "first_author": "Fraga-Pampín",
+  "bytes": 232927,
+  "tools": [
+   "PlasmidFinder",
+   "centrifuge"
+  ],
+  "dataids": [],
+  "n_dataids": 0,
+  "inc_terms": [
+   "IncA",
+   "IncC",
+   "IncP",
+   "IncQ"
+  ],
+  "n_inc_terms": 4,
+  "supp_mentions": 16,
+  "n_supp": 1,
+  "supplementary": [
+   "Supplementary_Tables_and_Figures_FINAL"
+  ],
+  "doi": "10.1093/nar/gkaa518",
+  "title": "Replicon family of Vibrionaceae plasmids as a reservoir of antimicrobial and phage resistance genes in marine ecosystems",
+  "license": "This is an Open Access article distributed under the terms of the Creative Commons Attribution License ( https://creativ",
+  "has_replicon_typing": true,
+  "n_tables": 4,
+  "n_plasmid_mentions": 182,
+  "habitats": [
+   "ww",
+   "soil",
+   "sediment",
+   "fresh",
+   "marine",
+   "gut",
+   "clinical",
+   "animal",
+   "food"
+  ]
+ },
+ {
+  "tag": "Engobo2025_41376792",
+  "pmc": "PMC12685809",
+  "pmid": "41376792",
+  "year": "2025",
+  "first_author": "Engobo",
+  "bytes": 164967,
+  "tools": [
+   "Plasmidfinder"
+  ],
+  "dataids": [
+   "PRJNA1273660"
+  ],
+  "n_dataids": 1,
+  "inc_terms": [
+   "IncFII"
+  ],
+  "n_inc_terms": 1,
+  "supp_mentions": 13,
+  "n_supp": 4,
+  "supplementary": [
+   "",
+   "Supplementary Figure 1 Comparative analysis of the bla NDM-1 regions of plasmid pKQ228–1 and representative bla NDM-1 -harboring plasmids carring complex class 1 integrons. Arrows represent open readi",
+   "Supplementary Figure 2 Comparative plasmid map of pKP174–2 and pHNAH8I-1. Resistance genes ( mcr-8.1, tmexCD1-toprJ1 ) and conjugation-related modules are highlighted with distinct colors and symbols.",
+   "Supplementary Figure 3 Heavy metal resistance phenotypes. Panel A. Chromate resistance; Panel B. Silver resistance; Panel C. Cobalt resistance; Panel D. Nickel resistance; Panel E. Tellurium resistanc"
+  ],
+  "doi": "10.1093/jac/dkaa010",
+  "title": "Prevalent and diverse new plasmid-encoded heavy metal and antimicrobial resistance in Klebsiella strains isolated from hospital wastewater",
+  "license": "This is an open-access article distributed under the terms of the  Creative Commons Attribution License (CC BY) . The us",
+  "has_replicon_typing": false,
+  "n_tables": 6,
+  "n_plasmid_mentions": 97,
+  "habitats": [
+   "ww",
+   "gut",
+   "clinical",
+   "animal",
+   "air"
+  ]
+ },
+ {
+  "tag": "Xin2025_41463733",
+  "pmc": "PMC12729771",
+  "pmid": "41463733",
+  "year": "2025",
+  "first_author": "Xin",
+  "bytes": 108185,
+  "tools": [],
+  "dataids": [
+   "10.6084/m9.figshare.13107767.v1",
+   "10.6084/m9.figshare.13118111.v1",
+   "PRJNA1367325"
+  ],
+  "n_dataids": 3,
+  "inc_terms": [
+   "IncP",
+   "IncQ"
+  ],
+  "n_inc_terms": 2,
+  "supp_mentions": 7,
+  "n_supp": 2,
+  "supplementary": [
+   "",
+   ""
+  ],
+  "doi": "10.3390/plants11182381",
+  "title": "Plasmid-Mediated Spread of Antibiotic Resistance by Arsenic and Microplastics During Vermicomposting",
+  "license": "Licensee MDPI, Basel, Switzerland. This article is an open access article distributed under the terms and conditions of ",
+  "has_replicon_typing": false,
+  "n_tables": 1,
+  "n_plasmid_mentions": 173,
+  "habitats": [
+   "soil",
+   "gut",
+   "clinical",
+   "animal",
+   "food"
+  ]
+ },
+ {
+  "tag": "He2026_41572348",
+  "pmc": "PMC12825282",
+  "pmid": "41572348",
+  "year": "2026",
+  "first_author": "He",
+  "bytes": 136130,
+  "tools": [
+   "MOB-recon",
+   "MOB-suite",
+   "MOB-typer",
+   "Plaspline"
+  ],
+  "dataids": [
+   "10.5281/zenodo.13143815",
+   "PRJEB85938"
+  ],
+  "n_dataids": 2,
+  "inc_terms": [
+   "IncP"
+  ],
+  "n_inc_terms": 1,
+  "supp_mentions": 27,
+  "n_supp": 2,
+  "supplementary": [
+   "Supplementary Material l.",
+   "Supplementary Material l."
+  ],
+  "doi": "10.1093/femsre/fux013",
+  "title": "Beyond borders: plasmids drive a shared antibiotic resistome in European urban water systems",
+  "license": "Open Access  This article is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International",
+  "has_replicon_typing": true,
+  "n_tables": 0,
+  "n_plasmid_mentions": 327,
+  "habitats": [
+   "ww",
+   "soil",
+   "fresh",
+   "plant",
+   "gut",
+   "clinical",
+   "animal"
+  ]
+ },
+ {
+  "tag": "Zheng2026_41588461",
   "pmc": "PMC12853721",
+  "pmid": "41588461",
+  "year": "2026",
+  "first_author": "Zheng",
   "bytes": 204313,
   "tools": [
    "GeNomad",
    "MOB-suite",
+   "MOB-typer",
    "MetaPlasmid",
+   "PlasClass",
+   "PlasForest",
    "PlasmidVerify",
+   "Plaspline",
+   "Platon",
    "SCAPP",
-   "Scapp",
    "centrifuge",
    "geNomad",
    "genomad",
-   "plasmidVerify"
+   "metaspades",
+   "plasmidVerify",
+   "platon"
   ],
   "dataids": [
    "10.5281/zenodo.14883504",
-   "BioProject",
    "PRJEB85938"
   ],
+  "n_dataids": 2,
   "inc_terms": [],
   "n_inc_terms": 0,
-  "supp_mentions": 44,
-  "doi": "10.1186/s40168-025-02297-2",
+  "supp_mentions": 56,
+  "n_supp": 4,
+  "supplementary": [
+   "Additional file 1: Supplementary Figures (PDF). Figure S1. Overview of the UWS Treatment Flow and Sampling Strategy. This schematic illustrates the key treatment steps and corresponding sampling point",
+   "Additional file 2: Supplementary Tables (Excel). Table S1. Comprehensive sample metadata and sampling details. Table S2. Statistical analysis results. Table S3. Sample grouping information and contig ",
+   "Additional file 1: Supplementary Figures (PDF). Figure S1. Overview of the UWS Treatment Flow and Sampling Strategy. This schematic illustrates the key treatment steps and corresponding sampling point",
+   "Additional file 2: Supplementary Tables (Excel). Table S1. Comprehensive sample metadata and sampling details. Table S2. Statistical analysis results. Table S3. Sample grouping information and contig "
+  ],
+  "doi": "10.1093/bioinformatics/bty651",
   "title": "Plasmids as persistent genetic reservoirs of bacterial defense systems in wastewater treatment",
-  "license": "<bold>Open Access</bold> This article is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 I"
+  "license": "Open Access  This article is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International",
+  "has_replicon_typing": true,
+  "n_tables": 0,
+  "n_plasmid_mentions": 258,
+  "habitats": [
+   "ww",
+   "soil",
+   "fresh",
+   "plant",
+   "gut",
+   "clinical"
+  ]
+ },
+ {
+  "tag": "AtxaerandioLanda2025_41648013",
+  "pmc": "PMC12868207",
+  "pmid": "41648013",
+  "year": "2025",
+  "first_author": "Atxaerandio-Landa",
+  "bytes": 209101,
+  "tools": [
+   "plasmidfinder"
+  ],
+  "dataids": [],
+  "n_dataids": 0,
+  "inc_terms": [
+   "IncF",
+   "IncFIB",
+   "IncFII",
+   "IncHI2",
+   "IncI",
+   "IncI1",
+   "IncN",
+   "IncQ1",
+   "IncX1",
+   "IncX3"
+  ],
+  "n_inc_terms": 10,
+  "supp_mentions": 25,
+  "n_supp": 2,
+  "supplementary": [
+   "",
+   ""
+  ],
+  "doi": "10.1016/j.jgar.2018.12.006",
+  "title": "Integration sites of bla CTX−M−1 relate to IncI1 plasmid phylogeny in Salmonella isolates from non-human sources in Germany",
+  "license": "This is an open-access article distributed under the terms of the  Creative Commons Attribution License (CC BY) . The us",
+  "has_replicon_typing": false,
+  "n_tables": 0,
+  "n_plasmid_mentions": 187,
+  "habitats": [
+   "fresh",
+   "plant",
+   "gut",
+   "clinical",
+   "animal",
+   "food"
+  ]
+ },
+ {
+  "tag": "Sauerborn2026_41678256",
+  "pmc": "PMC12900256",
+  "pmid": "41678256",
+  "year": "2026",
+  "first_author": "Sauerborn",
+  "bytes": 146409,
+  "tools": [
+   "MOB-suite",
+   "MOB-typer",
+   "centrifuge"
+  ],
+  "dataids": [
+   "10.6084/m9.figshare.30519272",
+   "PRJNA1297122"
+  ],
+  "n_dataids": 2,
+  "inc_terms": [
+   "IncL",
+   "IncN"
+  ],
+  "n_inc_terms": 2,
+  "supp_mentions": 29,
+  "n_supp": 4,
+  "supplementary": [
+   "10.1099/mgen.0.001644 Uncited Supplementary Material 1.",
+   "10.1099/mgen.0.001644 Uncited Supplementary Material 2.",
+   "10.1099/mgen.0.001644 Uncited Supplementary Material 3.",
+   "10.1099/mgen.0.001644 Uncited Supplementary Material 4."
+  ],
+  "doi": "10.3201/eid3107.250289",
+  "title": "Resolving plasmid-encoded carbapenem resistance dynamics and reservoirs in a hospital setting through nanopore sequencing",
+  "license": "This is an open-access article distributed under the terms of the Creative Commons Attribution License.",
+  "has_replicon_typing": true,
+  "n_tables": 2,
+  "n_plasmid_mentions": 101,
+  "habitats": [
+   "ww",
+   "fresh",
+   "plant",
+   "clinical",
+   "food"
+  ]
+ },
+ {
+  "tag": "GonzálezCorralejo2026_41697221",
+  "pmc": "PMC13071764",
+  "pmid": "41697221",
+  "year": "2026",
+  "first_author": "González-Corralejo",
+  "bytes": 36587,
+  "tools": [
+   "PlasmidFinder"
+  ],
+  "dataids": [],
+  "n_dataids": 0,
+  "inc_terms": [
+   "IncP"
+  ],
+  "n_inc_terms": 1,
+  "supp_mentions": 1,
+  "n_supp": 0,
+  "supplementary": [],
+  "doi": "10.3390/antibiotics12040658",
+  "title": "Detection of a bla KPC-2 carrying IncP-6 plasmid in Aeromonas caviae isolated from a clinical sample in a Spanish hospital",
+  "license": "This article is distributed under the terms of the Creative Commons Attribution–NonCommercial 4.0 International license ",
+  "has_replicon_typing": true,
+  "n_tables": 0,
+  "n_plasmid_mentions": 37,
+  "habitats": [
+   "clinical"
+  ]
+ },
+ {
+  "tag": "Winkler2026_41712274",
+  "pmc": "PMC12919850",
+  "pmid": "41712274",
+  "year": "2026",
+  "first_author": "Winkler",
+  "bytes": 150061,
+  "tools": [
+   "MOB-typer"
+  ],
+  "dataids": [
+   "PRJEB27256",
+   "PRJEB42350",
+   "PRJEB48268",
+   "PRJEB74192"
+  ],
+  "n_dataids": 4,
+  "inc_terms": [
+   "IncFIA",
+   "IncFIB",
+   "IncFII",
+   "IncQ1"
+  ],
+  "n_inc_terms": 4,
+  "supp_mentions": 15,
+  "n_supp": 2,
+  "supplementary": [
+   "10.1099/mgen.0.001629 Uncited Supplementary Material 1.",
+   "10.1099/mgen.0.001629 Uncited Supplementary Material 2."
+  ],
+  "doi": "10.3389/fmicb.2019.02182",
+  "title": "A One Health study of Klebsiella pneumoniae species complex plasmids shows a highly diverse and ecologically adaptable plasmidome",
+  "license": "This is an open-access article distributed under the terms of the Creative Commons Attribution License. This article was",
+  "has_replicon_typing": true,
+  "n_tables": 0,
+  "n_plasmid_mentions": 468,
+  "habitats": [
+   "ww",
+   "marine",
+   "gut",
+   "clinical",
+   "animal",
+   "food"
+  ]
+ },
+ {
+  "tag": "Nakano2026_41788335",
+  "pmc": "PMC12957190",
+  "pmid": "41788335",
+  "year": "2026",
+  "first_author": "Nakano",
+  "bytes": 120471,
+  "tools": [
+   "PlasmidFinder"
+  ],
+  "dataids": [],
+  "n_dataids": 0,
+  "inc_terms": [
+   "IncFIB",
+   "IncI1",
+   "IncX1"
+  ],
+  "n_inc_terms": 3,
+  "supp_mentions": 10,
+  "n_supp": 2,
+  "supplementary": [
+   "",
+   ""
+  ],
+  "doi": "10.1093/bioinformatics/btab234",
+  "title": "Clonal and plasmid-mediated dissemination of CTX-M-14–producing Escherichia coli within a single cattle farm in Japan",
+  "license": "This is an open-access article distributed under the terms of the  Creative Commons Attribution License (CC BY) . The us",
+  "has_replicon_typing": true,
+  "n_tables": 2,
+  "n_plasmid_mentions": 77,
+  "habitats": [
+   "fresh",
+   "gut",
+   "clinical",
+   "animal",
+   "food"
+  ]
+ },
+ {
+  "tag": "Codik2026_41809044",
+  "pmc": "PMC12969353",
+  "pmid": "41809044",
+  "year": "2026",
+  "first_author": "Codik",
+  "bytes": 171517,
+  "tools": [
+   "centrifuge"
+  ],
+  "dataids": [
+   "PRJNA1400610"
+  ],
+  "n_dataids": 1,
+  "inc_terms": [],
+  "n_inc_terms": 0,
+  "supp_mentions": 16,
+  "n_supp": 4,
+  "supplementary": [
+   "Document S1. Figures S1–S10",
+   "Data S1–S7",
+   "Document S1. Figures S1–S10",
+   "Data S1–S7"
+  ],
+  "doi": "10.1073/pnas.1410657111",
+  "title": "Origin of replication discovery for environmentally isolated Pantoea strain enables expression of heterologous proteins, pathways and products",
+  "license": "This is an open access article under the CC BY license (http://creativecommons.org/licenses/by/4.0/).",
+  "has_replicon_typing": false,
+  "n_tables": 1,
+  "n_plasmid_mentions": 164,
+  "habitats": [
+   "soil",
+   "sediment",
+   "ground",
+   "plant"
+  ]
+ },
+ {
+  "tag": "Luo2026_41868360",
+  "pmc": "PMC12999957",
+  "pmid": "41868360",
+  "year": "2026",
+  "first_author": "Luo",
+  "bytes": 163074,
+  "tools": [
+   "Centrifuge",
+   "centrifuge"
+  ],
+  "dataids": [],
+  "n_dataids": 0,
+  "inc_terms": [
+   "IncFIA",
+   "IncFIB",
+   "IncFIC",
+   "IncFII",
+   "IncI",
+   "IncN",
+   "IncQ1",
+   "IncU",
+   "IncW",
+   "IncX1",
+   "IncY"
+  ],
+  "n_inc_terms": 11,
+  "supp_mentions": 22,
+  "n_supp": 4,
+  "supplementary": [
+   "",
+   "",
+   "",
+   ""
+  ],
+  "doi": "10.1093/jac/dks505",
+  "title": "A hidden reservoir of antibiotic resistance genes: transferable plasmids in community air and wastewater",
+  "license": "This is an open-access article distributed under the terms of the  Creative Commons Attribution License (CC BY) . The us",
+  "has_replicon_typing": false,
+  "n_tables": 5,
+  "n_plasmid_mentions": 153,
+  "habitats": [
+   "ww",
+   "sediment",
+   "fresh",
+   "gut",
+   "clinical",
+   "animal",
+   "food",
+   "air"
+  ]
+ },
+ {
+  "tag": "Tumeo2026_41869816",
+  "pmc": "PMC13141825",
+  "pmid": "41869816",
+  "year": "2026",
+  "first_author": "Tumeo",
+  "bytes": 153338,
+  "tools": [
+   "MOB-recon",
+   "MOB-suite"
+  ],
+  "dataids": [
+   "10.5281/zenodo.18473520",
+   "PRJNA1128436",
+   "PRJNA1150505",
+   "PRJNA1209713",
+   "PRJNA641079"
+  ],
+  "n_dataids": 5,
+  "inc_terms": [],
+  "n_inc_terms": 0,
+  "supp_mentions": 10,
+  "n_supp": 2,
+  "supplementary": [
+   "Reviewer comments",
+   "10.1128/spectrum.02503-25.SuF1 OPEN PEER REVIEW reviewer-comments.pdf An accounting of the reviewer comments and feedback."
+  ],
+  "doi": "10.3389/fmicb.2021.790263",
+  "title": "Plasmidome, resistome, and virulence-associated gene characterization of Acinetobacter johnsonii in NASA cleanrooms and a clinical setting",
+  "license": "This is an open-access article distributed under the terms of the  Creative Commons Attribution 4.0 International licens",
+  "has_replicon_typing": false,
+  "n_tables": 1,
+  "n_plasmid_mentions": 23,
+  "habitats": [
+   "soil",
+   "fresh",
+   "marine",
+   "clinical",
+   "animal"
+  ]
+ },
+ {
+  "tag": "Shehla2026_41893692",
+  "pmc": "PMC13030266",
+  "pmid": "41893692",
+  "year": "2026",
+  "first_author": "Shehla",
+  "bytes": 199809,
+  "tools": [
+   "PlasmidFinder",
+   "Plasmidfinder"
+  ],
+  "dataids": [
+   "PRJNA1370018"
+  ],
+  "n_dataids": 1,
+  "inc_terms": [
+   "IncF",
+   "IncFIA",
+   "IncFIB",
+   "IncFIC",
+   "IncFII",
+   "IncI",
+   "IncI1",
+   "IncR",
+   "IncX1",
+   "IncY"
+  ],
+  "n_inc_terms": 10,
+  "supp_mentions": 9,
+  "n_supp": 1,
+  "supplementary": [
+   ""
+  ],
+  "doi": "10.1016/j.biotechadv.2024.108365",
+  "title": "Shotgun Metagenomics Reveals Microbial Diversity, Resistome, and Plasmidome in Dairy Cattle Feces",
+  "license": "Licensee MDPI, Basel, Switzerland. This article is an open access article distributed under the terms and conditions of ",
+  "has_replicon_typing": true,
+  "n_tables": 3,
+  "n_plasmid_mentions": 40,
+  "habitats": [
+   "ww",
+   "soil",
+   "fresh",
+   "plant",
+   "gut",
+   "clinical",
+   "animal",
+   "food",
+   "air"
+  ]
+ },
+ {
+  "tag": "Leroy2026_42001152",
+  "pmc": "PMC13227707",
+  "pmid": "42001152",
+  "year": "2026",
+  "first_author": "Leroy",
+  "bytes": 172246,
+  "tools": [
+   "geNomad",
+   "metaSpades"
+  ],
+  "dataids": [
+   "ERP183957",
+   "PRJEB102566"
+  ],
+  "n_dataids": 2,
+  "inc_terms": [],
+  "n_inc_terms": 0,
+  "supp_mentions": 15,
+  "n_supp": 10,
+  "supplementary": [
+   "Supplementary Material 1.",
+   "Supplementary Material 2.",
+   "Supplementary Material 3.",
+   "Supplementary Material 4.",
+   "Supplementary Material 5.",
+   "Supplementary Material 1."
+  ],
+  "doi": "10.1128/msphere.00785-21",
+  "title": "Microbiome and plasmidome shifts drive carbon, nitrogen, and greenhouse gas dynamics within transitioning permafrost",
+  "license": "Open Access  This article is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International",
+  "has_replicon_typing": false,
+  "n_tables": 2,
+  "n_plasmid_mentions": 83,
+  "habitats": [
+   "soil",
+   "sediment",
+   "fresh",
+   "marine",
+   "plant",
+   "clinical"
+  ]
+ },
+ {
+  "tag": "Fiamenghi2026_42014746",
+  "pmc": "PMC13100333",
+  "pmid": "42014746",
+  "year": "2026",
+  "first_author": "Fiamenghi",
+  "bytes": 6609,
+  "tools": [],
+  "dataids": [],
+  "n_dataids": 0,
+  "inc_terms": [],
+  "n_inc_terms": 0,
+  "supp_mentions": 0,
+  "n_supp": 0,
+  "supplementary": [],
+  "doi": "10.1038/s41467-026-71979-8",
+  "title": "Author Correction: A global soil plasmidome resource unveils functional and ecological roles of plasmids in soil microbiomes",
+  "license": "Open Access  This article is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International",
+  "has_replicon_typing": false,
+  "n_tables": 0,
+  "n_plasmid_mentions": 5,
+  "habitats": [
+   "soil"
+  ]
+ },
+ {
+  "tag": "Cummins2026_42030075",
+  "pmc": "PMC13108677",
+  "pmid": "42030075",
+  "year": "2026",
+  "first_author": "Cummins",
+  "bytes": 206456,
+  "tools": [
+   "MOB-suite",
+   "PlasmidFinder"
+  ],
+  "dataids": [],
+  "n_dataids": 0,
+  "inc_terms": [
+   "IncF"
+  ],
+  "n_inc_terms": 1,
+  "supp_mentions": 17,
+  "n_supp": 1,
+  "supplementary": [
+   "10.1099/mgen.0.001669 Uncited Supplementary Material 1."
+  ],
+  "doi": "10.7554/eLife.85302",
+  "title": "The Escherichia coli F plasmidome: an Australian perspective",
+  "license": "This is an open-access article distributed under the terms of the Creative Commons Attribution License.",
+  "has_replicon_typing": true,
+  "n_tables": 4,
+  "n_plasmid_mentions": 275,
+  "habitats": [
+   "fresh",
+   "gut",
+   "clinical",
+   "animal",
+   "food"
+  ]
+ },
+ {
+  "tag": "He2026_42058169",
+  "pmc": "PMC13123364",
+  "pmid": "42058169",
+  "year": "2026",
+  "first_author": "He",
+  "bytes": 157870,
+  "tools": [
+   "MOB-suite",
+   "MOB-typer",
+   "PlasmidFinder",
+   "mob-suite"
+  ],
+  "dataids": [
+   "PRJNA1441076"
+  ],
+  "n_dataids": 1,
+  "inc_terms": [
+   "IncF",
+   "IncFIA",
+   "IncFIB",
+   "IncFIC",
+   "IncFII",
+   "IncX3"
+  ],
+  "n_inc_terms": 6,
+  "supp_mentions": 6,
+  "n_supp": 1,
+  "supplementary": [
+   "Supplementary material Image 1"
+  ],
+  "doi": "10.1039/D0EW00387E",
+  "title": "Genomic characterization and global lineage–plasmid context of a bla NDM-5 -harboring Escherichia coli ST3014 isolate",
+  "license": "This is an open access article under the CC BY-NC license (http://creativecommons.org/licenses/by-nc/4.0/).",
+  "has_replicon_typing": true,
+  "n_tables": 0,
+  "n_plasmid_mentions": 160,
+  "habitats": [
+   "ww",
+   "soil",
+   "fresh",
+   "gut",
+   "clinical",
+   "animal",
+   "food"
+  ]
+ },
+ {
+  "tag": "Kovalchuk2026_42137809",
+  "pmc": "PMC13168089",
+  "pmid": "42137809",
+  "year": "2026",
+  "first_author": "Kovalchuk",
+  "bytes": 167606,
+  "tools": [
+   "PlasmidFinder"
+  ],
+  "dataids": [
+   "PRJNA1263478",
+   "PRJNA945360"
+  ],
+  "n_dataids": 2,
+  "inc_terms": [
+   "IncFIB",
+   "IncFII",
+   "IncHIB",
+   "IncL",
+   "IncM1",
+   "IncR"
+  ],
+  "n_inc_terms": 6,
+  "supp_mentions": 24,
+  "n_supp": 5,
+  "supplementary": [
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  "doi": "10.3389/fmicb.2025.1622352",
+  "title": "Hybrid plasmids: genetic diversity and hypervirulent phenotype of Klebsiella pneumoniae",
+  "license": "This is an open-access article distributed under the terms of the  Creative Commons Attribution License (CC BY) . The us",
+  "has_replicon_typing": true,
+  "n_tables": 4,
+  "n_plasmid_mentions": 117,
+  "habitats": [
+   "clinical",
+   "animal",
+   "food"
+  ]
+ },
+ {
+  "tag": "Ocejo2026_42163526",
+  "pmc": "PMC13239750",
+  "pmid": "42163526",
+  "year": "2026",
+  "first_author": "Ocejo",
+  "bytes": 141044,
+  "tools": [
+   "PlasFlow",
+   "PlasmidFinder"
+  ],
+  "dataids": [
+   "PRJEB104939"
+  ],
+  "n_dataids": 1,
+  "inc_terms": [
+   "IncB",
+   "IncC",
+   "IncF",
+   "IncH",
+   "IncHI2",
+   "IncI",
+   "IncP",
+   "IncR",
+   "IncX",
+   "IncY"
+  ],
+  "n_inc_terms": 10,
+  "supp_mentions": 1,
+  "n_supp": 4,
+  "supplementary": [
+   "Supporting File 1",
+   "Supporting File 2",
+   "Supporting File 1",
+   "Supporting File 2"
+  ],
+  "doi": "10.1089/MDR.2014.0201",
+  "title": "Emerging Dissemination of bla CTX‐M‐65 in Bovine E. coli in Spain Associated With IncHI2 Plasmids",
+  "license": "This is an open access article under the terms of the  http://creativecommons.org/licenses/by/4.0/  License, which permi",
+  "has_replicon_typing": true,
+  "n_tables": 1,
+  "n_plasmid_mentions": 100,
+  "habitats": [
+   "fresh",
+   "clinical",
+   "animal",
+   "food"
+  ]
+ },
+ {
+  "tag": "Miao2026_42184816",
+  "pmc": "PMC13240570",
+  "pmid": "42184816",
+  "year": "2026",
+  "first_author": "Miao",
+  "bytes": 149826,
+  "tools": [
+   "PlasFlow",
+   "centrifuge"
+  ],
+  "dataids": [
+   "10.6084/m9.figshare.29828483",
+   "PRJNA1463013"
+  ],
+  "n_dataids": 2,
+  "inc_terms": [],
+  "n_inc_terms": 0,
+  "supp_mentions": 3,
+  "n_supp": 2,
+  "supplementary": [
+   "Figure S1: Phylogenetic tree based on 16S rRNA gene sequences. Figure S2: Phylogenetic tree based on 31 house‐keeping genes. Figure S3: Average nucleotide identity (ANI)‐based heatmap of strain Xiangh",
+   "Table S1: Summary statistics of PacBio long reads from strain Xianghu001. Table S2: Read length distribution of PacBio long reads from strain Xianghu001. Table S3: Summary statistics of Illumina short"
+  ],
+  "doi": "10.1111/1758-2229.70366",
+  "title": "Complete Genome of an Alkali‐Resistant Rhizobium anhuiense Symbiont of Pea Reveals Species‐Specific Plasmid Fusion and Genomic Plasticity",
+  "license": "This is an open access article under the terms of the  http://creativecommons.org/licenses/by/4.0/  License, which permi",
+  "has_replicon_typing": false,
+  "n_tables": 4,
+  "n_plasmid_mentions": 91,
+  "habitats": [
+   "soil",
+   "fresh",
+   "plant",
+   "animal",
+   "air"
+  ]
+ },
+ {
+  "tag": "Mao2026_42294728",
+  "pmc": "PMC13340213",
+  "pmid": "42294728",
+  "year": "2026",
+  "first_author": "Mao",
+  "bytes": 166406,
+  "tools": [
+   "geNomad"
+  ],
+  "dataids": [],
+  "n_dataids": 0,
+  "inc_terms": [],
+  "n_inc_terms": 0,
+  "supp_mentions": 8,
+  "n_supp": 2,
+  "supplementary": [
+   "10.1128/spectrum.00460-26.SuF1 Supplemental figures spectrum.00460-26-s0001.docx Fig. S1 to S10.",
+   "10.1128/spectrum.00460-26.SuF2 Table S1 spectrum.00460-26-s0002.xlsx The number of biofilm-forming genes identified in this study and their function information."
+  ],
+  "doi": "10.1186/s13059-014-0550-8",
+  "title": "Biofilm-forming traits enrich the plasmid diversity and functional potential in particle-attached bacteria in coastal ecosystems",
+  "license": "This is an open-access article distributed under the terms of the  Creative Commons Attribution 4.0 International licens",
+  "has_replicon_typing": false,
+  "n_tables": 0,
+  "n_plasmid_mentions": 163,
+  "habitats": [
+   "fresh",
+   "marine"
+  ]
+ },
+ {
+  "tag": "Xu2026_42306594",
+  "pmc": "PMC13265652",
+  "pmid": "42306594",
+  "year": "2026",
+  "first_author": "Xu",
+  "bytes": 96169,
+  "tools": [
+   "PlasmidFinder"
+  ],
+  "dataids": [
+   "PRJNA1434333"
+  ],
+  "n_dataids": 1,
+  "inc_terms": [],
+  "n_inc_terms": 0,
+  "supp_mentions": 6,
+  "n_supp": 4,
+  "supplementary": [
+   "Supplementary Fig. S1 Average nucleotide identity analysis of Acinetobacter isolates recovered from imported beef cattle. Heatmap of average nucleotide identity (ANI) values comparing the 54 Acinetoba",
+   "Supplementary Table 1 Genomes collection used in this study.",
+   "Supplementary Fig. S1 Average nucleotide identity analysis of Acinetobacter isolates recovered from imported beef cattle. Heatmap of average nucleotide identity (ANI) values comparing the 54 Acinetoba",
+   "Supplementary Table 1 Genomes collection used in this study."
+  ],
+  "doi": "10.1038/s41598-025-15848-2",
+  "title": "Plasmid-borne mcr-4.3 in Acinetobacter nosocomialis recovered from imported beef cattle: Genomic characterization and one health implications",
+  "license": "This is an open access article under the CC BY-NC license (http://creativecommons.org/licenses/by-nc/4.0/).",
+  "has_replicon_typing": true,
+  "n_tables": 3,
+  "n_plasmid_mentions": 48,
+  "habitats": [
+   "ww",
+   "fresh",
+   "gut",
+   "clinical",
+   "animal",
+   "food"
+  ]
+ },
+ {
+  "tag": "Ma2026_42363049",
+  "pmc": "PMC13579767",
+  "pmid": "42363049",
+  "year": "2026",
+  "first_author": "Ma",
+  "bytes": 90422,
+  "tools": [],
+  "dataids": [
+   "PRJNA1378367"
+  ],
+  "n_dataids": 1,
+  "inc_terms": [
+   "IncN1",
+   "IncR"
+  ],
+  "n_inc_terms": 2,
+  "supp_mentions": 17,
+  "n_supp": 8,
+  "supplementary": [
+   "Supplementary Material 1.",
+   "Supplementary Material 2.",
+   "Supplementary Material 3.",
+   "Supplementary Material 4.",
+   "Supplementary Material 1.",
+   "Supplementary Material 2."
+  ],
+  "doi": "10.1038/s41467-022-34312-7",
+  "title": "Identification of IMP-8-carrying Comamonas thiooxydans strains from a diarrheal sample: genomic insights into plasmid-borne carbapenemase in an environmental bacterium",
+  "license": "Open Access  This article is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International",
+  "has_replicon_typing": false,
+  "n_tables": 2,
+  "n_plasmid_mentions": 55,
+  "habitats": [
+   "ww",
+   "soil",
+   "gut",
+   "clinical",
+   "food"
+  ]
+ },
+ {
+  "tag": "Bourles2026_42373753",
+  "pmc": "PMC13687108",
+  "pmid": "42373753",
+  "year": "2026",
+  "first_author": "Bourles",
+  "bytes": 195836,
+  "tools": [
+   "MOB-suite",
+   "mob-suite"
+  ],
+  "dataids": [
+   "PRJNA1146064"
+  ],
+  "n_dataids": 1,
+  "inc_terms": [
+   "IncC",
+   "IncLM",
+   "IncM",
+   "IncM2"
+  ],
+  "n_inc_terms": 4,
+  "supp_mentions": 14,
+  "n_supp": 5,
+  "supplementary": [
+   "Transparent Peer Review file",
+   "Supplementary Information",
+   "Description of Additional Supplementary Files",
+   "Supplementary Data 1",
+   "Supplementary Data 2"
+  ],
+  "doi": "10.1016/j.jhin.2025.11.020",
+  "title": "Systematic surveillance of Carbapenemase-producing Enterobacterales reveals persistent spread of IMP-4 IncM2 plasmids in New Caledonia",
+  "license": "Open Access  This article is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International",
+  "has_replicon_typing": false,
+  "n_tables": 4,
+  "n_plasmid_mentions": 98,
+  "habitats": [
+   "ww",
+   "gut",
+   "clinical"
+  ]
+ },
+ {
+  "tag": "Bandsode2026_42378013",
+  "pmc": "PMC13463825",
+  "pmid": "42378013",
+  "year": "2026",
+  "first_author": "Bandsode",
+  "bytes": 206982,
+  "tools": [
+   "PlasmidFinder"
+  ],
+  "dataids": [
+   "PRJNA1231798"
+  ],
+  "n_dataids": 1,
+  "inc_terms": [
+   "IncA",
+   "IncF",
+   "IncFIB",
+   "IncFII",
+   "IncHI2",
+   "IncI1"
+  ],
+  "n_inc_terms": 6,
+  "supp_mentions": 12,
+  "n_supp": 0,
+  "supplementary": [],
+  "doi": "10.1038/s41592-019-0686-2",
+  "title": "Global genomic surveillance of Salmonella in the environment: assessing virulence and antimicrobial resistance at scale",
+  "license": "This is an open-access article distributed under the terms of the  Creative Commons Attribution 4.0 International licens",
+  "has_replicon_typing": true,
+  "n_tables": 0,
+  "n_plasmid_mentions": 80,
+  "habitats": [
+   "ww",
+   "soil",
+   "fresh",
+   "gut",
+   "clinical",
+   "animal",
+   "food"
+  ]
+ },
+ {
+  "tag": "Duggett2026_42412100",
+  "pmc": "PMC13341076",
+  "pmid": "42412100",
+  "year": "2026",
+  "first_author": "Duggett",
+  "bytes": 188097,
+  "tools": [
+   "MOBSUITE"
+  ],
+  "dataids": [
+   "PRJEB34493",
+   "PRJEB67810",
+   "PRJEB89252"
+  ],
+  "n_dataids": 3,
+  "inc_terms": [
+   "IncF",
+   "IncFI",
+   "IncFII",
+   "IncI1",
+   "IncN",
+   "IncQ",
+   "IncX"
+  ],
+  "n_inc_terms": 7,
+  "supp_mentions": 12,
+  "n_supp": 1,
+  "supplementary": [
+   "10.1099/mgen.0.001775 Fig. S1."
+  ],
+  "doi": "10.1099/mic.0.2007/008649-0",
+  "title": "Stabilizing features of cefotaximase harbouring plasmids enable persistence in UK livestock",
+  "license": "This is an open-access article distributed under the terms of the Creative Commons Attribution License. This article was",
+  "has_replicon_typing": false,
+  "n_tables": 3,
+  "n_plasmid_mentions": 189,
+  "habitats": [
+   "fresh",
+   "plant",
+   "gut",
+   "clinical",
+   "animal",
+   "food"
+  ]
+ },
+ {
+  "tag": "Liu2026_42472019",
+  "pmc": "PMC13380176",
+  "pmid": "42472019",
+  "year": "2026",
+  "first_author": "Liu",
+  "bytes": 105787,
+  "tools": [
+   "MOB-recon",
+   "MOB-suite",
+   "PlasmidFinder"
+  ],
+  "dataids": [],
+  "n_dataids": 0,
+  "inc_terms": [
+   "IncA",
+   "IncC",
+   "IncF",
+   "IncX3"
+  ],
+  "n_inc_terms": 4,
+  "supp_mentions": 7,
+  "n_supp": 2,
+  "supplementary": [
+   "Supplementary material",
+   "Supplementary material"
+  ],
+  "doi": "10.1186/s12982-026-01721-8",
+  "title": "Global spread of carbapenem-resistant Providencia driven by high-risk lineages and plasmid co-evolution",
+  "license": "This is an open access article under the CC BY-NC-ND license (http://creativecommons.org/licenses/by-nc-nd/4.0/).",
+  "has_replicon_typing": true,
+  "n_tables": 0,
+  "n_plasmid_mentions": 74,
+  "habitats": [
+   "ww",
+   "fresh",
+   "plant",
+   "clinical",
+   "animal",
+   "food"
+  ]
+ },
+ {
+  "tag": "Dahal2026_42519694",
+  "pmc": "PMC13381706",
+  "pmid": "42519694",
+  "year": "2026",
+  "first_author": "Dahal",
+  "bytes": 240882,
+  "tools": [
+   "PlasmidFinder",
+   "Plasmidfinder"
+  ],
+  "dataids": [],
+  "n_dataids": 0,
+  "inc_terms": [
+   "IncU"
+  ],
+  "n_inc_terms": 1,
+  "supp_mentions": 4,
+  "n_supp": 0,
+  "supplementary": [],
+  "doi": "10.1046/j.1365-2958.1997.4861849.x",
+  "title": "Characterization of the conjugative modules of the pRAS4 plasmid of Aeromonas salmonicida reveals an environmental lineage",
+  "license": "This is an open-access article distributed under the terms of the  Creative Commons Attribution License (CC BY) . The us",
+  "has_replicon_typing": true,
+  "n_tables": 10,
+  "n_plasmid_mentions": 174,
+  "habitats": [
+   "sediment",
+   "fresh",
+   "clinical",
+   "animal"
+  ]
+ },
+ {
+  "tag": "MendozaGuido2026_42853601",
+  "pmc": "PMC13652355",
+  "pmid": "42853601",
+  "year": "2026",
+  "first_author": "Mendoza-Guido",
+  "bytes": 117383,
+  "tools": [
+   "COPLA",
+   "MOB-recon",
+   "MOB-suite",
+   "MOB-typer",
+   "PlasFlow",
+   "PlasmidFinder",
+   "Platon",
+   "geNomad",
+   "recall"
+  ],
+  "dataids": [],
+  "n_dataids": 0,
+  "inc_terms": [],
+  "n_inc_terms": 0,
+  "supp_mentions": 0,
+  "n_supp": 0,
+  "supplementary": [],
+  "doi": "10.1038/s41467-020-16282-w",
+  "title": "Plasmidomics: studying plasmids as ecological entities beyond their hosts",
+  "license": "This is an open-access article distributed under the terms of the Creative Commons Attribution License. This article was",
+  "has_replicon_typing": true,
+  "n_tables": 2,
+  "n_plasmid_mentions": 263,
+  "habitats": [
+   "fresh",
+   "gut"
+  ]
+ },
+ {
+  "tag": "Martino2026_42898562",
+  "pmc": "PMC13678220",
+  "pmid": "42898562",
+  "year": "2026",
+  "first_author": "Martino",
+  "bytes": 104271,
+  "tools": [
+   "MOB-suite"
+  ],
+  "dataids": [
+   "PRJNA1140135"
+  ],
+  "n_dataids": 1,
+  "inc_terms": [
+   "IncC",
+   "IncF",
+   "IncFIA",
+   "IncFIB",
+   "IncFII",
+   "IncP6",
+   "IncR"
+  ],
+  "n_inc_terms": 7,
+  "supp_mentions": 12,
+  "n_supp": 1,
+  "supplementary": [
+   "ofag663_Supplementary_Data"
+  ],
+  "doi": "10.5281/zenodo.20548567",
+  "title": "New Delhi Metallo-β-Lactamase Plasmidomes of Intensive Care Unit Clinical and Environmental Enterobacterales Isolates",
+  "license": "This is an Open Access article distributed under the terms of the Creative Commons Attribution-NonCommercial-NoDerivs li",
+  "has_replicon_typing": false,
+  "n_tables": 0,
+  "n_plasmid_mentions": 170,
+  "habitats": [
+   "clinical"
+  ]
+ },
+ {
+  "tag": "Mahazu2026_43090181",
+  "pmc": "PMC13799878",
+  "pmid": "43090181",
+  "year": "2026",
+  "first_author": "Mahazu",
+  "bytes": 111367,
+  "tools": [
+   "MOB-Suite",
+   "MOB-suite"
+  ],
+  "dataids": [
+   "PRJNA473419"
+  ],
+  "n_dataids": 1,
+  "inc_terms": [],
+  "n_inc_terms": 0,
+  "supp_mentions": 9,
+  "n_supp": 2,
+  "supplementary": [
+   "",
+   ""
+  ],
+  "doi": "10.1093/nar/gkae268",
+  "title": "Distinct Plasmid and Chromosomal Contexts of bla NDM-1 in Two Acinetobacter baumannii Isolates Recovered from Hospital Wastewater in Western Ghana",
+  "license": "Licensee MDPI, Basel, Switzerland. This article is an open access article distributed under the terms and conditions of ",
+  "has_replicon_typing": false,
+  "n_tables": 2,
+  "n_plasmid_mentions": 20,
+  "habitats": [
+   "ww",
+   "soil",
+   "fresh",
+   "clinical",
+   "animal",
+   "food"
+  ]
+ },
+ {
+  "tag": "Lebreton2026_43127509",
+  "pmc": "PMC13832031",
+  "pmid": "43127509",
+  "year": "2026",
+  "first_author": "Lebreton",
+  "bytes": 165672,
+  "tools": [
+   "PlasmidFinder",
+   "centrifuge"
+  ],
+  "dataids": [
+   "PRJNA1090910",
+   "PRJNA1101874",
+   "PRJNA1116075",
+   "PRJNA1162747",
+   "PRJNA1234112",
+   "PRJNA1281664",
+   "PRJNA1300419",
+   "PRJNA1310522",
+   "PRJNA1354878",
+   "PRJNA1446065"
+  ],
+  "n_dataids": 10,
+  "inc_terms": [
+   "IncFIB",
+   "IncFII",
+   "IncHI2",
+   "IncL",
+   "IncX3"
+  ],
+  "n_inc_terms": 5,
+  "supp_mentions": 24,
+  "n_supp": 8,
+  "supplementary": [
+   "Supplementary Material 1: Additional File 7: Fig. S1 - Phylogenetic analysis of clinical and environmental isolates of A. baumannii . Additional File 8: Fig. S2 - Phylogenetic analysis of clinical and",
+   "Supplementary Material 2: Additional File 1: Table S1 - Metadata for 127 environmental swabs.",
+   "Supplementary Material 3: Additional File 2: Table S2 - Species identification for 280 environmental isolates.",
+   "Supplementary Material 4: Additional File 3: Table S3 - Molecular typing and AMR genes for 194 sequenced environmental isolates.",
+   "Supplementary Material 5: Additional File 4: Table S4 - Metadata for 661 comparator clinical isolates.",
+   "Supplementary Material 6: Additional File 5: Table S5 - Plasmidome analysis of representative ESBL and CPOs."
+  ],
+  "doi": "10.1001/jamasurg.2015.3104",
+  "title": "Tracing the origins of multidrug resistant bacteria in Ukraine",
+  "license": "Open Access  This article is licensed under a Creative Commons Attribution 4.0 International License, which permits use,",
+  "has_replicon_typing": true,
+  "n_tables": 0,
+  "n_plasmid_mentions": 28,
+  "habitats": [
+   "soil",
+   "plant",
+   "clinical"
+  ]
+ },
+ {
+  "tag": "Ejikeugwu2026_43155769",
+  "pmc": "PMC13849637",
+  "pmid": "43155769",
+  "year": "2026",
+  "first_author": "Ejikeugwu",
+  "bytes": 258864,
+  "tools": [
+   "MOB-Recon",
+   "MOB-suite",
+   "PlasmidFinder"
+  ],
+  "dataids": [
+   "PRJNA1293944"
+  ],
+  "n_dataids": 1,
+  "inc_terms": [
+   "IncF"
+  ],
+  "n_inc_terms": 1,
+  "supp_mentions": 14,
+  "n_supp": 2,
+  "supplementary": [
+   "Supplementary Material 1.",
+   "Supplementary Material 2."
+  ],
+  "doi": "10.2903/j.efsa.2021.6651",
+  "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+  "license": "Open Access  This article is licensed under a Creative Commons Attribution 4.0 International License, which permits use,",
+  "has_replicon_typing": true,
+  "n_tables": 4,
+  "n_plasmid_mentions": 68,
+  "habitats": [
+   "soil",
+   "fresh",
+   "plant",
+   "gut",
+   "clinical",
+   "animal",
+   "food"
+  ]
+ },
+ {
+  "tag": "Pardeshi2026_43195104",
+  "pmc": "PMC13870095",
+  "pmid": "43195104",
+  "year": "2026",
+  "first_author": "Pardeshi",
+  "bytes": 207141,
+  "tools": [
+   "MOB-suite",
+   "PlasmidFinder"
+  ],
+  "dataids": [
+   "PRJNA1356725"
+  ],
+  "n_dataids": 1,
+  "inc_terms": [
+   "IncFIA",
+   "IncFIB",
+   "IncFII",
+   "IncR",
+   "IncX3"
+  ],
+  "n_inc_terms": 5,
+  "supp_mentions": 22,
+  "n_supp": 2,
+  "supplementary": [
+   "",
+   ""
+  ],
+  "doi": "10.3389/fmicb.2023.1179966",
+  "title": "Long-read whole-genome sequencing reveals antimicrobial resistance, virulence determinants, plasmid architechture and pangenome diversity in extensively drug-resistant Klebsiella pneumoniae",
+  "license": "This is an open-access article distributed under the terms of the  Creative Commons Attribution License (CC BY) . The us",
+  "has_replicon_typing": true,
+  "n_tables": 2,
+  "n_plasmid_mentions": 107,
+  "habitats": [
+   "fresh",
+   "clinical"
+  ]
  }
 ]
