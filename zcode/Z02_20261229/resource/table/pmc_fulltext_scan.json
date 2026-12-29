@@ -1,0 +1,150 @@
+[
+ {
+  "tag": "FragaPampin2025_Vibrionaceae_replicon",
+  "pmc": "PMC7498323",
+  "bytes": 156638,
+  "tools": [
+   "centrifuge"
+  ],
+  "dataids": [
+   "Bioproject",
+   "PRJNA602297",
+   "SAMN13887703",
+   "SAMN13887713",
+   "SAMN13887834",
+   "SAMN13887835",
+   "SAMN13910572"
+  ],
+  "inc_terms": [
+   "IncA",
+   "IncC",
+   "IncN",
+   "IncP",
+   "IncT",
+   "IncW"
+  ],
+  "n_inc_terms": 6,
+  "supp_mentions": 13,
+  "doi": "10.1093/nar/gkaa518",
+  "title": "IncC conjugative plasmids and SXT/R391 elements repair double-strand breaks caused by CRISPR–Cas during conjugation",
+  "license": "This is an Open Access article distributed under the terms of the Creative Commons Attribution Non-Commercial License (<"
+ },
+ {
+  "tag": "Winkler2026_Kp_OneHealth_plasmids",
+  "pmc": "PMC6764390",
+  "bytes": 292658,
+  "tools": [],
+  "dataids": [],
+  "inc_terms": [
+   "IncA",
+   "IncFK2"
+  ],
+  "n_inc_terms": 2,
+  "supp_mentions": 4,
+  "doi": "10.3389/fmicb.2019.02182",
+  "title": "Small <italic toggle=\"yes\">Klebsiella pneumoniae</italic> Plasmids: Neglected Contributors to Antibiotic Resistance",
+  "license": "This is an open-access article distributed under the terms of the Creative Commons Attribution License (CC BY). The use,"
+ },
+ {
+  "tag": "Cummins2026_Ecoli_F_plasmidome",
+  "pmc": "PMC10703447",
+  "bytes": 224283,
+  "tools": [
+   "COPLA",
+   "MOB-suite",
+   "PlasmidFinder",
+   "plasmidfinder"
+  ],
+  "dataids": [
+   "BioProject",
+   "Figshare",
+   "PRJNA604975",
+   "PRJNA605147",
+   "figshare"
+  ],
+  "inc_terms": [
+   "IncA",
+   "IncX3"
+  ],
+  "n_inc_terms": 2,
+  "supp_mentions": 12,
+  "doi": "10.7554/eLife.85302",
+  "title": "Enterobacterales plasmid sharing amongst human bloodstream infections, livestock, wastewater, and waterway niches in Oxfordshire, UK",
+  "license": "This article is distributed under the terms of the <ext-link xmlns:xlink=\"http://www.w3.org/1999/xlink\" xlink:href=\"http"
+ },
+ {
+  "tag": "Mao2026_particle_attached_plasmid_diversity",
+  "pmc": "PMC4302049",
+  "bytes": 233850,
+  "tools": [],
+  "dataids": [
+   "SRP001540",
+   "SRP004777"
+  ],
+  "inc_terms": [],
+  "n_inc_terms": 0,
+  "supp_mentions": 3,
+  "doi": "10.1186/s13059-014-0550-8",
+  "title": "Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2",
+  "license": "This is an Open Access article distributed under the terms of the Creative Commons Attribution License (<ext-link xmlns:"
+ },
+ {
+  "tag": "Debroas2025_global_metaplasmidome",
+  "pmc": "PMC2803857",
+  "bytes": 65450,
+  "tools": [],
+  "dataids": [],
+  "inc_terms": [],
+  "n_inc_terms": 0,
+  "supp_mentions": 3,
+  "doi": "10.1186/1471-2105-10-421",
+  "title": "BLAST+: architecture and applications",
+  "license": "This is an Open Access article distributed under the terms of the Creative Commons Attribution License (<ext-link xmlns:"
+ },
+ {
+  "tag": "Zagui2026_related_CPE_wastewater_Brazil_PMC6986851",
+  "pmc": "PMC6986851",
+  "bytes": 104777,
+  "tools": [],
+  "dataids": [
+   "ERR1541319",
+   "figshare"
+  ],
+  "inc_terms": [
+   "IncFIB"
+  ],
+  "n_inc_terms": 1,
+  "supp_mentions": 10,
+  "doi": "10.3201/eid2602.190594",
+  "title": "Novel Subclone of Carbapenem-Resistant <italic>Klebsiella pneumoniae</italic> Sequence Type 11 with Enhanced Virulence and Transmissibility, China",
+  "license": "This is a publication of the U.S. Government. This publication is in the public domain and is therefore without copyrigh"
+ },
+ {
+  "tag": "Hwang2026_longread_ww_resistome",
+  "pmc": "PMC12853721",
+  "bytes": 204313,
+  "tools": [
+   "GeNomad",
+   "MOB-suite",
+   "MetaPlasmid",
+   "PlasmidVerify",
+   "SCAPP",
+   "Scapp",
+   "centrifuge",
+   "geNomad",
+   "genomad",
+   "plasmidVerify"
+  ],
+  "dataids": [
+   "10.5281/zenodo.14883504",
+   "BioProject",
+   "PRJEB85938"
+  ],
+  "inc_terms": [],
+  "n_inc_terms": 0,
+  "supp_mentions": 44,
+  "doi": "10.1186/s40168-025-02297-2",
+  "title": "Plasmids as persistent genetic reservoirs of bacterial defense systems in wastewater treatment",
+  "license": "<bold>Open Access</bold> This article is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 I"
+ }
+]

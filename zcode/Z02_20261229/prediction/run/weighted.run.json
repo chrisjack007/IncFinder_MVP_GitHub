@@ -1,0 +1,77 @@
+{
+  "run_id": "Z02S96_uniq_weighted_20261229T140455Z-W-00fa82ce-b8ee-4ab4-aba6-6e095bd20517",
+  "state": "COMPLETE",
+  "mode": "weighted",
+  "counts": {
+    "R": 61,
+    "M": 559,
+    "N": 557,
+    "G": 522,
+    "V": 522,
+    "failed_units": 0
+  },
+  "records": {
+    "predicted": 59,
+    "skipped": 2,
+    "unscoreable": 0,
+    "incomplete": 0,
+    "failed": 0
+  },
+  "code": {
+    "__init__.py": "d39e39a2ed31a536ed08688a9296e34e6fe1acd4575a55cf886b2eccd8d2e8e6",
+    "__main__.py": "60138758c0d8cf7c95b3b9746b2980fc5b5efa16538e8446c99cafa6da19fc2e",
+    "identity.tsv": "eb30a1393ed7369a611ccee6c0454d081d2ebe20d8d9f20b7bfeb120f31f7754",
+    "installation.py": "3950437a8c97ab94043c34f7c3bc80fd36d6e2e7a90a44d58010ef146feb3288",
+    "models.py": "7b7d813c77647d5b64e8190213bdb79a33787b8a0742512f70fa05acffe20839",
+    "pipeline.py": "796e9d2066b62d3c4459ad67dbea0949a962a749fabf4942def98b8b527fd958",
+    "reader.py": "2de28d6253de786465b2c55211087c9531b6dc3932d1dfffef6ea866ab38a254",
+    "rules.py": "35116697e37e820488f3008d5e09b98c17456f69d98febaf826b1bc97bbf8aef",
+    "table.py": "06547409d5fcff48de6cf78a61199eb941e95d7439c0a27f0ebdbae7ec588103"
+  },
+  "input_sha256": "db2fa339864945e86f60ed0a2c4ac8b6f646d9c6fa86657725a95e9f5dc8f68d",
+  "python": "3.12.15",
+  "model": {
+    "identity": "eb30a1393ed7369a611ccee6c0454d081d2ebe20d8d9f20b7bfeb120f31f7754",
+    "device": "cuda",
+    "packages": {
+      "torch": "2.11.0+cu126",
+      "transformers": "4.57.6",
+      "joblib": "1.5.3",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "tokenizers": "0.22.2",
+      "safetensors": "0.7.0",
+      "scikit-learn": "1.9.0"
+    },
+    "seconds": {
+      "check": 100.4839785862714,
+      "encoder_load": 6.985712742432952,
+      "encode": 294.00519251450896,
+      "rf1_load": 4.533697994425893,
+      "rf1_compute": 0.633225018158555,
+      "rf2_load": 34.94221821986139,
+      "rf2_compute": 0.8592571243643761
+    },
+    "threads": 4,
+    "gpu_bytes": 3636980224
+  },
+  "seconds": {
+    "prepare": 0.1133880652487278,
+    "compute": 445.30689061805606,
+    "write": 0.14514249376952648
+  },
+  "files": {
+    "details/records.jsonl": "d33baf12b738ebf55eadea905febc6c33ab256aee7ae8cd763def8fe1f8002cf",
+    "sequence_results.csv": "e9fee801eee36c6feb88686bf3d9971828e89611a28fbe771a4d99bfb3e20a73",
+    "details/features.npy": "52458f0d24a2f9e81086a4abe874aa01463adb81873e3b568b2226badf59a37f",
+    "details/probabilities.npy": "bf8d19405fbb0e90eff945119ec5cb043ad051e58875d927f49ee958d00d27ed"
+  },
+  "settings": {
+    "device": "cuda",
+    "batch_size": 1,
+    "max_batch_bases": 10112,
+    "threads": 4,
+    "rf_block": 512,
+    "config_sha256": "9907e42ad27fb4e3d89749de2dc36b66d8a819d8a62a35e2841b3b2189f042b2"
+  }
+}

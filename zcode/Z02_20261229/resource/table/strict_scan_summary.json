@@ -1,0 +1,21 @@
+{
+ "records": 525,
+ "strict_n": 96,
+ "inc_def_n": 94,
+ "inc_note_n": 0,
+ "inc_comment_n": 6,
+ "tool_comment_n": 0,
+ "product_only_n": 95,
+ "bioproject_n": 469,
+ "pubmed_n": 26,
+ "strict_with_bioproject": 65,
+ "strict_with_pubmed": 0,
+ "all_n_bioprojects": 108,
+ "all_bioprojects_ge5": 20,
+ "all_bioprojects_ge5_multi_inc": 2,
+ "all_bioprojects_ge5_multi_src": 7,
+ "strict_n_bioprojects": 4,
+ "strict_bioprojects_ge5": 2,
+ "strict_bioprojects_ge5_multi_inc": 2,
+ "strict_bioprojects_ge5_multi_src": 2
+}

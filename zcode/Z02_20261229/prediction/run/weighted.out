@@ -1,0 +1,5 @@
+交付完成  模式 weighted  输入 61 条  计算单位 557 个
+NTv3 编码 CUDA，RF 一级 CPU，RF 二级 522 个单位
+已预测 59  跳过 2  无法评分 0  失败 0  不完整 0
+主表  <GX 批次根>/Prediction_zcode_Z02_20261229/04_run/Z02S96_weighted_1/Z02S96_uniq_weighted_20261229T140455Z-W-00fa82ce-b8ee-4ab4-aba6-6e095bd20517/sequence_results.csv
+回执  <GX 批次根>/Prediction_zcode_Z02_20261229/04_run/Z02S96_weighted_1/receipts/Z02S96_uniq_weighted_20261229T140455Z-W-00fa82ce-b8ee-4ab4-aba6-6e095bd20517.sha256

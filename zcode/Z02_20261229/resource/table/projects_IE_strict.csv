@@ -1,0 +1,6 @@
+﻿bioproject,n_records,total_bp,n_complete,organisms,inc_types,n_inc_types,isolation_sources,n_isolation_sources,geo,pubmed,tool_comment
+PRJNA224116,60,4959481,32,Escherichia coli(34) | Klebsiella pneumoniae(10) | Escherichia coli O157:H7(9),IncFIB(12) | IncFIA(11) | IncFII(9) | IncN(8) | IncF(6) | IncFIC(6) | IncI(3) | IncQ(2),21,feces(10) | Hospital wastewater(6) | cecal(5) | Urban wastewater(4) | Meat(3) | urban sewage(3),10,United Kingdom(13) | Brazil: Ribeirao Preto(10) | Canada: Quebec(9) | China(4),,0
+(no BioProject),31,3417412,30,Escherichia coli(27) | uncultured bacterium(2) | Citrobacter portucalensis(1),IncFIA(8) | IncF(6) | IncN(6) | IncFIC(6) | IncFII(5) | IncFIB(5) | IncX1(3) | IncI(3),13,cecal(5) | Meat(3) | feces(2) | hospital sewage water(2) | Caecal(1),5,United Kingdom(9) | Czechia(2) | China(1),,0
+PRJNA1283607,3,183819,3,Klebsiella ornithinolytica(3),IncFII(pBK30683)(1) | IncFIA(HI1)(1) | IncFII(1),3,urban sewage(3),1,China(3),,0
+PRJNA1096835,1,158031,1,Escherichia coli(1),IncF(1),1,,0,Hong Kong(1),,0
+PRJNA1293944,1,147754,1,Escherichia coli(1),IncF(1),1,Poultry farm(1),1,Nigeria(1),,0

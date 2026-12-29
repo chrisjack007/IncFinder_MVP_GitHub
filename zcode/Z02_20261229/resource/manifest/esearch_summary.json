@@ -1,0 +1,13 @@
+{
+ "Q1_plasmid_INC_ENV": {
+  "count": 525,
+  "n_ids": 525,
+  "term": "plasmid[Title] AND (\"IncFII\" OR \"IncFIB\" OR \"IncFIA\" OR \"IncFIC\" OR \"IncX3\" OR \"IncX1\" OR \"IncN\" OR \"IncHI2\" OR \"IncHI1\" OR \"IncI\" OR \"IncP\" OR \"IncK\" OR \"IncQ\" OR \"IncL\" OR \"IncR\" OR \"IncU\" OR \"IncY\" OR \"IncC\" OR \"Inc18\" OR \"IncB/O\" OR \"IncF\" OR \"IncA/C\" OR \"IncT\" OR \"IncW\" OR \"MOB-SUITE\" OR \"MOB_SUITE\" OR \"PlasmidFinder\" OR \"incompatibility group\" OR \"Inc group\" OR \"replicon typing\" OR \"relaxase typing\") AND (soil[All Fields] OR wastewater[All Fields] OR sewage[All Fields] OR sludge[All Fields] OR sediment[All Fields] OR rhizosphere[All Fields] OR river[All Fields] OR lake[All Fields] OR marine[All Fields] OR estuary[All Fields] OR seawater[All Fields] OR groundwater[All Fields] OR freshwater[All Fields] OR manure[All Fields] OR compost[All Fields] OR farm[All Fields] OR aquaculture[All Fields] OR environmental sample[All Fields] OR activated sludge[All Fields] OR bioreactor[All Fields] OR landfill[All Fields] OR wetland[All Fields] OR phyllosphere[All Fields] OR root[All Fields] OR plant[All Fields] OR vegetable[All Fields] OR food[All Fields] OR animal feces[All Fields] OR chicken[All Fields] OR pig[All Fields] OR cattle[All Fields] OR diarrhea[All Fields]) AND (\"2025/01/01\"[PDAT]:\"3000\"[PDAT])"
+ },
+ "Q2_complete_INC_ENV": {
+  "count": 432,
+  "n_ids": 432,
+  "term": "\"complete sequence\"[Title] AND plasmid[Title] AND (\"IncFII\" OR \"IncFIB\" OR \"IncFIA\" OR \"IncFIC\" OR \"IncX3\" OR \"IncX1\" OR \"IncN\" OR \"IncHI2\" OR \"IncHI1\" OR \"IncI\" OR \"IncP\" OR \"IncK\" OR \"IncQ\" OR \"IncL\" OR \"IncR\" OR \"IncU\" OR \"IncY\" OR \"IncC\" OR \"Inc18\" OR \"IncB/O\" OR \"IncF\" OR \"IncA/C\" OR \"IncT\" OR \"IncW\" OR \"MOB-SUITE\" OR \"MOB_SUITE\" OR \"PlasmidFinder\" OR \"incompatibility group\" OR \"Inc group\" OR \"replicon typing\" OR \"relaxase typing\") AND (soil[All Fields] OR wastewater[All Fields] OR sewage[All Fields] OR sludge[All Fields] OR sediment[All Fields] OR rhizosphere[All Fields] OR river[All Fields] OR lake[All Fields] OR marine[All Fields] OR estuary[All Fields] OR seawater[All Fields] OR groundwater[All Fields] OR freshwater[All Fields] OR manure[All Fields] OR compost[All Fields] OR farm[All Fields] OR aquaculture[All Fields] OR environmental sample[All Fields] OR activated sludge[All Fields] OR bioreactor[All Fields] OR landfill[All Fields] OR wetland[All Fields] OR phyllosphere[All Fields] OR root[All Fields] OR plant[All Fields] OR vegetable[All Fields] OR food[All Fields] OR animal feces[All Fields] OR chicken[All Fields] OR pig[All Fields] OR cattle[All Fields] OR diarrhea[All Fields]) AND (\"2025/01/01\"[PDAT]:\"3000\"[PDAT])"
+ },
+ "union": 525
+}

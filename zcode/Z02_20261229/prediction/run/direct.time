@@ -1,0 +1,23 @@
+	Command being timed: "<P5.8 安装层>/env/bin/incfinder predict --input <GX 批次根>/Prediction_zcode_Z02_20261229/02_input/Z02S96_uniq.fasta --mode direct --out-dir <GX 批次根>/Prediction_zcode_Z02_20261229/04_run/Z02S96_direct_1"
+	User time (seconds): 110.16
+	System time (seconds): 34.68
+	Percent of CPU this job got: 96%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:30.88
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 45932536
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 9
+	Minor (reclaiming a frame) page faults: 6555434
+	Voluntary context switches: 1702
+	Involuntary context switches: 1300
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 280
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
