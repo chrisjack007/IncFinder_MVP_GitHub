@@ -1,0 +1,111 @@
+﻿bioproject,n_records,total_bp,n_complete,organisms,inc_types,n_inc_types,isolation_sources,n_isolation_sources,geo,pubmed,tool_comment
+PRJNA224116,157,16054468,87,Escherichia coli(69) | Klebsiella pneumoniae(41) | Escherichia coli O157:H7(9),IncFIB(12) | IncFIA(11) | IncFII(9) | IncN(8) | IncF(6) | IncFIC(6) | IncI(3) | IncQ(2),21,feces(14) | vegetable(11) | Feces [UBERON:0001988](11) | blood(10) | Hospital wastewater(6) | cecal(5),43,United Kingdom(13) | China: Guangzhou(12) | Canada(11) | Hong Kong(10),38812694; 40152918; 38391580; 26516406; 26467299,0
+(no BioProject),56,5918289,53,Escherichia coli(49) | uncultured bacterium(3) | Salmonella enterica(1),IncFIA(8) | IncF(6) | IncN(6) | IncFIC(6) | IncFII(5) | IncFIB(5) | IncX1(3) | IncI(3),13,swine(8) | Wastewater(6) | cecal(5) | Meat(3) | hospital sewage water(3) | Broiler farm(2),10,United Kingdom(9) | China(8) | China: Ya'an(8) | Spain(3),,0
+PRJNA288601,32,4764642,32,Escherichia coli(16) | Klebsiella pneumoniae(10) | Citrobacter freundii(2),,0,urine(14) | Wound/Abscess(6) | Rectal Swab(5) | blood(3) | other(2) | Tracheal Aspirate/Wash(2),6,USA(32),,0
+PRJNA1117783,19,2566868,19,Escherichia coli(19),,0,,0,South Africa(19),40503796,0
+PRJDB35713,15,1625467,15,Escherichia coli(15),,0,human fecal sample(15),1,Japan(15),,0
+PRJNA1019970,11,594833,10,Escherichia coli(11),,0,vegetable(11),1,China: Guangzhou(11),,0
+PRJNA1253714,9,873920,9,Escherichia coli(9),,0,"Water sample from the Juan Diaz River(6) | Raw wastewater influent sample from the
+(3)",2,Panama: Panama(9),,0
+PRJNA1224596,8,1140426,8,Klebsiella michiganensis(2) | Klebsiella quasipneumoniae subsp. quasipneumoniae(2) | Klebsiella pneumoniae(2),,0,milk(8),1,Switzerland(8),,0
+PRJNA878811,8,1199026,8,Citrobacter freundii(8),,0,urine(5) | Wound/Abscess(2) | wound(1),3,USA(8),,0
+PRJDB37671,7,792588,6,Escherichia coli(7),,0,,0,Japan(7),,0
+PRJDB42523,7,756622,7,Escherichia coli(7),,0,River water(7),1,Japan:Gifu(7),,0
+PRJNA1187009,7,1070742,0,Escherichia coli(7),,0,feces(7),1,Canada: Sainte-Anne-de-Bellevu(7),,0
+PRJNA727734,7,718504,7,uncultured bacterium(7),,0,sea water(3) | filtered BH water(1) | filtered water(1) | water harbour(1) | salt water(1),5,Norway: Bergen(7),,0
+PRJNA1137921,6,356231,1,Salmonella enterica(6),,0,"chicken feces, surface swabs and water(6)",1,Kenya: Nairobi(6),,0
+PRJNA1223317,6,689362,6,Escherichia coli(6),,0,rabbit farm(6),1,China: Sichuan(6),,0
+PRJNA1257070,6,735229,6,Escherichia coli(6),,0,,0,China: Zhejiang(6),,0
+PRJNA933947,6,971461,6,Klebsiella ornithinolytica(4) | Klebsiella pneumoniae(2),,0,Chicken cloacal swab(3) | Duck cloacal swab(2) | cloacal swab(1),3,China: Qingdao(4) | China: Heze(2),,0
+PRJDB18607,5,600775,5,Escherichia coli(5),,0,chicken meat(5),1,Viet Nam: Ho Chi Minh(5),39827751,0
+PRJNA1062294,5,566828,5,Escherichia coli(5),,0,anal swab(5),1,China: Shaanxi(5),39426540,0
+PRJNA1165690,5,846983,5,Escherichia coli(2) | Klebsiella sp. KOS9(2) | Pseudomonas veronii(1),,0,,0,Russia: Moscow(5),,0
+PRJDB17425,4,534465,4,Pantoea sp. X-Soil-ISGK-355(1) | Pantoea sp. X-Soil-ISGK-275(1) | Pantoea sp. X-Soil-ISGK-421(1),,0,Soil SB55(1) | Soil SB16(1) | Soil SB87(1) | Soil(1),4,"Japan:Okinawa, Ishigaki Is.(3) | Japan:Okinawa, Miyako Is.(1)",,0
+PRJDB42792,4,440760,4,Salmonella enterica(4),,0,Chicken meat(4),1,Japan(4),,0
+PRJNA1120191,4,699098,4,Escherichia coli(4),,0,dairy farm environment(4),1,China: Gansu(4),,0
+PRJNA1145988,4,395121,4,Escherichia fergusonii(4),,0,chicken(4),1,China:Zhejiang(4),,0
+PRJNA1216268,4,456268,4,Klebsiella pneumoniae(2) | Klebsiella quasipneumoniae subsp. similipneumoniae(1) | Serratia nevei(1),,0,Sewage treatment plant(4),1,Brazil: Sao Paulo(2) | Brazil: Barueri(1) | Brazil: Sao Bernardo do Campo(1),,0
+PRJNA799063,4,450942,4,Escherichia coli(2) | Klebsiella variicola(1) | Klebsiella oxytoca(1),,0,wastewater(4),1,USA: Utah(4),,0
+PRJNA1232944,3,141734,3,Xanthomonas citri pv. malvacearum(3),,0,infected plant(3),1,Australia:New South Wales(2) | Australia:Western Australia(1),,0
+PRJNA1283607,3,183819,3,Klebsiella ornithinolytica(3),IncFII(pBK30683)(1) | IncFIA(HI1)(1) | IncFII(1),3,urban sewage(3),1,China(3),,0
+PRJNA1294593,3,284781,3,Salmonella enterica subsp. enterica serovar Typhim(3),,0,food(3),1,Italy(3),,0
+PRJNA736395,3,272517,3,Escherichia coli O111:H8(3),,0,cattle(3),1,USA: Ohio(2) | USA: Colorado(1),,0
+PRJNA932592,3,239388,3,Cupriavidus sp. E1SS-2(1) | Cupriavidus sp. C3SS-1(1) | Cupriavidus sp. C1SS-2L(1),,0,rice paddy soil(3),1,"Viet Nam: My Xuyen, Soc Trang(3)",,0
+PRJDB17431,2,216358,2,Escherichia coli(2),,0,feces(2),1,Japan:Osaka(2),40422291,0
+PRJDB17717,2,214816,2,Escherichia coli(2),,0,Chicken meat(2),1,"Japan:Hiroshima, Higashi-hiros(2)",,0
+PRJNA1090041,2,149165,2,Escherichia coli(2),,0,,0,Denmark(2),,0
+PRJNA1098961,2,173766,2,Escherichia coli(2),,0,wastewater(2),1,South Korea: Seoul(2),,0
+PRJNA1209690,2,119302,2,Escherichia coli(2),,0,,0,China: Jiangxi(2),,0
+PRJNA1221822,2,190957,2,Escherichia coli(2),,0,fecal swab(2),1,China: Guangxi(2),,0
+PRJNA1221825,2,202142,2,Escherichia coli(2),,0,fecal swab(2),1,China: Guangxi(2),,0
+PRJNA1221836,2,151360,2,Escherichia coli(2),,0,fecal swab(2),1,China: Guangxi(2),,0
+PRJNA1221838,2,197962,2,Escherichia coli(2),,0,fecal swab(2),1,China: Guangxi(2),,0
+PRJNA1221976,2,377183,2,Escherichia coli(2),,0,fecal swab(2),1,China: Guangxi(2),,0
+PRJNA1221979,2,184667,2,Escherichia coli(2),,0,fecal swab(2),1,China: Guangxi(2),,0
+PRJNA1221985,2,217553,2,Escherichia coli(2),,0,fecal swab(2),1,China: Guangxi(2),,0
+PRJNA1227994,2,126236,2,Serratia liquefaciens(1) | Serratia fonticola(1),,0,ground beef(1) | Spinach(1),2,Canada: Ontario(1) | Canada: Nova Scotia(1),,0
+PRJNA1244537,2,114967,1,Enterobacter cloacae subsp. cloacae(2),,0,plant(2),1,Viet Nam: HoChiMinh City(2),,0
+PRJNA1255428,2,341192,2,Enterobacter hormaechei(2),,0,laying hen(2),1,China(2),,0
+PRJNA1265883,2,130074,2,Salmonella enterica subsp. enterica serovar Infant(2),,0,Retail Chicken meat(2),1,South Korea(2),,0
+PRJNA1283506,2,259826,2,Escherichia coli(2),,0,calf dung(2),1,China: Wulagai area(2),,0
+PRJNA642167,2,167209,2,Escherichia coli(2),,0,feces(2),1,Netherlands: Breda(2),,0
+PRJNA779404,2,342768,2,Escherichia coli(2),,0,feces(2),1,Canada:Lacombe(2),,0
+PRJNA797858,2,338965,2,Klebsiella pneumoniae(1) | Klebsiella quasipneumoniae(1),,0,,0,China:Shanghai(2),,0
+PRJNA806365,2,436968,1,Escherichia coli(2),,0,river(2),1,China:Qingdao(2),,0
+PRJNA806367,2,236188,2,Escherichia coli(2),,0,river(2),1,China:Weifang(2),,0
+PRJNA879870,2,216287,2,Klebsiella pneumoniae(2),,0,broiler anal swab(2),1,,,0
+PRJNA924731,2,439682,2,Escherichia coli(2),,0,chicken meat(2),1,China:Qingdao(2),,0
+PRJNA925302,2,390424,0,Escherichia coli(2),,0,livestock feces(2),1,South Korea: Chungcheongnam-do(1) | South Korea: Gyeonggi-do(1),,0
+PRJNA992958,2,163868,2,Salmonella enterica subsp. enterica serovar Enteri(2),,0,Slaughterhouse(2),1,Malaysia: Penang(1) | Malaysia: Negeri Sembilan(1),,0
+PRJDB11802,1,102986,1,Enterobacter asburiae(1),,0,hospital sewage(1),1,Japan:Kanagawa(1),,0
+PRJDB18576,1,146771,1,Enterobacter kobei(1),,0,untreated wastewater(1),1,Japan:Hiroshima(1),,0
+PRJDB19606,1,114374,1,Escherichia coli(1),,0,chicken meat(1),1,Viet Nam:Thai Binh(1),,0
+PRJDB20694,1,131333,1,Escherichia coli(1),,0,feces from diphtheria convalescent(1),1,missing: lab stock(1),41946568,0
+PRJDB20727,1,61372,1,uncultured bacterium(1),,0,river sediment(1),1,Philippines:Tacloban(1),,0
+PRJDB35911,1,65248,1,Kluyvera fluvialis(1),,0,river(1),1,Japan:Kumamoto(1),,0
+PRJDB37401,1,71103,1,Escherichia coli(1),,0,feces(1),1,Japan:Osaka(1),,0
+PRJDB40403,1,38457,1,Salmonella enterica subsp. enterica serovar Typhim(1),,0,Feces; food poisoning(1),1,missing: lab stock(1),42447554,0
+PRJNA1014559,1,105807,1,Citrobacter werkmanii(1),,0,drinking water swab of broiler farm(1),1,China: Anhui province(1),39028643,0
+PRJNA1021388,1,64401,1,Escherichia coli(1),,0,,0,China: Guangzhou(1),,0
+PRJNA1096835,1,158031,1,Escherichia coli(1),IncF(1),1,,0,Hong Kong(1),,0
+PRJNA1102395,1,130753,1,Escherichia coli(1),,0,feces(1),1,New Zealand(1),40562717,0
+PRJNA1103742,1,32186,1,Escherichia coli(1),,0,pig carcass(1),1,Thailand(1),,0
+PRJNA1134176,1,485030,1,Klebsiella pneumoniae(1),,0,,0,China: Jiangxi(1),,0
+PRJNA1134183,1,234624,1,Klebsiella pneumoniae(1),,0,,0,China: Jiangxi(1),,0
+PRJNA1153637,1,59372,1,Salmonella enterica(1),,0,gimbap(1),1,South Korea(1),,0
+PRJNA1171086,1,76272,1,Escherichia coli(1),,0,childhood diarrhea(1),1,Mexico(1),,0
+PRJNA1214994,1,162948,1,Enterobacter asburiae(1),,0,soil(1),1,Switzerland(1),40266543,0
+PRJNA1216761,1,274179,1,Salmonella enterica subsp. enterica serovar Strath(1),,0,,0,Switzerland(1),,0
+PRJNA1220353,1,168266,1,Escherichia coli(1),,0,Slaughterhouse(1),1,Thailand(1),,0
+PRJNA1221974,1,136851,1,Escherichia coli(1),,0,fecal swab(1),1,China: Guangxi(1),,0
+PRJNA1221994,1,172862,1,Escherichia coli(1),,0,fecal swab(1),1,China: Guangxi(1),,0
+PRJNA1222004,1,166806,1,Escherichia coli(1),,0,fecal swab(1),1,China: Guangxi(1),,0
+PRJNA1231750,1,96442,1,Delftia sp. PX-1(1),,0,soil(1),1,China: Jiangsu(1),,0
+PRJNA1232790,1,177601,1,Escherichia coli(1),,0,Ceca(1),1,USA: Pennsylvania(1),,0
+PRJNA1237530,1,82494,1,Escherichia coli(1),,0,wastewater(1),1,Indonesia: Lippo Karawaci.(1),,0
+PRJNA1238517,1,59372,1,Salmonella enterica(1),,0,"south korea, poultry industry(1)",1,South Korea(1),,0
+PRJNA1241691,1,199662,1,Klebsiella pneumoniae subsp. pneumoniae(1),,0,rotten tea soup(1),1,China:Shandong(1),,0
+PRJNA1249529,1,123640,1,Winslowiella sp. 2C04(1),,0,,0,"USA: Soledad, California(1)",,0
+PRJNA1250270,1,174561,1,Klebsiella pneumoniae(1),,0,soil(1),1,China: Hefei(1),,0
+PRJNA1261462,1,237425,1,Klebsiella pneumoniae(1),,0,sewage(1),1,China:Luzhou(1),,0
+PRJNA1263053,1,252792,1,Klebsiella pneumoniae(1),,0,,0,China:Beijing(1),,0
+PRJNA1264705,1,71337,1,Escherichia coli(1),,0,sanies(1),1,China:Shanghai(1),,0
+PRJNA1274933,1,87227,1,Enterobacter mori(1),,0,soil(1),1,Hong Kong: Telegraph Bay(1),,0
+PRJNA1283402,1,122948,1,Escherichia coli(1),,0,dung(1),1,China: Wulagai area(1),,0
+PRJNA1283505,1,147179,1,Escherichia coli(1),,0,calf dung(1),1,China: Wulagai area(1),,0
+PRJNA1283507,1,212478,1,Escherichia coli(1),,0,calf dung(1),1,China: Wulagai area(1),,0
+PRJNA1289410,1,72994,1,Klebsiella pneumoniae(1),,0,Chicken feces from layer chicken farm(1),1,China:Xinjiang(1),,0
+PRJNA1293944,1,147754,1,Escherichia coli(1),IncF(1),1,Poultry farm(1),1,Nigeria(1),,0
+PRJNA255298,1,262528,1,Escherichia coli(1),,0,Fecal sample from a deer(1),1,Switzerland(1),,0
+PRJNA313047,1,1736,0,Salmonella enterica subsp. enterica serovar Indian(1),,0,chicken(1),1,China:Shanxi(1),,0
+PRJNA580050,1,71953,1,Escherichia coli(1),,0,chicken feces(1),1,China: Guangzhou(1),,0
+PRJNA657732,1,181129,1,Klebsiella quasipneumoniae(1),,0,plants(1),1,China: Guangzhou(1),,0
+PRJNA692848,1,68648,1,Enterobacter cloacae(1),,0,oyster(1),1,China(1),,0
+PRJNA800017,1,143752,1,Enterobacter cloacae(1),,0,SHRIMP (SH)(1),1,USA:MO(1),,0
+PRJNA805176,1,110112,1,Klebsiella pneumoniae(1),,0,river(1),1,China:Binzhou(1),,0
+PRJNA805349,1,110112,1,Klebsiella pneumoniae(1),,0,river(1),1,China:Binzhou(1),,0
+PRJNA805359,1,110112,1,Klebsiella pneumoniae(1),,0,river(1),1,China:Binzhou(1),,0
+PRJNA806502,1,84923,1,Escherichia coli(1),,0,river(1),1,China:Liaocheng(1),,0
+PRJNA824634,1,166786,1,Enterobacter sp. XM(1),,0,soil(1),1,China(1),,0
+PRJNA865799,1,87546,0,Escherichia coli(1),,0,,0,South Korea: Gyeongnam(1),,0
+PRJNA997827,1,93997,1,Salmonella enterica subsp. enterica serovar Typhim(1),,0,fecal material(1),1,Spain:Leon(1),,0

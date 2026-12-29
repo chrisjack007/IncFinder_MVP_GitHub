@@ -1,0 +1,22 @@
+{
+  "checked_at": "2026-12-29T21:16:00+08:00",
+  "target": "G",
+  "available_B": 1244522348544,
+  "shared_known_held_B": {
+    "batch01_02": 205720505,
+    "Z01_transfer_sum": 100656663
+  },
+  "shared_cap_B": 700000000000,
+  "per_dataset_cap_B": 700000000000,
+  "free_floor_B": 10000000000,
+  "rule": "budget_B (2026-12-29 19:02): per-dataset <=700 GB, shared <=700 GB, target free >10 GB; historical 10 GB cycle no longer blocks",
+  "authorization": "user 2026-12-29 ~21:30 in ZCode: ZCode may fetch plasmid sequences from NCBI/ENA and run IncFinder under plan B",
+  "dataset_id": "Z02-GBK-IE",
+  "scope": "nuccore, PDAT 2025-01-01..3000, plasmid[Title], Inc-type term in any field, environmental term in any field",
+  "esearch_counts_20261229": {
+    "plasmid_title_INC_ENV_2025plus": 525,
+    "complete_sequence_INC_ENV_2025plus": 432
+  },
+  "size_note": "GenBank flat file ~10-30 KB per record; <=525 records => upper bound ~16 MB gb + ~8 MB fasta; exact bytes ledgered per request",
+  "dedup_check": "Z01-NCBIP-E holds 478 nuccore records (environmental sample[All Fields], 2025+); overlap by accession will be checked after fetch. 01/02 batches hold no nucleotide records. PLSDB latest is still 2024_05_31_v2 (checked 2026-12-29), no new version."
+}

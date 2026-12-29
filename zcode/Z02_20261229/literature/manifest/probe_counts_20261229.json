@@ -1,0 +1,83 @@
+{
+ "at": "2026-12-29T13:12:09+00:00",
+ "queries": {
+  "nuccore.plasmid_title.2025+": {
+   "db": "nuccore",
+   "term": "plasmid[Title] AND (\"2025/01/01\"[PDAT]:\"3000\"[PDAT])",
+   "count": 89148,
+   "translation_head": "plasmid[Title] AND (\"2025/01/01\"[PDAT] : \"3000\"[PDAT])"
+  },
+  "nuccore.plasmid_title.INC.2025+": {
+   "db": "nuccore",
+   "term": "plasmid[Title] AND (\"IncFII\" OR \"IncFIB\" OR \"IncFIA\" OR \"IncFIC\" OR \"IncX3\" OR \"IncX1\" OR \"IncN\" OR \"IncHI2\" OR \"IncHI1\" OR \"IncI\" OR \"IncP\" OR \"IncK\" OR \"IncQ\" OR \"IncL\" OR \"IncR\" OR \"IncU\" OR \"IncY\" OR \"IncC\" OR \"Inc18\" OR \"IncB/O\" OR \"IncF\" OR \"IncA/C\" OR \"IncT\" OR \"IncW\" OR \"IncFIC)\" OR \"MOB-SUITE\" OR \"MOB_SUITE\" OR \"PlasmidFinder\" OR \"incompatibility group\" OR \"Inc group\" OR \"replicon typing\" OR \"relaxase typing\") AND (\"2025/01/01\"[PDAT]:\"3000\"[PDAT])",
+   "count": 2742,
+   "translation_head": "plasmid[Title] AND (\"IncFII\"[All Fields] OR \"IncFIB\"[All Fields] OR \"IncFIA\"[All Fields] OR \"IncFIC\"[All Fields] OR \"IncX3\"[All Fields] OR \"IncX1\"[All Fields] OR \"IncN\"[All Fields] OR \"IncHI2\"[All Fields] OR \"IncHI1\"[All Fields] OR \"IncI\"[All Fields] OR \"IncP\"[All Fields] OR \"IncK\"[All Fields] OR \"I"
+  },
+  "nuccore.plasmid_title.INC.ENV.2025+": {
+   "db": "nuccore",
+   "term": "plasmid[Title] AND (\"IncFII\" OR \"IncFIB\" OR \"IncFIA\" OR \"IncFIC\" OR \"IncX3\" OR \"IncX1\" OR \"IncN\" OR \"IncHI2\" OR \"IncHI1\" OR \"IncI\" OR \"IncP\" OR \"IncK\" OR \"IncQ\" OR \"IncL\" OR \"IncR\" OR \"IncU\" OR \"IncY\" OR \"IncC\" OR \"Inc18\" OR \"IncB/O\" OR \"IncF\" OR \"IncA/C\" OR \"IncT\" OR \"IncW\" OR \"IncFIC)\" OR \"MOB-SUITE\" OR \"MOB_SUITE\" OR \"PlasmidFinder\" OR \"incompatibility group\" OR \"Inc group\" OR \"replicon typing\" OR \"relaxase typing\") AND (soil[All Fields] OR wastewater[All Fields] OR sewage[All Fields] OR sludge[All Fields] OR sediment[All Fields] OR rhizosphere[All Fields] OR river[All Fields] OR lake[All Fields] OR marine[All Fields] OR estuary[All Fields] OR seawater[All Fields] OR groundwater[All Fields] OR freshwater[All Fields] OR manure[All Fields] OR compost[All Fields] OR farm[All Fields] OR aquaculture[All Fields] OR environmental sample[All Fields] OR activated sludge[All Fields] OR bioreactor[All Fields] OR landfill[All Fields] OR wetland[All Fields] OR phyllosphere[All Fields] OR root[All Fields] OR plant[All Fields] OR vegetable[All Fields] OR food[All Fields] OR animal feces[All Fields] OR chicken[All Fields] OR pig[All Fields] OR cattle[All Fields] OR diarrhea[All Fields]) AND (\"2025/01/01\"[PDAT]:\"3000\"[PDAT])",
+   "count": 525,
+   "translation_head": "plasmid[Title] AND (\"IncFII\"[All Fields] OR \"IncFIB\"[All Fields] OR \"IncFIA\"[All Fields] OR \"IncFIC\"[All Fields] OR \"IncX3\"[All Fields] OR \"IncX1\"[All Fields] OR \"IncN\"[All Fields] OR \"IncHI2\"[All Fields] OR \"IncHI1\"[All Fields] OR \"IncI\"[All Fields] OR \"IncP\"[All Fields] OR \"IncK\"[All Fields] OR \"I"
+  },
+  "nuccore.complete_sequence.INC.ENV.2025+": {
+   "db": "nuccore",
+   "term": "\"complete sequence\"[Title] AND plasmid[Title] AND (\"IncFII\" OR \"IncFIB\" OR \"IncFIA\" OR \"IncFIC\" OR \"IncX3\" OR \"IncX1\" OR \"IncN\" OR \"IncHI2\" OR \"IncHI1\" OR \"IncI\" OR \"IncP\" OR \"IncK\" OR \"IncQ\" OR \"IncL\" OR \"IncR\" OR \"IncU\" OR \"IncY\" OR \"IncC\" OR \"Inc18\" OR \"IncB/O\" OR \"IncF\" OR \"IncA/C\" OR \"IncT\" OR \"IncW\" OR \"IncFIC)\" OR \"MOB-SUITE\" OR \"MOB_SUITE\" OR \"PlasmidFinder\" OR \"incompatibility group\" OR \"Inc group\" OR \"replicon typing\" OR \"relaxase typing\") AND (soil[All Fields] OR wastewater[All Fields] OR sewage[All Fields] OR sludge[All Fields] OR sediment[All Fields] OR rhizosphere[All Fields] OR river[All Fields] OR lake[All Fields] OR marine[All Fields] OR estuary[All Fields] OR seawater[All Fields] OR groundwater[All Fields] OR freshwater[All Fields] OR manure[All Fields] OR compost[All Fields] OR farm[All Fields] OR aquaculture[All Fields] OR environmental sample[All Fields] OR activated sludge[All Fields] OR bioreactor[All Fields] OR landfill[All Fields] OR wetland[All Fields] OR phyllosphere[All Fields] OR root[All Fields] OR plant[All Fields] OR vegetable[All Fields] OR food[All Fields] OR animal feces[All Fields] OR chicken[All Fields] OR pig[All Fields] OR cattle[All Fields] OR diarrhea[All Fields]) AND (\"2025/01/01\"[PDAT]:\"3000\"[PDAT])",
+   "count": 432,
+   "translation_head": "\"complete sequence\"[Title] AND plasmid[Title] AND (\"IncFII\"[All Fields] OR \"IncFIB\"[All Fields] OR \"IncFIA\"[All Fields] OR \"IncFIC\"[All Fields] OR \"IncX3\"[All Fields] OR \"IncX1\"[All Fields] OR \"IncN\"[All Fields] OR \"IncHI2\"[All Fields] OR \"IncHI1\"[All Fields] OR \"IncI\"[All Fields] OR \"IncP\"[All Fiel"
+  },
+  "nuccore.complete_sequence.ENV.2025+": {
+   "db": "nuccore",
+   "term": "\"complete sequence\"[Title] AND plasmid[Title] AND (soil[All Fields] OR wastewater[All Fields] OR sewage[All Fields] OR sludge[All Fields] OR sediment[All Fields] OR rhizosphere[All Fields] OR river[All Fields] OR lake[All Fields] OR marine[All Fields] OR estuary[All Fields] OR seawater[All Fields] OR groundwater[All Fields] OR freshwater[All Fields] OR manure[All Fields] OR compost[All Fields] OR farm[All Fields] OR aquaculture[All Fields] OR environmental sample[All Fields] OR activated sludge[All Fields] OR bioreactor[All Fields] OR landfill[All Fields] OR wetland[All Fields] OR phyllosphere[All Fields] OR root[All Fields] OR plant[All Fields] OR vegetable[All Fields] OR food[All Fields] OR animal feces[All Fields] OR chicken[All Fields] OR pig[All Fields] OR cattle[All Fields] OR diarrhea[All Fields]) AND (\"2025/01/01\"[PDAT]:\"3000\"[PDAT])",
+   "count": 11666,
+   "translation_head": "\"complete sequence\"[Title] AND plasmid[Title] AND (soil[All Fields] OR wastewater[All Fields] OR sewage[All Fields] OR sludge[All Fields] OR sediment[All Fields] OR rhizosphere[All Fields] OR river[All Fields] OR lake[All Fields] OR marine[All Fields] OR estuary[All Fields] OR seawater[All Fields] O"
+  },
+  "nuccore.complete_sequence.2025+": {
+   "db": "nuccore",
+   "term": "\"complete sequence\"[Title] AND plasmid[Title] AND (\"2025/01/01\"[PDAT]:\"3000\"[PDAT])",
+   "count": 38820,
+   "translation_head": "\"complete sequence\"[Title] AND plasmid[Title] AND (\"2025/01/01\"[PDAT] : \"3000\"[PDAT])"
+  },
+  "nuccore.all.INC.2025+": {
+   "db": "nuccore",
+   "term": "(\"IncFII\" OR \"IncFIB\" OR \"IncFIA\" OR \"IncFIC\" OR \"IncX3\" OR \"IncX1\" OR \"IncN\" OR \"IncHI2\" OR \"IncHI1\" OR \"IncI\" OR \"IncP\" OR \"IncK\" OR \"IncQ\" OR \"IncL\" OR \"IncR\" OR \"IncU\" OR \"IncY\" OR \"IncC\" OR \"Inc18\" OR \"IncB/O\" OR \"IncF\" OR \"IncA/C\" OR \"IncT\" OR \"IncW\" OR \"IncFIC)\" OR \"MOB-SUITE\" OR \"MOB_SUITE\" OR \"PlasmidFinder\" OR \"incompatibility group\" OR \"Inc group\" OR \"replicon typing\" OR \"relaxase typing\") AND (\"2025/01/01\"[PDAT]:\"3000\"[PDAT])",
+   "count": 25332,
+   "translation_head": "(\"IncFII\"[All Fields] OR \"IncFIB\"[All Fields] OR \"IncFIA\"[All Fields] OR \"IncFIC\"[All Fields] OR \"IncX3\"[All Fields] OR \"IncX1\"[All Fields] OR \"IncN\"[All Fields] OR \"IncHI2\"[All Fields] OR \"IncHI1\"[All Fields] OR \"IncI\"[All Fields] OR \"IncP\"[All Fields] OR \"IncK\"[All Fields] OR \"IncQ\"[All Fields] OR"
+  },
+  "pubmed.plasmid_typing.env.2025+": {
+   "db": "pubmed",
+   "term": "(plasmid*[Title/Abstract]) AND (MOB-SUITE[Title/Abstract] OR PlasmidFinder[Title/Abstract] OR \"incompatibility group\"[Title/Abstract] OR \"replicon typing\"[Title/Abstract] OR \"Inc typing\"[Title/Abstract] OR \"Inc group\"[Title/Abstract]) AND (soil[Title/Abstract] OR wastewater[Title/Abstract] OR sewage[Title/Abstract] OR sludge[Title/Abstract] OR sediment[Title/Abstract] OR rhizosphere[Title/Abstract] OR river[Title/Abstract] OR lake[Title/Abstract] OR marine[Title/Abstract] OR estuary[Title/Abstract] OR groundwater[Title/Abstract] OR freshwater[Title/Abstract] OR manure[Title/Abstract] OR compost[Title/Abstract] OR farm*[Title/Abstract] OR aquaculture[Title/Abstract] OR environmental[Title/Abstract]) AND 2025:2026[dp]",
+   "count": 35,
+   "translation_head": "\"plasmid*\"[Title/Abstract] AND (\"MOB-SUITE\"[Title/Abstract] OR \"PlasmidFinder\"[Title/Abstract] OR \"incompatibility group\"[Title/Abstract] OR \"replicon typing\"[Title/Abstract] OR \"Inc typing\"[Title/Abstract] OR \"Inc group\"[Title/Abstract]) AND (\"soil\"[Title/Abstract] OR \"wastewater\"[Title/Abstract] O"
+  },
+  "pubmed.plasmid_typing.wastewater.2025+": {
+   "db": "pubmed",
+   "term": "(plasmid*[Title/Abstract]) AND (MOB-SUITE[Title/Abstract] OR PlasmidFinder[Title/Abstract] OR \"incompatibility group\"[Title/Abstract] OR \"replicon typing\"[Title/Abstract]) AND (wastewater[Title/Abstract] OR sewage[Title/Abstract] OR sludge[Title/Abstract] OR \"activated sludge\"[Title/Abstract] OR hospital[Title/Abstract]) AND 2025:2026[dp]",
+   "count": 44,
+   "translation_head": "\"plasmid*\"[Title/Abstract] AND (\"MOB-SUITE\"[Title/Abstract] OR \"PlasmidFinder\"[Title/Abstract] OR \"incompatibility group\"[Title/Abstract] OR \"replicon typing\"[Title/Abstract]) AND (\"wastewater\"[Title/Abstract] OR \"sewage\"[Title/Abstract] OR \"sludge\"[Title/Abstract] OR \"activated sludge\"[Title/Abstra"
+  },
+  "pubmed.plasmid_typing.soil_plant.2025+": {
+   "db": "pubmed",
+   "term": "(plasmid*[Title/Abstract]) AND (MOB-SUITE[Title/Abstract] OR PlasmidFinder[Title/Abstract] OR \"incompatibility group\"[Title/Abstract] OR \"replicon typing\"[Title/Abstract]) AND (soil[Title/Abstract] OR rhizosphere[Title/Abstract] OR \"plantassociated\"[Title/Abstract] OR phyllosphere[Title/Abstract] OR endophyte*[Title/Abstract] OR root[Title/Abstract]) AND 2025:2026[dp]",
+   "count": 1,
+   "translation_head": "\"plasmid*\"[Title/Abstract] AND (\"MOB-SUITE\"[Title/Abstract] OR \"PlasmidFinder\"[Title/Abstract] OR \"incompatibility group\"[Title/Abstract] OR \"replicon typing\"[Title/Abstract]) AND (\"soil\"[Title/Abstract] OR \"rhizosphere\"[Title/Abstract] OR \"plantassociated\"[Title/Abstract] OR \"phyllosphere\"[Title/Ab"
+  },
+  "pubmed.plasmid_typing.water.2025+": {
+   "db": "pubmed",
+   "term": "(plasmid*[Title/Abstract]) AND (MOB-SUITE[Title/Abstract] OR PlasmidFinder[Title/Abstract] OR \"incompatibility group\"[Title/Abstract] OR \"replicon typing\"[Title/Abstract]) AND (river[Title/Abstract] OR lake[Title/Abstract] OR freshwater[Title/Abstract] OR groundwater[Title/Abstract] OR estuar*[Title/Abstract] OR seawater[Title/Abstract] OR \"drinking water\"[Title/Abstract]) AND 2025:2026[dp]",
+   "count": 3,
+   "translation_head": "\"plasmid*\"[Title/Abstract] AND (\"MOB-SUITE\"[Title/Abstract] OR \"PlasmidFinder\"[Title/Abstract] OR \"incompatibility group\"[Title/Abstract] OR \"replicon typing\"[Title/Abstract]) AND (\"river\"[Title/Abstract] OR \"lake\"[Title/Abstract] OR \"freshwater\"[Title/Abstract] OR \"groundwater\"[Title/Abstract] OR \""
+  },
+  "pubmed.plasmidome.multi_habitat.2025+": {
+   "db": "pubmed",
+   "term": "(plasmidome[Title/Abstract] OR plasmid*[Title/Abstract]) AND (MOB-SUITE[Title/Abstract] OR PlasmidFinder[Title/Abstract]) AND (habitat*[Title/Abstract] OR \"multiplerealtime\"[Title/Abstract] OR compar*[Title/Abstract]) AND (metagenom*[Title/Abstract] OR \"whole genome sequencing\"[Title/Abstract]) AND 2025:2026[dp]",
+   "count": 17,
+   "translation_head": "(\"plasmidome\"[Title/Abstract] OR \"plasmid*\"[Title/Abstract]) AND (\"MOB-SUITE\"[Title/Abstract] OR \"PlasmidFinder\"[Title/Abstract]) AND (\"habitat*\"[Title/Abstract] OR \"compar*\"[Title/Abstract]) AND (\"metagenom*\"[Title/Abstract] OR \"whole genome sequencing\"[Title/Abstract]) AND 2025/01/01:2026/12/31[Da"
+  },
+  "bioproject.plasmid.env.2025+": {
+   "db": "bioproject",
+   "term": "plasmid AND (soil OR wastewater OR sewage OR sludge OR sediment OR rhizosphere OR river OR lake OR marine OR estuary OR groundwater OR freshwater OR manure OR compost OR farm OR aquaculture OR environmental) AND (\"2025/01/01\"[PDAT]:\"3000\"[PDAT])",
+   "count": 0,
+   "translation_head": ""
+  }
+ }
+}

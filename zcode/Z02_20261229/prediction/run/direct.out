@@ -1,0 +1,5 @@
+交付完成  模式 direct  输入 61 条  计算单位 3 个
+NTv3 编码 CUDA，RF 一级 CPU，RF 二级 3 个单位
+已预测 3  跳过 58  无法评分 0  失败 0  不完整 0
+主表  <GX 批次根>/Prediction_zcode_Z02_20261229/04_run/Z02S96_direct_1/Z02S96_uniq_direct_20261229T141226Z-D-69ee5c40-093a-49c6-928c-9b2df87239bc/sequence_results.csv
+回执  <GX 批次根>/Prediction_zcode_Z02_20261229/04_run/Z02S96_direct_1/receipts/Z02S96_uniq_direct_20261229T141226Z-D-69ee5c40-093a-49c6-928c-9b2df87239bc.sha256
